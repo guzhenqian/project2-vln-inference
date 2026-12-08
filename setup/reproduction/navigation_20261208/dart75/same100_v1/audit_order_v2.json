@@ -1,0 +1,8 @@
+{
+  "protocol": "724e9d3d48c3d86e21a07515cada718115606277d609aaac7bbad95fa04d4c02",
+  "runner": {
+    "path": "checks/run_fp16_dart75_same100_verified_20261207.py",
+    "sha256": "0764ea2faae6a25e1b296006eb93fe912648da27ebc00eef5102c9d159304ecb"
+  },
+  "reason": "Habitat executes in scene order. Validate unique episode/trajectory pairs and join timings in actual execution order."
+}

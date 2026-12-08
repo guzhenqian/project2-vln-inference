@@ -1,0 +1,94 @@
+"""Independent GM exact CPU-pixel cache and group-major DP4A Decode backup service.
+
+The accepted Prefill selection and checkpoint are unchanged. This service is
+not authorized to replace any prior accepted100 result or its source files.
+"""
+import argparse
+from dataclasses import asdict
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+from navigation_stage2_common import ROOT,GROUPS,SOURCES,read,write,digest
+from navigation_w4a8_cpu_pixels_audit_20261204 import contract
+
+MODES=('groupmajor_dp4a_bn16',)
+
+
+SOURCE_NAMES=SOURCES+['navigation_w4a16_fix_runtime.py','navigation_repair_runtime.py','navigation_precision_guard.py',
+        'navigation_precision_repair_kernels.py','navigation_precision_repair_runtime.py','navigation_latency_inprocess_20261120.py',
+        'navigation_w4a8_opt_runtime_20261130.py','navigation_w4a8_opt_kernels_20261130.py',
+        'navigation_w4a8_decode_groupmajor_runtime_20261204.py','navigation_w4a8_decode_groupmajor_module_map_20261204.py',
+        'navigation_w4a8_decode_gemv_20261204.py','navigation_w4a8_decode_dp4a_20261204.py',
+        'navigation_w4a8_decode_groupmajor_20261204.py',Path(__file__).name,
+        'navigation_latency_vision_cpu_cache_v2_20261120.py',
+        'navigation_w4a8_cpu_pixels_20261204.py','navigation_w4a8_cpu_pixels_audit_20261204.py',
+        'serve_navigation_w4a8_decode_groupmajor_20261204.py']
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--group')
+    parser.add_argument('--algorithm',choices=('awq','gptq'),required=True)
+    parser.add_argument('--arm',choices=('candidate',),default='candidate')
+    parser.add_argument('--selection',type=Path,required=True)
+    parser.add_argument('--decode-mode',choices=MODES,default='groupmajor_dp4a_bn16')
+    parser.add_argument('--pixel-audit',choices=('warmups','all'),default='warmups')
+    parser.add_argument('--run-dir',type=Path,required=True)
+    parser.add_argument('--port',type=int,required=True)
+    args=parser.parse_args()
+    group=args.algorithm+'_w4a8'
+    assert args.group is None or args.group==group
+    run=args.run_dir.resolve()
+    assert run.is_relative_to(ROOT/'logs') and run.is_dir() and not (run/'launch.json').exists()
+    for key in list(os.environ):
+        if key.startswith('PROJECT2_'):del os.environ[key]
+    selection=args.selection.resolve()
+    table=read(selection)
+    assert table['algorithm']==args.algorithm and table['dispatch_policy']=='representative_17_701_2815'
+    assert all(row['config']['representation']=='expanded_nk' for row in table['shapes'])
+    os.environ.update(PROJECT2_STAGE2_METHOD=args.algorithm,PROJECT2_STAGE2_KEEP_RATIO='1.0',PROJECT2_STAGE2_PROFILE='navigation',
+        PROJECT2_STAGE2_RUN_DIR=str(run),PROJECT2_W4A16_FIX_VARIANT='stock',PROJECT2_W4A16_FIX_GRAPH='on',
+        PROJECT2_REPAIR_WBITS='4',PROJECT2_REPAIR_ABITS='8',PROJECT2_PRECISION_WBITS='4',PROJECT2_PRECISION_ABITS='8',
+        PROJECT2_LATENCY_EXECUTOR='uni',PROJECT2_LATENCY_PREFILL_INTERVAL='2',PROJECT2_LATENCY_INPROCESS='1',
+        PROJECT2_W4A8_OPT_TABLE=str(selection),PROJECT2_W4A8_OPT_ROUTE_AUDIT='summary',PROJECT2_W4A8_DECODE_MODE=args.decode_mode)
+    os.environ['PYTHONPATH']=str(ROOT/'checks')+os.pathsep+os.environ.get('PYTHONPATH','')
+    versions={name:version(name) for name in ('lmdeploy','torch','transformers','triton')}
+    assert versions==dict(lmdeploy='0.11.1',torch='2.5.1+cu121',transformers='4.57.6',triton='3.1.0')
+    from lmdeploy.pytorch.models.patch import update_custom_module_map
+    module_map='navigation_w4a8_decode_groupmajor_module_map_20261204.py'
+    update_custom_module_map(str(ROOT/'checks'/module_map))
+    import navigation_latency_inprocess_20261120
+    assert navigation_latency_inprocess_20261120.install()
+    from lmdeploy import PytorchEngineConfig
+    from lmdeploy.messages import VisionConfig
+    engine=PytorchEngineConfig(dtype='float16',tp=1,dp=1,session_len=4096,custom_module_map=str(ROOT/'checks'/module_map),
+        max_batch_size=1,max_prefill_token_num=3072,cache_max_entry_count=.35,num_gpu_blocks=64,eager_mode=False,
+        enable_prefix_caching=False,enable_microbatch=False,enable_metrics=False,quant_policy=0,prefill_interval=2,
+        distributed_executor_backend='uni',enable_mp_engine=True,mp_engine_backend='mp')
+    names=SOURCE_NAMES
+    model=ROOT/GROUPS[args.algorithm]['model']
+    weight_sha=digest(model/'model.safetensors')
+    assert weight_sha==read(model/'conversion_audit.json')['sha256']==table['model_weights_sha256']
+    assert table['kernel_sha256']==digest(ROOT/'checks/navigation_w4a8_opt_kernels_20261130.py')
+    recipe=dict(method=args.algorithm,model=GROUPS[args.algorithm]['model'],weight_bits=4,activation_bits=8,group_size=128,
+        activation_recipe='dynamic_per_token_symmetric_maxabs_narrow_range',checkpoint_unchanged=True,
+        prefill_arm='candidate',decode_arm=args.decode_mode)
+    model_name='navigation-repair-'+group
+    write(run/'launch.json',dict(group=group,arm='candidate',decode_mode=args.decode_mode,recipe=recipe,model_name=model_name,
+        versions=versions,model_weights_sha256=weight_sha,model_config_sha256=digest(model/'config.json'),
+        engine=json.loads(json.dumps(asdict(engine),default=lambda value:value.value)),
+        sources_sha256={name:digest(ROOT/'checks'/name) for name in dict.fromkeys(names)},
+        selection_path=str(selection),selection_sha256=digest(selection),
+        cpu_pixel_cache_contract=contract(args.pixel_audit),
+        combined_candidate='Exact native CPU pixel cache plus lossless group-major DP4A bn16 Decode',
+        performance_claim_allowed=args.pixel_audit=='warmups',
+        scope='Independent backup candidate: original expanded W4A8 Prefill and complete native visual encoder/image slots, lossless group-major DP4A Decode, exact CPU preprocessor reuse. Bytewise validation only in excluded warmups or all-request verification mode; no navigation acceptance claim.'))
+    import navigation_w4a8_cpu_pixels_audit_20261204
+    navigation_w4a8_cpu_pixels_audit_20261204.install(run,args.pixel_audit)
+    from lmdeploy.serve.openai.api_server import serve
+    serve(str(model),model_name=model_name,backend='pytorch',backend_config=engine,vision_config=VisionConfig(1),
+        server_name='127.0.0.1',server_port=args.port,max_concurrent_requests=1,log_level='WARNING',max_log_len=64)
+
+
+if __name__=='__main__':main()

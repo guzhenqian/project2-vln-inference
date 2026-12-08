@@ -1,0 +1,2339 @@
+{
+  "schema_version": 1,
+  "groups": [
+    "awq_w4a4",
+    "awq_w8a16",
+    "gptq_w4a4",
+    "gptq_w8a16"
+  ],
+  "case_count_per_group": 100,
+  "planned_new_evaluations": 400,
+  "same100_manifest": "data/baseline/navigation_quant_20261201/same100.json",
+  "same100_manifest_sha256": "d525b029b9a7a3147b012319dbaf281951f49748c9d464e2b5a9a62d48758cc1",
+  "chunks": [
+    {
+      "index": 1,
+      "manifest": "data/baseline/navigation_quant_20261201/precision_chunk01.json",
+      "value": {
+        "version": "navigation_quant_20261201",
+        "scope": "20261201 stage2 same100 checkpoint; original author policy and repaired precision rules",
+        "dataset": "R2R_VLNCE_v1-3",
+        "split": "val_unseen",
+        "scene": null,
+        "episodes": [
+          "1250",
+          "159",
+          "1413",
+          "558",
+          "1123",
+          "384",
+          "1542",
+          "746",
+          "1444",
+          "1550",
+          "758",
+          "1319",
+          "953",
+          "709",
+          "607",
+          "436",
+          "1194",
+          "958",
+          "1164",
+          "307"
+        ],
+        "trajectory_ids": [
+          "4940",
+          "654",
+          "5601",
+          "2258",
+          "4502",
+          "1539",
+          "6056",
+          "3053",
+          "5704",
+          "6077",
+          "3121",
+          "5148",
+          "3914",
+          "2866",
+          "2527",
+          "1716",
+          "4728",
+          "3949",
+          "4633",
+          "1189"
+        ],
+        "selection": "Outcome-independent consecutive original100 chunk 1/5; all failures retained",
+        "max_episode_steps": 400,
+        "success_distance_m": 3.0,
+        "step_size_m": 0.25,
+        "turn_deg": 15,
+        "rgb_hw": [
+          480,
+          640
+        ],
+        "camera_height_m": 1.25,
+        "hfov_deg": 90,
+        "renderer": "Mesa llvmpipe software",
+        "model": "w4a16-fix-fp16",
+        "dtype": "FP16",
+        "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+        "output_actions": [
+          "STOP",
+          "MOVE_FORWARD",
+          "TURN_LEFT",
+          "TURN_RIGHT"
+        ],
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "seed": 7,
+        "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+        "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+        "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+        "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+        "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+        "scenes": [
+          "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+          "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+          "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+          "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+          "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+          "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+          "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+          "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+          "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+          "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+          "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+        ],
+        "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+        "scene_files": [
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+            "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+            "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+            "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+            "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+            "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+            "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+            "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+            "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+            "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+            "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+            "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+            "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+            "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+            "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+            "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+            "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+            "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+            "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+            "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+            "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+            "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+            "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+          }
+        ],
+        "top_p": 0.95,
+        "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+        "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+        "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+        "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+        "pre_registered": "2026-11-12 before new repair inference results",
+        "sampling_seed": 20261112,
+        "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "graph": "on",
+        "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+        "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+        "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+        "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+        "source_manifest": "data/baseline/navigation_repair_20261112/original100.json",
+        "source_manifest_sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+        "reused20_manifest": "data/baseline/navigation_repair_20261112/subset20.json",
+        "reused20_manifest_sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+      }
+    },
+    {
+      "index": 2,
+      "manifest": "data/baseline/navigation_quant_20261201/precision_chunk02.json",
+      "value": {
+        "version": "navigation_quant_20261201",
+        "scope": "20261201 stage2 same100 checkpoint; original author policy and repaired precision rules",
+        "dataset": "R2R_VLNCE_v1-3",
+        "split": "val_unseen",
+        "scene": null,
+        "episodes": [
+          "499",
+          "591",
+          "1191",
+          "1253",
+          "419",
+          "1546",
+          "1716",
+          "1726",
+          "1724",
+          "1353",
+          "870",
+          "517",
+          "1145",
+          "720",
+          "1582",
+          "963",
+          "561",
+          "754",
+          "313",
+          "1638"
+        ],
+        "trajectory_ids": [
+          "1998",
+          "2380",
+          "4721",
+          "4941",
+          "1665",
+          "6068",
+          "6822",
+          "6850",
+          "6843",
+          "5286",
+          "3529",
+          "2131",
+          "4592",
+          "2905",
+          "6306",
+          "3952",
+          "2282",
+          "3116",
+          "1194",
+          "6570"
+        ],
+        "selection": "Outcome-independent consecutive original100 chunk 2/5; all failures retained",
+        "max_episode_steps": 400,
+        "success_distance_m": 3.0,
+        "step_size_m": 0.25,
+        "turn_deg": 15,
+        "rgb_hw": [
+          480,
+          640
+        ],
+        "camera_height_m": 1.25,
+        "hfov_deg": 90,
+        "renderer": "Mesa llvmpipe software",
+        "model": "w4a16-fix-fp16",
+        "dtype": "FP16",
+        "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+        "output_actions": [
+          "STOP",
+          "MOVE_FORWARD",
+          "TURN_LEFT",
+          "TURN_RIGHT"
+        ],
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "seed": 7,
+        "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+        "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+        "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+        "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+        "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+        "scenes": [
+          "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+          "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+          "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+          "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+          "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+          "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+          "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+          "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+          "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+          "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+          "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+        ],
+        "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+        "scene_files": [
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+            "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+            "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+            "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+            "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+            "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+            "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+            "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+            "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+            "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+            "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+            "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+            "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+            "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+            "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+            "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+            "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+            "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+            "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+            "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+            "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+            "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+            "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+          }
+        ],
+        "top_p": 0.95,
+        "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+        "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+        "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+        "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+        "pre_registered": "2026-11-12 before new repair inference results",
+        "sampling_seed": 20261112,
+        "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "graph": "on",
+        "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+        "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+        "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+        "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+        "source_manifest": "data/baseline/navigation_repair_20261112/original100.json",
+        "source_manifest_sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+        "reused20_manifest": "data/baseline/navigation_repair_20261112/subset20.json",
+        "reused20_manifest_sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+      }
+    },
+    {
+      "index": 3,
+      "manifest": "data/baseline/navigation_quant_20261201/precision_chunk03.json",
+      "value": {
+        "version": "navigation_quant_20261201",
+        "scope": "20261201 stage2 same100 checkpoint; original author policy and repaired precision rules",
+        "dataset": "R2R_VLNCE_v1-3",
+        "split": "val_unseen",
+        "scene": null,
+        "episodes": [
+          "735",
+          "387",
+          "502",
+          "1506",
+          "1523",
+          "1718",
+          "1378",
+          "919",
+          "897",
+          "1408",
+          "1109",
+          "1803",
+          "662",
+          "184",
+          "1778",
+          "1022",
+          "142",
+          "233",
+          "1066",
+          "180"
+        ],
+        "trajectory_ids": [
+          "2988",
+          "1549",
+          "2012",
+          "5904",
+          "5971",
+          "6828",
+          "5434",
+          "3785",
+          "3627",
+          "5594",
+          "4471",
+          "7170",
+          "2745",
+          "772",
+          "7042",
+          "4152",
+          "573",
+          "961",
+          "4284",
+          "721"
+        ],
+        "selection": "Outcome-independent consecutive original100 chunk 3/5; all failures retained",
+        "max_episode_steps": 400,
+        "success_distance_m": 3.0,
+        "step_size_m": 0.25,
+        "turn_deg": 15,
+        "rgb_hw": [
+          480,
+          640
+        ],
+        "camera_height_m": 1.25,
+        "hfov_deg": 90,
+        "renderer": "Mesa llvmpipe software",
+        "model": "w4a16-fix-fp16",
+        "dtype": "FP16",
+        "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+        "output_actions": [
+          "STOP",
+          "MOVE_FORWARD",
+          "TURN_LEFT",
+          "TURN_RIGHT"
+        ],
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "seed": 7,
+        "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+        "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+        "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+        "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+        "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+        "scenes": [
+          "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+          "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+          "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+          "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+          "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+          "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+          "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+          "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+          "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+          "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+          "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+        ],
+        "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+        "scene_files": [
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+            "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+            "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+            "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+            "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+            "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+            "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+            "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+            "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+            "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+            "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+            "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+            "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+            "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+            "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+            "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+            "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+            "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+            "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+            "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+            "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+            "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+            "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+          }
+        ],
+        "top_p": 0.95,
+        "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+        "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+        "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+        "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+        "pre_registered": "2026-11-12 before new repair inference results",
+        "sampling_seed": 20261112,
+        "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "graph": "on",
+        "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+        "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+        "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+        "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+        "source_manifest": "data/baseline/navigation_repair_20261112/original100.json",
+        "source_manifest_sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+        "reused20_manifest": "data/baseline/navigation_repair_20261112/subset20.json",
+        "reused20_manifest_sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+      }
+    },
+    {
+      "index": 4,
+      "manifest": "data/baseline/navigation_quant_20261201/precision_chunk04.json",
+      "value": {
+        "version": "navigation_quant_20261201",
+        "scope": "20261201 stage2 same100 checkpoint; original author policy and repaired precision rules",
+        "dataset": "R2R_VLNCE_v1-3",
+        "split": "val_unseen",
+        "scene": null,
+        "episodes": [
+          "917",
+          "579",
+          "657",
+          "356",
+          "888",
+          "1128",
+          "948",
+          "116",
+          "150",
+          "814",
+          "528",
+          "1595",
+          "241",
+          "1362",
+          "858",
+          "1755",
+          "1476",
+          "1447",
+          "1593",
+          "721"
+        ],
+        "trajectory_ids": [
+          "3769",
+          "2365",
+          "2695",
+          "1397",
+          "3562",
+          "4504",
+          "3903",
+          "412",
+          "601",
+          "3356",
+          "2144",
+          "6357",
+          "973",
+          "5333",
+          "3492",
+          "6940",
+          "5840",
+          "5731",
+          "6339",
+          "2909"
+        ],
+        "selection": "Outcome-independent consecutive original100 chunk 4/5; all failures retained",
+        "max_episode_steps": 400,
+        "success_distance_m": 3.0,
+        "step_size_m": 0.25,
+        "turn_deg": 15,
+        "rgb_hw": [
+          480,
+          640
+        ],
+        "camera_height_m": 1.25,
+        "hfov_deg": 90,
+        "renderer": "Mesa llvmpipe software",
+        "model": "w4a16-fix-fp16",
+        "dtype": "FP16",
+        "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+        "output_actions": [
+          "STOP",
+          "MOVE_FORWARD",
+          "TURN_LEFT",
+          "TURN_RIGHT"
+        ],
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "seed": 7,
+        "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+        "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+        "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+        "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+        "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+        "scenes": [
+          "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+          "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+          "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+          "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+          "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+          "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+          "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+          "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+          "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+          "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+          "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+        ],
+        "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+        "scene_files": [
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+            "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+            "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+            "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+            "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+            "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+            "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+            "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+            "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+            "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+            "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+            "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+            "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+            "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+            "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+            "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+            "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+            "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+            "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+            "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+            "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+            "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+            "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+          }
+        ],
+        "top_p": 0.95,
+        "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+        "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+        "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+        "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+        "pre_registered": "2026-11-12 before new repair inference results",
+        "sampling_seed": 20261112,
+        "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "graph": "on",
+        "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+        "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+        "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+        "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+        "source_manifest": "data/baseline/navigation_repair_20261112/original100.json",
+        "source_manifest_sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+        "reused20_manifest": "data/baseline/navigation_repair_20261112/subset20.json",
+        "reused20_manifest_sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+      }
+    },
+    {
+      "index": 5,
+      "manifest": "data/baseline/navigation_quant_20261201/precision_chunk05.json",
+      "value": {
+        "version": "navigation_quant_20261201",
+        "scope": "20261201 stage2 same100 checkpoint; original author policy and repaired precision rules",
+        "dataset": "R2R_VLNCE_v1-3",
+        "split": "val_unseen",
+        "scene": null,
+        "episodes": [
+          "587",
+          "1381",
+          "1807",
+          "275",
+          "1466",
+          "439",
+          "1337",
+          "1405",
+          "1525",
+          "994",
+          "1132",
+          "575",
+          "1010",
+          "1051",
+          "950",
+          "1262",
+          "833",
+          "444",
+          "1740",
+          "1131"
+        ],
+        "trajectory_ids": [
+          "2375",
+          "5455",
+          "7192",
+          "1090",
+          "5822",
+          "1720",
+          "5201",
+          "5562",
+          "5972",
+          "4070",
+          "4534",
+          "2342",
+          "4094",
+          "4235",
+          "3908",
+          "4951",
+          "3411",
+          "1775",
+          "6893",
+          "4510"
+        ],
+        "selection": "Outcome-independent consecutive original100 chunk 5/5; all failures retained",
+        "max_episode_steps": 400,
+        "success_distance_m": 3.0,
+        "step_size_m": 0.25,
+        "turn_deg": 15,
+        "rgb_hw": [
+          480,
+          640
+        ],
+        "camera_height_m": 1.25,
+        "hfov_deg": 90,
+        "renderer": "Mesa llvmpipe software",
+        "model": "w4a16-fix-fp16",
+        "dtype": "FP16",
+        "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+        "output_actions": [
+          "STOP",
+          "MOVE_FORWARD",
+          "TURN_LEFT",
+          "TURN_RIGHT"
+        ],
+        "temperature": 0.3,
+        "max_tokens": 512,
+        "seed": 7,
+        "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+        "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+        "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+        "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+        "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+        "scenes": [
+          "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+          "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+          "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+          "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+          "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+          "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+          "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+          "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+          "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+          "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+          "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+        ],
+        "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+        "scene_files": [
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+            "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+            "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+            "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+            "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+            "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+            "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+            "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+            "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+            "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+            "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+            "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+            "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+            "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+            "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+            "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+            "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+            "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+            "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+            "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+            "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+            "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+          },
+          {
+            "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+            "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+          }
+        ],
+        "top_p": 0.95,
+        "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+        "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+        "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+        "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+        "pre_registered": "2026-11-12 before new repair inference results",
+        "sampling_seed": 20261112,
+        "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+        "graph": "on",
+        "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+        "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+        "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+        "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+        "source_manifest": "data/baseline/navigation_repair_20261112/original100.json",
+        "source_manifest_sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+        "reused20_manifest": "data/baseline/navigation_repair_20261112/subset20.json",
+        "reused20_manifest_sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+      }
+    }
+  ],
+  "legacy_bindings": {
+    "awq_w4a4": {
+      "report": "reports/navigation_repair_20261114_continuation_awq_w4a4_100.json",
+      "report_sha256": "c259344f1a52541da0e93582502612313fc97f7ad514f808e81b8192108cd4cf",
+      "recipe": {
+        "algorithm": "awq",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "model": "models/SimpleVLN_Qwen3VL_4B_RL_AWQ_learning_20261104",
+        "keep_ratio": 1.0,
+        "activation_recipe": "dynamic_per_token_per_group128_symmetric_maxabs_narrow_range",
+        "compute": "int8_mma",
+        "activation_storage": "packed_int4",
+        "method": "awq",
+        "previous_activation_recipe": "dynamic_per_token_symmetric_maxabs_narrow_range",
+        "activation_storage_bits": 4,
+        "native_int4_mma": false,
+        "kernel_variant": "balanced",
+        "launch_policy": "explicit startup preparation then frozen; no online tuning or cold compilation"
+      },
+      "model_weights_sha256": "31d1c12dba3cbaace283cccf5be23337555f0383a3c4390e6270d2a9230414db",
+      "model_config_sha256": "fc18ed52e9298aa32ce48b06e33ab058020de2487534eff9a45455f3e7bd2351",
+      "legacy_sources_sha256": {
+        "serve_navigation_stage2.py": "cf2f933092dfce6e833425c7cddba9992b81faa86af7cac7e6f7293275afcf72",
+        "navigation_stage2_common.py": "473c7ba7548892eaebd31916d494484238c8c66586e6a22d1d000f26a32474c1",
+        "navigation_stage2_runtime.py": "30fb4aa9392234bb32cd73aa7f6987ea52d70652b8c0c4ff88d3f2e874db00ad",
+        "navigation_stage2_selection.py": "e3f7f2037bab002774c975936d972f25bf8340ed3a51036d4f61fdd4a12dd335",
+        "navigation_stage2_module_map.py": "13f8b97438baa4a1e13d284ba4c3bab94f3d1484dc4c9807003ed0001c7d5bc8",
+        "navigation_dart_kv_layout.py": "1e81a4c8b9e37eb20b73f3fba6d51c41901c2536496f68fa3f928ece61994ec1",
+        "navigation_awq_dart_guard.py": "c9b0387891fb88cd852b05e15d5c3b7704c05aa9e3a76bffdf0da3a297600870",
+        "navigation_awq_dart_profiles.py": "c93179f9559c7ca811d3c351320617e95a5c3a5ebef4c39a3f887463fea65204",
+        "navigation_dart_profiles.py": "8bae999c0bd2ba7587a988bc5bad95fb507a4709e69d77c16ebea544223439e1",
+        "navigation_w4a16_fix_runtime.py": "9c06aeae3014c278bea0fd610f4a587f57f1f1ad5be4ec1bb8fe9e12f55ebd0d",
+        "navigation_repair_runtime.py": "e3ca4c02732d531f85a3a6306966549d31e8217c056a7d5a8cf3d91f51813ae8",
+        "navigation_precision_repair_module_map.py": "fa877a5838c9c149264262f069cecbeda71595527ca0b8295c8d243767588809",
+        "serve_navigation_precision_repair.py": "6dc4317f0665780215cfda32d084654dc4e542e52d34e6caa0ca4e16baeb138c",
+        "navigation_precision_repair_runtime.py": "39fc055d15a7af9d794b89d16cce7a24cb4aa9738cb8b72e50677265d976b527",
+        "navigation_precision_guard.py": "4b88b8d57acbb12f05daeca007c5306ffa3f58e130eaf78dd65fa42a929a4707",
+        "navigation_precision_repair_kernels.py": "351ff66d176b7dea45ab733b16db06b73091e94715c9acca45915ebb2b95e3cc"
+      },
+      "frozen_launch_table": {
+        "frozen": true,
+        "prepared_projection_count": 4,
+        "prepared_projections": [
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 6144,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              768,
+              1
+            ],
+            "scales_stride": [
+              6144,
+              1
+            ],
+            "qzeros_stride": [
+              768,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 0,
+              "_reduce_splits": 0
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 1,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 4096,
+            "n": 2560,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              320,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              320,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 1,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 19456,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              2432,
+              1
+            ],
+            "scales_stride": [
+              19456,
+              1
+            ],
+            "qzeros_stride": [
+              2432,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 9728,
+            "n": 2560,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              320,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              320,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 3,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 12,
+              "_reduce_splits": 1
+            }
+          }
+        ],
+        "cache": {
+          "_quantize_a4_groups": {
+            "count": 3,
+            "key_sha256": [
+              "30dd21eea510f0a40e29b7baeffe583cfce67914604024e40931008a1cb37add",
+              "ce93de3d3a9ecaf72eef797edb048ac5cab3d978aaeee357c230ccc0f0f69235",
+              "f71a7f7465af67fbed601bf749e644a3bcc8d3845e0715bc226d2d7352891d69"
+            ]
+          },
+          "_quantize_a8_rows": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_linear_repair": {
+            "count": 12,
+            "key_sha256": [
+              "36846b4895f13ca60a1ba0b1f866c83fbad14baa0e7349feb066f43be49cf5c0",
+              "3d87c03655fb85f885532d8ce3bd296c106869e7b655c2cf0878fadc05897007",
+              "50189530322bb2d584321961aeacf9070198dfeeda98889d6bd07ae9d79a9c55",
+              "9f4a94c64a13643b0c1f7f6a4f54a0c4f4dd49c3b4edff861bcf2e9b27ee8a5e",
+              "a2e2a55217f4718fa6ec056069c44003c1ee798170964da3674950c242b7d70a",
+              "bed36111fa3c45d4f93e6161766374e4453bcb30b23197880eed9e0889bf9354",
+              "c9f19c085f6472e79db4a7d5ae395cf5f33b8ace935e123aeb5461007fbe72fd",
+              "ce26209a0fa9d069dcf59f07e99826c67bb4cf7e7af2c842eaefb46e5763d2cb",
+              "d1988e9c52421fc1f01b9ae32010a3b402eca830f96fa6b7a0ef528948b41d18",
+              "d23f0062fd0c6e20be3c875e4957a89e07a4c2b3e88fd993a0c95a06b920f6b0",
+              "d27d07e0c311aacca16657c69935dc81d7968cd1f8f35ea0f95e91073efdcfdf",
+              "db21df30c0fe79864c88c28833dc56701eb0f59a8330bc88bcd194895ee9e87e"
+            ]
+          },
+          "_reduce_splits": {
+            "count": 1,
+            "key_sha256": [
+              "2a6cbf0b0757427ba09a065e70f98f0ef6e3c07ebef0b601a8723632864e2edf"
+            ]
+          }
+        },
+        "cache_unchanged_since_freeze": true,
+        "private_cold_compile_guard_installed": true,
+        "allowed_dynamic_rows": [
+          1,
+          3072
+        ],
+        "pointer_alignment_bytes": 16,
+        "disabled_specialization": {
+          "_linear_repair": [
+            "M"
+          ],
+          "_reduce_splits": [
+            "SIZE"
+          ]
+        }
+      },
+      "original_smoke_input_tensors": {
+        "701": {
+          "input_ids": {
+            "shape": [
+              1,
+              701
+            ],
+            "dtype": "torch.int64",
+            "sha256": "34e296b783323f853154bf09afc2aecc5e8f69daeb2d4e71bc11cb1214c37f86"
+          },
+          "pixel_values": {
+            "shape": [
+              2400,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4b6dc3971ec662309c5e0250b5737a6a7bbcd72f3e42e9083e9d8dd3ef7276af"
+          }
+        },
+        "2815": {
+          "input_ids": {
+            "shape": [
+              1,
+              2815
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c60e2f2166c9f470faf19a8140c124954c91119cbcccb00c37b9e23b68cbe1da"
+          },
+          "pixel_values": {
+            "shape": [
+              10800,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7f631a78da9d9d67793617e11c0b185cda6708b5aaa184dec34a37af1c6b91f1"
+          }
+        }
+      },
+      "old_system_timing_reused": false,
+      "new_system_fixed_four_cell_evidence": false,
+      "evidence_scope": "Only repaired recipe, checkpoint and frozen kernel identity are reused. Natural-output smoke and effective execution are checked anew."
+    },
+    "awq_w8a16": {
+      "report": "reports/navigation_repair_20261114_continuation_awq_w8a16_100.json",
+      "report_sha256": "da71e8ba875afb3cce904679854edce73d22e3672ce51009a57c490f6190282d",
+      "recipe": {
+        "algorithm": "awq",
+        "weight_bits": 8,
+        "activation_bits": 16,
+        "model": "models/SimpleVLN_Qwen3VL_4B_RL_AWQ_W8_20261110_retry1",
+        "keep_ratio": 1.0,
+        "activation_recipe": "none",
+        "compute": "fp16_mma",
+        "activation_storage": "fp16",
+        "method": "awq",
+        "previous_activation_recipe": "none",
+        "activation_storage_bits": 16,
+        "native_int4_mma": false,
+        "kernel_variant": "balanced",
+        "launch_policy": "explicit startup preparation then frozen; no online tuning or cold compilation"
+      },
+      "model_weights_sha256": "630461c6e4c23b54987467d5c415e38f9a26e4f943383fecb3d5b08461c8093a",
+      "model_config_sha256": "7888d895e07f812e1683a452bc1fd979599e7b75621515be11b92028a7c271c5",
+      "legacy_sources_sha256": {
+        "serve_navigation_stage2.py": "cf2f933092dfce6e833425c7cddba9992b81faa86af7cac7e6f7293275afcf72",
+        "navigation_stage2_common.py": "473c7ba7548892eaebd31916d494484238c8c66586e6a22d1d000f26a32474c1",
+        "navigation_stage2_runtime.py": "30fb4aa9392234bb32cd73aa7f6987ea52d70652b8c0c4ff88d3f2e874db00ad",
+        "navigation_stage2_selection.py": "e3f7f2037bab002774c975936d972f25bf8340ed3a51036d4f61fdd4a12dd335",
+        "navigation_stage2_module_map.py": "13f8b97438baa4a1e13d284ba4c3bab94f3d1484dc4c9807003ed0001c7d5bc8",
+        "navigation_dart_kv_layout.py": "1e81a4c8b9e37eb20b73f3fba6d51c41901c2536496f68fa3f928ece61994ec1",
+        "navigation_awq_dart_guard.py": "c9b0387891fb88cd852b05e15d5c3b7704c05aa9e3a76bffdf0da3a297600870",
+        "navigation_awq_dart_profiles.py": "c93179f9559c7ca811d3c351320617e95a5c3a5ebef4c39a3f887463fea65204",
+        "navigation_dart_profiles.py": "8bae999c0bd2ba7587a988bc5bad95fb507a4709e69d77c16ebea544223439e1",
+        "navigation_w4a16_fix_runtime.py": "9c06aeae3014c278bea0fd610f4a587f57f1f1ad5be4ec1bb8fe9e12f55ebd0d",
+        "navigation_repair_runtime.py": "e3ca4c02732d531f85a3a6306966549d31e8217c056a7d5a8cf3d91f51813ae8",
+        "navigation_precision_repair_module_map.py": "fa877a5838c9c149264262f069cecbeda71595527ca0b8295c8d243767588809",
+        "serve_navigation_precision_repair.py": "6dc4317f0665780215cfda32d084654dc4e542e52d34e6caa0ca4e16baeb138c",
+        "navigation_precision_repair_runtime.py": "39fc055d15a7af9d794b89d16cce7a24cb4aa9738cb8b72e50677265d976b527",
+        "navigation_precision_guard.py": "4b88b8d57acbb12f05daeca007c5306ffa3f58e130eaf78dd65fa42a929a4707",
+        "navigation_precision_repair_kernels.py": "351ff66d176b7dea45ab733b16db06b73091e94715c9acca45915ebb2b95e3cc"
+      },
+      "frozen_launch_table": {
+        "frozen": true,
+        "prepared_projection_count": 4,
+        "prepared_projections": [
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 6144,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              1536,
+              1
+            ],
+            "scales_stride": [
+              6144,
+              1
+            ],
+            "qzeros_stride": [
+              1536,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 0,
+              "_reduce_splits": 0
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 4096,
+            "n": 2560,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              640,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              640,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 19456,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              4864,
+              1
+            ],
+            "scales_stride": [
+              19456,
+              1
+            ],
+            "qzeros_stride": [
+              4864,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 9728,
+            "n": 2560,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              640,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              640,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 12,
+              "_reduce_splits": 1
+            }
+          }
+        ],
+        "cache": {
+          "_quantize_a4_groups": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_quantize_a8_rows": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_linear_repair": {
+            "count": 12,
+            "key_sha256": [
+              "070f6debb175898713c054e21f5a12b953318d690ad88454cf7c1808e4c55975",
+              "28c9250ae1a136c593dedbf12899df480207ad208ececb5f740c3a4e5680f0dc",
+              "3ce7e400e0dbe415cfb4fab9507a91609fac08b0096cd537149e092bbe682178",
+              "93871b1aba63ad6d6cc70bc48fedab138478a5aa9803b441a9cae47d83bf16fc",
+              "96a9d6ad8f1de79e0eed9e354b2f706d3ffc95fc6edd29cacc4a99e8f651759a",
+              "ab7f52b8ea1ed76466b1f86269f96710dd8f421b47205a7e04ca41c0112977ea",
+              "c62e5ea9c7534d03583969435f7ae61e66ca63276a8e1c908a1c5e0f40a768fe",
+              "dd09c89e03039bb2b35c6d211b4048e4f382b4a9ec32fcd056fe4d5c6f8282cd",
+              "dd10776e479e5667c26c365a6eb2b1628bbec81365b56461b0a4ffb17368293a",
+              "e29c05b46a6fb17b273ea57a6250dc8a3e2edcbe02b460ce07e6d74a1db7c50e",
+              "f517c97d14855cff64339a58e23ae415130e34b793ccd0ad05180b9a559dc462",
+              "f8fec5844ee015b0de08b0cdc9081acbfa3be026c0fc51cab952f95a7cd5f006"
+            ]
+          },
+          "_reduce_splits": {
+            "count": 1,
+            "key_sha256": [
+              "2a6cbf0b0757427ba09a065e70f98f0ef6e3c07ebef0b601a8723632864e2edf"
+            ]
+          }
+        },
+        "cache_unchanged_since_freeze": true,
+        "private_cold_compile_guard_installed": true,
+        "allowed_dynamic_rows": [
+          1,
+          3072
+        ],
+        "pointer_alignment_bytes": 16,
+        "disabled_specialization": {
+          "_linear_repair": [
+            "M"
+          ],
+          "_reduce_splits": [
+            "SIZE"
+          ]
+        }
+      },
+      "original_smoke_input_tensors": {
+        "701": {
+          "input_ids": {
+            "shape": [
+              1,
+              701
+            ],
+            "dtype": "torch.int64",
+            "sha256": "34e296b783323f853154bf09afc2aecc5e8f69daeb2d4e71bc11cb1214c37f86"
+          },
+          "pixel_values": {
+            "shape": [
+              2400,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4b6dc3971ec662309c5e0250b5737a6a7bbcd72f3e42e9083e9d8dd3ef7276af"
+          }
+        },
+        "2815": {
+          "input_ids": {
+            "shape": [
+              1,
+              2815
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c60e2f2166c9f470faf19a8140c124954c91119cbcccb00c37b9e23b68cbe1da"
+          },
+          "pixel_values": {
+            "shape": [
+              10800,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7f631a78da9d9d67793617e11c0b185cda6708b5aaa184dec34a37af1c6b91f1"
+          }
+        }
+      },
+      "old_system_timing_reused": false,
+      "new_system_fixed_four_cell_evidence": false,
+      "evidence_scope": "Only repaired recipe, checkpoint and frozen kernel identity are reused. Natural-output smoke and effective execution are checked anew."
+    },
+    "gptq_w4a4": {
+      "report": "reports/navigation_repair_20261114_continuation_gptq_w4a4_100.json",
+      "report_sha256": "61ec98f1cc9d944818865b406cbc131f49e85cf1e8ccc436445294545648eb7a",
+      "recipe": {
+        "algorithm": "gptq",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "model": "models/SimpleVLN_Qwen3VL_4B_RL_GPTQ_stage2_20261109",
+        "keep_ratio": 1.0,
+        "activation_recipe": "dynamic_per_token_per_group128_symmetric_maxabs_narrow_range",
+        "compute": "int8_mma",
+        "activation_storage": "packed_int4",
+        "method": "gptq",
+        "previous_activation_recipe": "dynamic_per_token_symmetric_maxabs_narrow_range",
+        "activation_storage_bits": 4,
+        "native_int4_mma": false,
+        "kernel_variant": "balanced",
+        "launch_policy": "explicit startup preparation then frozen; no online tuning or cold compilation"
+      },
+      "model_weights_sha256": "2479144ad32b5209cfb7f3b0927d863492e2894cc742603a2567c2802e99260f",
+      "model_config_sha256": "fc18ed52e9298aa32ce48b06e33ab058020de2487534eff9a45455f3e7bd2351",
+      "legacy_sources_sha256": {
+        "serve_navigation_stage2.py": "cf2f933092dfce6e833425c7cddba9992b81faa86af7cac7e6f7293275afcf72",
+        "navigation_stage2_common.py": "473c7ba7548892eaebd31916d494484238c8c66586e6a22d1d000f26a32474c1",
+        "navigation_stage2_runtime.py": "30fb4aa9392234bb32cd73aa7f6987ea52d70652b8c0c4ff88d3f2e874db00ad",
+        "navigation_stage2_selection.py": "e3f7f2037bab002774c975936d972f25bf8340ed3a51036d4f61fdd4a12dd335",
+        "navigation_stage2_module_map.py": "13f8b97438baa4a1e13d284ba4c3bab94f3d1484dc4c9807003ed0001c7d5bc8",
+        "navigation_dart_kv_layout.py": "1e81a4c8b9e37eb20b73f3fba6d51c41901c2536496f68fa3f928ece61994ec1",
+        "navigation_awq_dart_guard.py": "c9b0387891fb88cd852b05e15d5c3b7704c05aa9e3a76bffdf0da3a297600870",
+        "navigation_awq_dart_profiles.py": "c93179f9559c7ca811d3c351320617e95a5c3a5ebef4c39a3f887463fea65204",
+        "navigation_dart_profiles.py": "8bae999c0bd2ba7587a988bc5bad95fb507a4709e69d77c16ebea544223439e1",
+        "navigation_w4a16_fix_runtime.py": "9c06aeae3014c278bea0fd610f4a587f57f1f1ad5be4ec1bb8fe9e12f55ebd0d",
+        "navigation_repair_runtime.py": "e3ca4c02732d531f85a3a6306966549d31e8217c056a7d5a8cf3d91f51813ae8",
+        "navigation_precision_repair_module_map.py": "fa877a5838c9c149264262f069cecbeda71595527ca0b8295c8d243767588809",
+        "serve_navigation_precision_repair.py": "6dc4317f0665780215cfda32d084654dc4e542e52d34e6caa0ca4e16baeb138c",
+        "navigation_precision_repair_runtime.py": "39fc055d15a7af9d794b89d16cce7a24cb4aa9738cb8b72e50677265d976b527",
+        "navigation_precision_guard.py": "4b88b8d57acbb12f05daeca007c5306ffa3f58e130eaf78dd65fa42a929a4707",
+        "navigation_precision_repair_kernels.py": "351ff66d176b7dea45ab733b16db06b73091e94715c9acca45915ebb2b95e3cc"
+      },
+      "frozen_launch_table": {
+        "frozen": true,
+        "prepared_projection_count": 4,
+        "prepared_projections": [
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 6144,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              768,
+              1
+            ],
+            "scales_stride": [
+              6144,
+              1
+            ],
+            "qzeros_stride": [
+              768,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 0,
+              "_reduce_splits": 0
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 1,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 4096,
+            "n": 2560,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              320,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              320,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 1,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 19456,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              2432,
+              1
+            ],
+            "scales_stride": [
+              19456,
+              1
+            ],
+            "qzeros_stride": [
+              2432,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 9728,
+            "n": 2560,
+            "weight_bits": 4,
+            "activation_bits": 4,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              320,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              320,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 2,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 3,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 12,
+              "_reduce_splits": 1
+            }
+          }
+        ],
+        "cache": {
+          "_quantize_a4_groups": {
+            "count": 3,
+            "key_sha256": [
+              "30dd21eea510f0a40e29b7baeffe583cfce67914604024e40931008a1cb37add",
+              "ce93de3d3a9ecaf72eef797edb048ac5cab3d978aaeee357c230ccc0f0f69235",
+              "f71a7f7465af67fbed601bf749e644a3bcc8d3845e0715bc226d2d7352891d69"
+            ]
+          },
+          "_quantize_a8_rows": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_linear_repair": {
+            "count": 12,
+            "key_sha256": [
+              "36846b4895f13ca60a1ba0b1f866c83fbad14baa0e7349feb066f43be49cf5c0",
+              "3d87c03655fb85f885532d8ce3bd296c106869e7b655c2cf0878fadc05897007",
+              "50189530322bb2d584321961aeacf9070198dfeeda98889d6bd07ae9d79a9c55",
+              "9f4a94c64a13643b0c1f7f6a4f54a0c4f4dd49c3b4edff861bcf2e9b27ee8a5e",
+              "a2e2a55217f4718fa6ec056069c44003c1ee798170964da3674950c242b7d70a",
+              "bed36111fa3c45d4f93e6161766374e4453bcb30b23197880eed9e0889bf9354",
+              "c9f19c085f6472e79db4a7d5ae395cf5f33b8ace935e123aeb5461007fbe72fd",
+              "ce26209a0fa9d069dcf59f07e99826c67bb4cf7e7af2c842eaefb46e5763d2cb",
+              "d1988e9c52421fc1f01b9ae32010a3b402eca830f96fa6b7a0ef528948b41d18",
+              "d23f0062fd0c6e20be3c875e4957a89e07a4c2b3e88fd993a0c95a06b920f6b0",
+              "d27d07e0c311aacca16657c69935dc81d7968cd1f8f35ea0f95e91073efdcfdf",
+              "db21df30c0fe79864c88c28833dc56701eb0f59a8330bc88bcd194895ee9e87e"
+            ]
+          },
+          "_reduce_splits": {
+            "count": 1,
+            "key_sha256": [
+              "2a6cbf0b0757427ba09a065e70f98f0ef6e3c07ebef0b601a8723632864e2edf"
+            ]
+          }
+        },
+        "cache_unchanged_since_freeze": true,
+        "private_cold_compile_guard_installed": true,
+        "allowed_dynamic_rows": [
+          1,
+          3072
+        ],
+        "pointer_alignment_bytes": 16,
+        "disabled_specialization": {
+          "_linear_repair": [
+            "M"
+          ],
+          "_reduce_splits": [
+            "SIZE"
+          ]
+        }
+      },
+      "original_smoke_input_tensors": {
+        "701": {
+          "input_ids": {
+            "shape": [
+              1,
+              701
+            ],
+            "dtype": "torch.int64",
+            "sha256": "34e296b783323f853154bf09afc2aecc5e8f69daeb2d4e71bc11cb1214c37f86"
+          },
+          "pixel_values": {
+            "shape": [
+              2400,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4b6dc3971ec662309c5e0250b5737a6a7bbcd72f3e42e9083e9d8dd3ef7276af"
+          }
+        },
+        "2815": {
+          "input_ids": {
+            "shape": [
+              1,
+              2815
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c60e2f2166c9f470faf19a8140c124954c91119cbcccb00c37b9e23b68cbe1da"
+          },
+          "pixel_values": {
+            "shape": [
+              10800,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7f631a78da9d9d67793617e11c0b185cda6708b5aaa184dec34a37af1c6b91f1"
+          }
+        }
+      },
+      "old_system_timing_reused": false,
+      "new_system_fixed_four_cell_evidence": false,
+      "evidence_scope": "Only repaired recipe, checkpoint and frozen kernel identity are reused. Natural-output smoke and effective execution are checked anew."
+    },
+    "gptq_w8a16": {
+      "report": "reports/navigation_repair_20261114_continuation_gptq_w8a16_100.json",
+      "report_sha256": "52e7479dcada4e208abecd288bbb205bb091e5998e6ed76bdbf399b69f7485ba",
+      "recipe": {
+        "algorithm": "gptq",
+        "weight_bits": 8,
+        "activation_bits": 16,
+        "model": "models/SimpleVLN_Qwen3VL_4B_RL_GPTQ_W8_20261110",
+        "keep_ratio": 1.0,
+        "activation_recipe": "none",
+        "compute": "fp16_mma",
+        "activation_storage": "fp16",
+        "method": "gptq",
+        "previous_activation_recipe": "none",
+        "activation_storage_bits": 16,
+        "native_int4_mma": false,
+        "kernel_variant": "balanced",
+        "launch_policy": "explicit startup preparation then frozen; no online tuning or cold compilation"
+      },
+      "model_weights_sha256": "1bd5b9762f0d742f2119608caa050761b3315fceee3f85c86472d17be20194c9",
+      "model_config_sha256": "7888d895e07f812e1683a452bc1fd979599e7b75621515be11b92028a7c271c5",
+      "legacy_sources_sha256": {
+        "serve_navigation_stage2.py": "cf2f933092dfce6e833425c7cddba9992b81faa86af7cac7e6f7293275afcf72",
+        "navigation_stage2_common.py": "473c7ba7548892eaebd31916d494484238c8c66586e6a22d1d000f26a32474c1",
+        "navigation_stage2_runtime.py": "30fb4aa9392234bb32cd73aa7f6987ea52d70652b8c0c4ff88d3f2e874db00ad",
+        "navigation_stage2_selection.py": "e3f7f2037bab002774c975936d972f25bf8340ed3a51036d4f61fdd4a12dd335",
+        "navigation_stage2_module_map.py": "13f8b97438baa4a1e13d284ba4c3bab94f3d1484dc4c9807003ed0001c7d5bc8",
+        "navigation_dart_kv_layout.py": "1e81a4c8b9e37eb20b73f3fba6d51c41901c2536496f68fa3f928ece61994ec1",
+        "navigation_awq_dart_guard.py": "c9b0387891fb88cd852b05e15d5c3b7704c05aa9e3a76bffdf0da3a297600870",
+        "navigation_awq_dart_profiles.py": "c93179f9559c7ca811d3c351320617e95a5c3a5ebef4c39a3f887463fea65204",
+        "navigation_dart_profiles.py": "8bae999c0bd2ba7587a988bc5bad95fb507a4709e69d77c16ebea544223439e1",
+        "navigation_w4a16_fix_runtime.py": "9c06aeae3014c278bea0fd610f4a587f57f1f1ad5be4ec1bb8fe9e12f55ebd0d",
+        "navigation_repair_runtime.py": "e3ca4c02732d531f85a3a6306966549d31e8217c056a7d5a8cf3d91f51813ae8",
+        "navigation_precision_repair_module_map.py": "fa877a5838c9c149264262f069cecbeda71595527ca0b8295c8d243767588809",
+        "serve_navigation_precision_repair.py": "6dc4317f0665780215cfda32d084654dc4e542e52d34e6caa0ca4e16baeb138c",
+        "navigation_precision_repair_runtime.py": "39fc055d15a7af9d794b89d16cce7a24cb4aa9738cb8b72e50677265d976b527",
+        "navigation_precision_guard.py": "4b88b8d57acbb12f05daeca007c5306ffa3f58e130eaf78dd65fa42a929a4707",
+        "navigation_precision_repair_kernels.py": "351ff66d176b7dea45ab733b16db06b73091e94715c9acca45915ebb2b95e3cc"
+      },
+      "frozen_launch_table": {
+        "frozen": true,
+        "prepared_projection_count": 4,
+        "prepared_projections": [
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 6144,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              1536,
+              1
+            ],
+            "scales_stride": [
+              6144,
+              1
+            ],
+            "qzeros_stride": [
+              1536,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 0,
+              "_reduce_splits": 0
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 4096,
+            "n": 2560,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              640,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              640,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 3,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 2560,
+            "n": 19456,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              4864,
+              1
+            ],
+            "scales_stride": [
+              19456,
+              1
+            ],
+            "qzeros_stride": [
+              4864,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 6,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            }
+          },
+          {
+            "device": "cuda:0",
+            "k": 9728,
+            "n": 2560,
+            "weight_bits": 8,
+            "activation_bits": 16,
+            "variant": "balanced",
+            "prepared_rows": [
+              1,
+              16,
+              17,
+              701,
+              2815,
+              2816
+            ],
+            "continuous_strides": true,
+            "qweight_stride": [
+              640,
+              1
+            ],
+            "scales_stride": [
+              2560,
+              1
+            ],
+            "qzeros_stride": [
+              640,
+              1
+            ],
+            "pointer_alignment_bytes": 16,
+            "cache_counts_before": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 9,
+              "_reduce_splits": 1
+            },
+            "cache_counts_after": {
+              "_quantize_a4_groups": 0,
+              "_quantize_a8_rows": 0,
+              "_linear_repair": 12,
+              "_reduce_splits": 1
+            }
+          }
+        ],
+        "cache": {
+          "_quantize_a4_groups": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_quantize_a8_rows": {
+            "count": 0,
+            "key_sha256": []
+          },
+          "_linear_repair": {
+            "count": 12,
+            "key_sha256": [
+              "070f6debb175898713c054e21f5a12b953318d690ad88454cf7c1808e4c55975",
+              "28c9250ae1a136c593dedbf12899df480207ad208ececb5f740c3a4e5680f0dc",
+              "3ce7e400e0dbe415cfb4fab9507a91609fac08b0096cd537149e092bbe682178",
+              "93871b1aba63ad6d6cc70bc48fedab138478a5aa9803b441a9cae47d83bf16fc",
+              "96a9d6ad8f1de79e0eed9e354b2f706d3ffc95fc6edd29cacc4a99e8f651759a",
+              "ab7f52b8ea1ed76466b1f86269f96710dd8f421b47205a7e04ca41c0112977ea",
+              "c62e5ea9c7534d03583969435f7ae61e66ca63276a8e1c908a1c5e0f40a768fe",
+              "dd09c89e03039bb2b35c6d211b4048e4f382b4a9ec32fcd056fe4d5c6f8282cd",
+              "dd10776e479e5667c26c365a6eb2b1628bbec81365b56461b0a4ffb17368293a",
+              "e29c05b46a6fb17b273ea57a6250dc8a3e2edcbe02b460ce07e6d74a1db7c50e",
+              "f517c97d14855cff64339a58e23ae415130e34b793ccd0ad05180b9a559dc462",
+              "f8fec5844ee015b0de08b0cdc9081acbfa3be026c0fc51cab952f95a7cd5f006"
+            ]
+          },
+          "_reduce_splits": {
+            "count": 1,
+            "key_sha256": [
+              "2a6cbf0b0757427ba09a065e70f98f0ef6e3c07ebef0b601a8723632864e2edf"
+            ]
+          }
+        },
+        "cache_unchanged_since_freeze": true,
+        "private_cold_compile_guard_installed": true,
+        "allowed_dynamic_rows": [
+          1,
+          3072
+        ],
+        "pointer_alignment_bytes": 16,
+        "disabled_specialization": {
+          "_linear_repair": [
+            "M"
+          ],
+          "_reduce_splits": [
+            "SIZE"
+          ]
+        }
+      },
+      "original_smoke_input_tensors": {
+        "701": {
+          "input_ids": {
+            "shape": [
+              1,
+              701
+            ],
+            "dtype": "torch.int64",
+            "sha256": "34e296b783323f853154bf09afc2aecc5e8f69daeb2d4e71bc11cb1214c37f86"
+          },
+          "pixel_values": {
+            "shape": [
+              2400,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "4b6dc3971ec662309c5e0250b5737a6a7bbcd72f3e42e9083e9d8dd3ef7276af"
+          }
+        },
+        "2815": {
+          "input_ids": {
+            "shape": [
+              1,
+              2815
+            ],
+            "dtype": "torch.int64",
+            "sha256": "c60e2f2166c9f470faf19a8140c124954c91119cbcccb00c37b9e23b68cbe1da"
+          },
+          "pixel_values": {
+            "shape": [
+              10800,
+              1536
+            ],
+            "dtype": "torch.float32",
+            "sha256": "7f631a78da9d9d67793617e11c0b185cda6708b5aaa184dec34a37af1c6b91f1"
+          }
+        }
+      },
+      "old_system_timing_reused": false,
+      "new_system_fixed_four_cell_evidence": false,
+      "evidence_scope": "Only repaired recipe, checkpoint and frozen kernel identity are reused. Natural-output smoke and effective execution are checked anew."
+    }
+  },
+  "frozen_sources_sha256": {
+    "checks/navigation_awq_dart_guard.py": "c9b0387891fb88cd852b05e15d5c3b7704c05aa9e3a76bffdf0da3a297600870",
+    "checks/navigation_awq_dart_profiles.py": "c93179f9559c7ca811d3c351320617e95a5c3a5ebef4c39a3f887463fea65204",
+    "checks/navigation_dart_kv_layout.py": "1e81a4c8b9e37eb20b73f3fba6d51c41901c2536496f68fa3f928ece61994ec1",
+    "checks/navigation_dart_profiles.py": "8bae999c0bd2ba7587a988bc5bad95fb507a4709e69d77c16ebea544223439e1",
+    "checks/navigation_latency_inprocess_20261120.py": "52d55d4b7305de9099178fdbb17e39ca9c7f06ee0f662030498342abb300e3c3",
+    "checks/navigation_precision_guard.py": "4b88b8d57acbb12f05daeca007c5306ffa3f58e130eaf78dd65fa42a929a4707",
+    "checks/navigation_precision_quality.py": "afd82ed59c1abf753f0eac3e4b75e71aef2bb3d6a43b7bdc980ff14274973605",
+    "checks/navigation_precision_repair_kernels.py": "351ff66d176b7dea45ab733b16db06b73091e94715c9acca45915ebb2b95e3cc",
+    "checks/navigation_precision_repair_module_map.py": "fa877a5838c9c149264262f069cecbeda71595527ca0b8295c8d243767588809",
+    "checks/navigation_precision_repair_runtime.py": "39fc055d15a7af9d794b89d16cce7a24cb4aa9738cb8b72e50677265d976b527",
+    "checks/navigation_repair_runtime.py": "e3ca4c02732d531f85a3a6306966549d31e8217c056a7d5a8cf3d91f51813ae8",
+    "checks/navigation_stage2_common.py": "473c7ba7548892eaebd31916d494484238c8c66586e6a22d1d000f26a32474c1",
+    "checks/navigation_stage2_module_map.py": "13f8b97438baa4a1e13d284ba4c3bab94f3d1484dc4c9807003ed0001c7d5bc8",
+    "checks/navigation_stage2_runtime.py": "30fb4aa9392234bb32cd73aa7f6987ea52d70652b8c0c4ff88d3f2e874db00ad",
+    "checks/navigation_stage2_selection.py": "e3f7f2037bab002774c975936d972f25bf8340ed3a51036d4f61fdd4a12dd335",
+    "checks/navigation_w4a16_fix_runtime.py": "9c06aeae3014c278bea0fd610f4a587f57f1f1ad5be4ec1bb8fe9e12f55ebd0d",
+    "checks/navigation_w4a8_opt_kernels_20261130.py": "2a10477eac0279e17989f8bbe47089695082c8704fa4f4b7e377561c24e88a9f",
+    "checks/navigation_w4a8_opt_module_map_20261130.py": "01260946cfc11c3b7fa08a0c8d87cda758ef3b6c0db4d6b1787134f5cf423e39",
+    "checks/navigation_w4a8_opt_runtime_20261130.py": "ee1b813442c061ab26aa50c3a1b3bfd5f4ee8f1468ca7ecfdadfcbfe16a6dbef",
+    "checks/run_closed_loop_baseline.py": "fca113731e8f7e4da21a1f5ce8f8ce586b45443f1d5a5c5f5f355633a870d385",
+    "checks/run_navigation_latency_navigation_20261120.py": "d442f21645f25b7a8eb23f6a511c94657138620c82bbbe0a0b96e8e2a848b843",
+    "checks/run_navigation_latency_study_20261120.py": "d8c6f33c93fc3b1a7d53a7fdbd5f8ee90feb387f1f9c5538c3365fb1e9e5067d",
+    "checks/run_navigation_precision_diagnostic.py": "5f8be04ae9b9b78461a8b7c3762b77ae637203d527e1e99c88d6f62a36a27caf",
+    "checks/run_navigation_repair_checked.py": "0e2596e3c61c41d4050108c2a21db65b794e90545cd20f5fca52e592472b12a5",
+    "checks/run_navigation_w4a8_opt_20261130.py": "134b83d4d06424c4e364874dc6453ca5a7fad4d19ebd536344f35b4674c31690",
+    "checks/run_navigation_w4a8_opt_navigation_20261130.py": "25c9dc841a56f0a1da5ae703d8c3c833d6b90b5b22f511ea44b6249717c6a6a3",
+    "checks/serve_navigation_stage2.py": "cf2f933092dfce6e833425c7cddba9992b81faa86af7cac7e6f7293275afcf72",
+    "checks/serve_navigation_w4a8_opt_20261130.py": "d139d3a69f416be44c871f0d84a1dd53b3f92b9d6b6ad1a8fb02881b0616a986",
+    "checks/simplevln_env.py": "7d6fc47cc03c3aace6b7e9687798913c316a5269efbd7463e6797f116b454183",
+    "checks/simplevln_policy.py": "e73eb87dfa0946a42fc9b8efb4e1911ac41e382478a0ace24e5e5e19cd8132bc",
+    "scripts/run_habitat_task_python.sh": "687ec1aeffacd38a2d85786635a91843ff1b1ccc525cf8c5d8954570aac886b5",
+    "tmp/habitat_setup/navigation_source_review/eval/vln/eval.py": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+    "checks/serve_navigation_precision_newsystem_20261201.py": "c854b1f4ced670f1e45fd56df1deb82a6d9f73d5365a1f089dd4dfb5f219bccf",
+    "checks/serve_navigation_precision_repair.py": "6dc4317f0665780215cfda32d084654dc4e542e52d34e6caa0ca4e16baeb138c",
+    "checks/run_navigation_precision_newsystem_20261201.py": "8c16da91fe739e80c4a348ecdfcf7d5e726522317f2246b5a4c779c76f9e617c",
+    "checks/audit_navigation_w4a8_reuse_20261201.py": "bf4459e41717fc593c7531d7996af76574c9ecacd27aac25aaf9db55e8df6162",
+    "checks/navigation_repair_output_gate.py": "46d634fc4998793f6079ca380b005ce5fae54bfd607325f118d6817597f122c1",
+    "checks/check_navigation_awq_dart_request.py": "8175bd0f192cba4612fc6617683d3599fa41e16cccd033d7d9a927f59f10a478",
+    "checks/collect_navigation_stage2.py": "f94ce8de3fe752f825515968233ff86720b1121e62529e9ce2764bcc6e14fef1",
+    "checks/run_navigation_w4a16_fixes.py": "c32661a29f91fe1ad80b9bf44e3815be5a1251be29ccfd2c20cb658447287d6e",
+    "checks/summarize_navigation_latency_20261120.py": "0bd36efc0d71831b2caaac20c934fb41fa16c2e443debd2704b484567da29509",
+    "setup/navigation-precision-20261110.json": "43b47a3860f2761f134005ec9e16abfaa194abc7246ed517d9fd4cf12b109f22"
+  },
+  "common_engine": {
+    "dtype": "float16",
+    "tp": 1,
+    "dp": 1,
+    "session_len": 4096,
+    "max_batch_size": 1,
+    "max_prefill_token_num": 3072,
+    "num_gpu_blocks": 64,
+    "block_size": 64,
+    "prefill_interval": 2,
+    "eager_mode": false,
+    "enable_prefix_caching": false,
+    "enable_microbatch": false,
+    "quant_policy": 0,
+    "distributed_executor_backend": "uni"
+  },
+  "timing": "Exclude two explicit natural shape smokes, two evaluator warmups, and final natural flush. Recompute quantiles from raw requests.",
+  "memory": "Whole-card 200ms samples for each original evaluator lifetime, including evaluator warmups/environment; excludes service startup/shape smokes/flush.",
+  "evidence_scope": "No matched four-cell new-system evidence is claimed. Reuse only repaired recipe/weight/kernel identities; validate natural smoke and effective execution anew.",
+  "resume_policy": "Reuse only accepted completed20 checkpoints with matching result SHA and roster; preserve failed attempts and create a new numbered attempt.",
+  "stage1_completion_binding": {
+    "path": "reports/navigation_w4a8_same100_20261201.json",
+    "sha256": "2f777782932adbf993538b1cca21ca287eabf07e8f44feca133861d385ea5ebb",
+    "groups_sha256": "21a2feef87f810ec8aec14055c6fdd802a4d96f8741e2643cea4303ba3a39396",
+    "status": "complete",
+    "snapshot": "logs/navigation_quant_20261201/stage2_stage1_completion_snapshot.json",
+    "groups": {
+      "awq_old_w4a8": 100,
+      "awq_candidate": 100,
+      "gptq_old_w4a8": 100,
+      "gptq_candidate": 100
+    }
+  }
+}

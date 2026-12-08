@@ -172,3 +172,23 @@ SR/SPL 保留全部固定案例作为分母；延迟只统计真实模型请求�
 这会加载模型并运行 GPU 测量，应确保没有其他任务争用 GPU，不复用已有结果目录。历史冻结表和固定输入与原环境绑定；环境或输入变化时，应作为新的实验记录，不更改旧哈希来绕过验证。343 条回放和原始结果重新审计还依赖本地历史轨迹、输入及固定实验目录，不能仅凭归档摘要在干净克隆中重建。
 
 候选代码并非全部已通过落地验证。宽 W4 内核部分输出不一致；视觉缓存未通过严格特征一致性检查；稳定 W4 全配置比较因用户要求收尾而中断。新的 INT8 prefill 仅有微基准和静态结果，完整模型适配器尚未执行。各候选协议、失败记录和源码保留用于研究追溯，正式结论以总结中已完成的匹配实验为准。
+
+
+## 2026 年 12 月百例专项
+
+固定名单保存在 [original100.json](../data/baseline/navigation_repair_20261112/original100.json)。每个配置使用同一组案例号和轨迹号。下列入口对应当时冻结的环境、代码和配置。第一轮 W4A8 专项在同 20 例后补跑 80 例，后续专项的筛选与百例复用范围见各报告。
+
+| 实验 | 运行或续跑入口 | 汇总入口 |
+|---|---|---|
+| W4A8 首轮 | `checks/run_navigation_quant_20261201.py` | `checks/summarize_navigation_quant_20261201.py` |
+| 通用新系统九种精度 | `checks/run_navigation_precision_newsystem_20261201.py` | `checks/summarize_navigation_precision_newsystem_20261201.py` |
+| W4A8 后续四项优化 | `checks/run_navigation_w4a8_winner100_20261205.py` | `checks/summarize_w4a8_winner100_20261205.py` |
+| W4A16 | `checks/run_w4a16_selected_same100_20261206.py` | `checks/summarize_w4a16_selected_same100_20261206.py` |
+| W4A4 | `checks/run_navigation_w4a4_selected_same100_20261206.py` | `checks/summarize_navigation_w4a4_selected_same100_20261206.py` |
+| W8A16 | `checks/run_navigation_w8a16_20261207.py` | `checks/summarize_navigation_w8a16_20261207.py` |
+| W8A8 | `checks/run_navigation_w8a8_20261207.py` | `checks/summarize_navigation_w8a8_20261207.py` |
+| FP16＋DART 75% | `checks/run_navigation_fp16_dart75_opt_20261207.py`（四例），`checks/run_fp16_dart75_same100_verified_20261207.py`（百例） | `checks/summarize_fp16_dart75_same100_20261207.py` |
+
+可直接下载[机器可读汇总](../reports/project_progress_20261208.json)和[逐案例 CSV](../reports/navigation_same100_cases_20261208.csv)。CSV 按轮次、配置和版本记录成功、SPL、有效请求数与案例内的分位数。每组有 100 行，跨轮比较会再次列出复用的基线。按组平均成功标记和 SPL 可复核表中导航质量。汇总表的单步延迟 P50/P95 则需合并所有有效请求后计算，逐例分位数不能直接平均得到该值。
+
+[冻结配置索引](../setup/reproduction/navigation_20261208/archive_manifest.json)记录选定的协议与入选配置。历史控制器会核验模型及源码 SHA256、有效引擎配置、案例身份和已接受的运行记录。完整重跑还需要匹配的权重、授权的 Habitat 场景、历史输入和本地运行目录。历史报告中的同名详细 JSON 和 `logs/` 来源由项目本地保留。DART 百例按模拟器实际执行顺序核对逐请求计时，再按案例号和轨迹号配对；归档中的校验修订保留了首批已完成的导航证据。

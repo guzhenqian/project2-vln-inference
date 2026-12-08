@@ -1,0 +1,175 @@
+{
+  "status": "historical_metadata_archive",
+  "date_local": "2026-12-08",
+  "scope": "FP16+DART 75%、W4A8、W4A16、W4A4、W8A16、W8A8 及新系统九组百例实验的冻结配置和候选选择凭据。",
+  "fields": {
+    "source": "历史文件的仓库相对路径。",
+    "archive": "公开副本的仓库相对路径。",
+    "source_sha256": "本地历史原件的 SHA256。",
+    "sha256": "公开归档字节的 SHA256。",
+    "original_bytes": "原始 JSON 的逐字节副本。",
+    "selected_fields": "只归档实验元数据、哈希和相对路径，原件和摘要分别计算哈希。"
+  },
+  "entries": [
+    {
+      "source": "logs/navigation_fp16_dart75_opt_20261207/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/dart75/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "cb76a83a94f68f88113d874a1a92d1b3a9b93bb4ad9eec230f8275f2f5d51987",
+      "sha256": "cb76a83a94f68f88113d874a1a92d1b3a9b93bb4ad9eec230f8275f2f5d51987",
+      "bytes": 10491
+    },
+    {
+      "source": "logs/navigation_fp16_dart75_opt_20261207/selection.json",
+      "archive": "setup/reproduction/navigation_20261208/dart75/selection.json",
+      "mode": "original_bytes",
+      "source_sha256": "90691fb707483ddd35e2099690d44845b64411a68570791074afe6eeca2dec99",
+      "sha256": "90691fb707483ddd35e2099690d44845b64411a68570791074afe6eeca2dec99",
+      "bytes": 3405
+    },
+    {
+      "source": "logs/navigation_fp16_dart75_opt_20261207/same100_v1/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/dart75/same100_v1/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "724e9d3d48c3d86e21a07515cada718115606277d609aaac7bbad95fa04d4c02",
+      "sha256": "724e9d3d48c3d86e21a07515cada718115606277d609aaac7bbad95fa04d4c02",
+      "bytes": 12915
+    },
+    {
+      "source": "logs/navigation_fp16_dart75_opt_20261207/same100_v1/audit_order_v2.json",
+      "archive": "setup/reproduction/navigation_20261208/dart75/same100_v1/audit_order_v2.json",
+      "mode": "original_bytes",
+      "source_sha256": "0c819aa77a7d68bc51db99af42e24a02736428feae8e9d4198b9a1d4f5204719",
+      "sha256": "0c819aa77a7d68bc51db99af42e24a02736428feae8e9d4198b9a1d4f5204719",
+      "bytes": 385
+    },
+    {
+      "source": "logs/navigation_w8a16_20261207/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w8a16/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d",
+      "sha256": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d",
+      "bytes": 42354
+    },
+    {
+      "source": "logs/navigation_w8a16_20261207/selection.json",
+      "archive": "setup/reproduction/navigation_20261208/w8a16/selection.json",
+      "mode": "original_bytes",
+      "source_sha256": "b547c529f02bd1e5217250ff24edf4eb98d233dd95d4343685b18b0e7caceb3e",
+      "sha256": "b547c529f02bd1e5217250ff24edf4eb98d233dd95d4343685b18b0e7caceb3e",
+      "bytes": 6360
+    },
+    {
+      "source": "logs/navigation_w8a8_20261207/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w8a8/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "98091e2076967ba7d37c2b9c2686106486eaa05c2fcc608cce749e5e979a6f25",
+      "sha256": "98091e2076967ba7d37c2b9c2686106486eaa05c2fcc608cce749e5e979a6f25",
+      "bytes": 36964
+    },
+    {
+      "source": "logs/navigation_w8a8_20261207/selection.json",
+      "archive": "setup/reproduction/navigation_20261208/w8a8/selection.json",
+      "mode": "original_bytes",
+      "source_sha256": "0629d0d1fafa908cc9e8fd92d49600d801f7b22d1752510bd64ac605c294778a",
+      "sha256": "0629d0d1fafa908cc9e8fd92d49600d801f7b22d1752510bd64ac605c294778a",
+      "bytes": 5303
+    },
+    {
+      "source": "logs/navigation_w4a8_winner100_20261205/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a8/protocol_summary.json",
+      "mode": "selected_fields",
+      "source_sha256": "d724ba9b2050526703b542885d9ea944fc4c6d778ad0d67389d505190789938a",
+      "sha256": "19e80e02486fdda1552d2112c91ca1b8e0f527805519e7cdb1c12945e56e97ed",
+      "bytes": 12773
+    },
+    {
+      "source": "logs/navigation_w4a4_pilot_20261206/same100_v1/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a4/same100_v1/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "1ae5438b2a05b9fdc53f29b93025f275a8385d8342579fbb1ce71ce416b25166",
+      "sha256": "1ae5438b2a05b9fdc53f29b93025f275a8385d8342579fbb1ce71ce416b25166",
+      "bytes": 21732
+    },
+    {
+      "source": "logs/navigation_w4a4_pilot_20261206/fixed_input_v1/selection.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a4/fixed_input_v1/selection.json",
+      "mode": "original_bytes",
+      "source_sha256": "9070135fc1c71022fdc161f9b309b20cd63779a7f9734256bba15fe67722f1e3",
+      "sha256": "9070135fc1c71022fdc161f9b309b20cd63779a7f9734256bba15fe67722f1e3",
+      "bytes": 26644
+    },
+    {
+      "source": "logs/navigation_w4a4_pilot_20261206/packed_followup_v1/selection.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a4/packed_followup_v1/selection.json",
+      "mode": "original_bytes",
+      "source_sha256": "c900b5e9d3e3e561215b302eb860bc76d5a8042cf7e552c7483a85102f8fe57d",
+      "sha256": "c900b5e9d3e3e561215b302eb860bc76d5a8042cf7e552c7483a85102f8fe57d",
+      "bytes": 27176
+    },
+    {
+      "source": "logs/navigation_w4a16_selected_same100_20261206/awq/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a16/awq/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "f2e95ddb7908ddaa7698eb566f8e8c628f23da8e3d8aaaa5351bcb75148741e3",
+      "sha256": "f2e95ddb7908ddaa7698eb566f8e8c628f23da8e3d8aaaa5351bcb75148741e3",
+      "bytes": 8891
+    },
+    {
+      "source": "logs/navigation_w4a16_selected_same100_20261206/gptq/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a16/gptq/protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "a34d8e9eaeb10bcf485b83e3889f4ef3f3fce3f954a9e56ed97d041ed0609695",
+      "sha256": "a34d8e9eaeb10bcf485b83e3889f4ef3f3fce3f954a9e56ed97d041ed0609695",
+      "bytes": 9577
+    },
+    {
+      "source": "logs/navigation_quant_20261201/protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/new_system/protocol_summary.json",
+      "mode": "selected_fields",
+      "source_sha256": "932e36fe0d553ce56afc7de0771122243b5543e35280f0c53ec311bd16b318ed",
+      "sha256": "86f0883eebcd4b0edab53c2b4edd5baae1c0ff23a81e30769ef1567fa6fd7ca4",
+      "bytes": 13052
+    },
+    {
+      "source": "logs/navigation_quant_20261201/stage2_protocol.json",
+      "archive": "setup/reproduction/navigation_20261208/new_system/stage2_protocol.json",
+      "mode": "original_bytes",
+      "source_sha256": "92ef397ef91f7a50c285988c677d0b3f53a083a1a772bf6f69617e2513933b0b",
+      "sha256": "92ef397ef91f7a50c285988c677d0b3f53a083a1a772bf6f69617e2513933b0b",
+      "bytes": 94796
+    },
+    {
+      "source": "logs/navigation_quant_20261201/completion_audit.json",
+      "archive": "setup/reproduction/navigation_20261208/new_system/completion_audit.json",
+      "mode": "original_bytes",
+      "source_sha256": "600659b9739645a388259bfc9942ecf10f08885acdfeeb48668cf1c8f93064ee",
+      "sha256": "600659b9739645a388259bfc9942ecf10f08885acdfeeb48668cf1c8f93064ee",
+      "bytes": 962
+    },
+    {
+      "source": "logs/navigation_w4a16_latency_20261205/pilot4_confirmation_selection_v1.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a16_selection/pilot4_confirmation_selection_v1.json",
+      "mode": "original_bytes",
+      "source_sha256": "7412f07d6d792ff1e884f6d71b84598a784fe7d3cc94bd5399679eac37d9c8a5",
+      "sha256": "7412f07d6d792ff1e884f6d71b84598a784fe7d3cc94bd5399679eac37d9c8a5",
+      "bytes": 22948
+    },
+    {
+      "source": "logs/navigation_w4a8_opt_20261130/selection_awq_expanded_dynamic_v1.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a8_prefill_selection/selection_awq_expanded_dynamic_v1.json",
+      "mode": "original_bytes",
+      "source_sha256": "f2cac7c9430f1f97a91839808797622e83819a0a32a742764cb68c998afb6e49",
+      "sha256": "f2cac7c9430f1f97a91839808797622e83819a0a32a742764cb68c998afb6e49",
+      "bytes": 4582
+    },
+    {
+      "source": "logs/navigation_w4a8_opt_20261130/selection_gptq_expanded_dynamic_v1.json",
+      "archive": "setup/reproduction/navigation_20261208/w4a8_prefill_selection/selection_gptq_expanded_dynamic_v1.json",
+      "mode": "original_bytes",
+      "source_sha256": "10c2a93d67d82366434ac183b9b1adf9d18588745187b2db3dcd27bb1a7675f5",
+      "sha256": "10c2a93d67d82366434ac183b9b1adf9d18588745187b2db3dcd27bb1a7675f5",
+      "bytes": 4584
+    }
+  ]
+}

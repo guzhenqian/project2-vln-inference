@@ -1,0 +1,631 @@
+{
+  "created_utc": "2026-12-05T16:54:38.879234+00:00",
+  "roster": [
+    "558",
+    "1164",
+    "591",
+    "1724"
+  ],
+  "rule": "Among complete v1 pilot candidates retaining every original success and with zero request errors, maximize min(relative P50, P95 and arithmetic mean latency reductions) per model; tied scores use lower sampled peak then lower mean.",
+  "reverse_confirmation": "Frozen winner then fresh baseline, once per model on identical fixed four cases, revision 2.",
+  "models": {
+    "awq": {
+      "winner": "marlin_visual_miss_wide_fast",
+      "required_success_ids": [
+        "1724",
+        "591"
+      ],
+      "ranking": [
+        {
+          "variant": "marlin_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 266,
+          "latency_s": {
+            "p50": 0.6574666689994046,
+            "p95": 0.7743997367497286,
+            "mean": 0.6676691757668579
+          },
+          "gain_percent": {
+            "p50": 14.542156389710437,
+            "p95": 13.258295596438208,
+            "mean": 13.675758316892273
+          },
+          "worst_gain_percent": 13.258295596438208,
+          "whole_card_peak_mib": 9296.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/result.json",
+          "result_sha256": "127885bb3ed66a764b412e1e02c7572ae630c1005cc9ce6abab84c9cd257377a"
+        },
+        {
+          "variant": "visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.7024573210001108,
+            "p95": 0.8223475724000309,
+            "mean": 0.7111551680036527
+          },
+          "gain_percent": {
+            "p50": 8.694249136172093,
+            "p95": 7.887584851848661,
+            "mean": 8.053370104395785
+          },
+          "worst_gain_percent": 7.887584851848661,
+          "whole_card_peak_mib": 7205.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/result.json",
+          "result_sha256": "5db2b1cfac5836dfab6d801ca3d5e993a1880f6fd5807c3acbf47bfb83a382dd"
+        },
+        {
+          "variant": "combo12_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 266,
+          "latency_s": {
+            "p50": 0.6560804139990069,
+            "p95": 0.8223848279985759,
+            "mean": 0.6703413238721035
+          },
+          "gain_percent": {
+            "p50": 14.72234250197111,
+            "p95": 7.883411795011197,
+            "mean": 13.330271109720627
+          },
+          "worst_gain_percent": 7.883411795011197,
+          "whole_card_peak_mib": 10460.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/result.json",
+          "result_sha256": "5ae0d3a9bdcdf783a3e3b5836dba7ae70271f710f6d90855ab7b143a44aef305"
+        },
+        {
+          "variant": "combo0compact_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 266,
+          "latency_s": {
+            "p50": 0.6584457549997751,
+            "p95": 0.8347837232495294,
+            "mean": 0.6780676013685363
+          },
+          "gain_percent": {
+            "p50": 14.414894305948799,
+            "p95": 6.494592486648598,
+            "mean": 12.33132571861917
+          },
+          "worst_gain_percent": 6.494592486648598,
+          "whole_card_peak_mib": 9312.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/result.json",
+          "result_sha256": "6a3b9c015366743f1956ec1ae2b013cd988a74147ba82730582d000880dd86b3"
+        },
+        {
+          "variant": "cache",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.7162747610000224,
+            "p95": 0.8510190305999459,
+            "mean": 0.7249082386923101
+          },
+          "gain_percent": {
+            "p50": 6.898251434259583,
+            "p95": 4.6760507642539695,
+            "mean": 6.275208941498112
+          },
+          "worst_gain_percent": 4.6760507642539695,
+          "whole_card_peak_mib": 7119.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache/result.json",
+          "result_sha256": "3f2d01fa9374bb959be509edaee05bca99a1a9ce15bea345f7e693d4bcfc1f31"
+        },
+        {
+          "variant": "combined",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.7141880629997104,
+            "p95": 0.8515710612002294,
+            "mean": 0.7309531521062597
+          },
+          "gain_percent": {
+            "p50": 7.1694814749306275,
+            "p95": 4.61421696850336,
+            "mean": 5.493650371117964
+          },
+          "worst_gain_percent": 4.61421696850336,
+          "whole_card_peak_mib": 8882.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/result.json",
+          "result_sha256": "6ccf5a892530582a7d6ac56d42252facaee2092e29b2b7264d082cab0bc12088"
+        },
+        {
+          "variant": "fused36_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.6843981929996517,
+            "p95": 0.8521878307998122,
+            "mean": 0.6986974616958812
+          },
+          "gain_percent": {
+            "p50": 11.041583547436119,
+            "p95": 4.54513165796766,
+            "mean": 9.664051096062176
+          },
+          "worst_gain_percent": 4.54513165796766,
+          "whole_card_peak_mib": 10942.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/result.json",
+          "result_sha256": "a2ea2e497bf8e1bc1c7d968e92699a083ce9bcc25254ca040e10c115af8cf973"
+        },
+        {
+          "variant": "combo23_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 266,
+          "latency_s": {
+            "p50": 0.6458099555020453,
+            "p95": 0.8560440332521466,
+            "mean": 0.6688589261128045
+          },
+          "gain_percent": {
+            "p50": 16.057301789527166,
+            "p95": 4.113192496101981,
+            "mean": 13.521933188919133
+          },
+          "worst_gain_percent": 4.113192496101981,
+          "whole_card_peak_mib": 11582.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/result.json",
+          "result_sha256": "8b5c1dc6fc1fcc40696df7f9abf7a3188e1f833ebeba0b470f58429bca71b65d"
+        },
+        {
+          "variant": "marlin",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 266,
+          "latency_s": {
+            "p50": 0.7405770790001043,
+            "p95": 0.8684621232491736,
+            "mean": 0.7456303737556147
+          },
+          "gain_percent": {
+            "p50": 3.7394240914541577,
+            "p95": 2.7222231547383458,
+            "mean": 3.5960039394997256
+          },
+          "worst_gain_percent": 2.7222231547383458,
+          "whole_card_peak_mib": 8794.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin/result.json",
+          "result_sha256": "607d68b27d701d437b066339832cfacc8ef346119ef93f9e0154e29a960db8be"
+        },
+        {
+          "variant": "baseline",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.769346196000015,
+            "p95": 0.8927651838000201,
+            "mean": 0.773443429967031
+          },
+          "gain_percent": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "mean": 0.0
+          },
+          "worst_gain_percent": 0.0,
+          "whole_card_peak_mib": 7043.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_baseline/result.json",
+          "result_sha256": "2bd7853bda7ef925e8010931131f9362f5589fe5b88fa16ed9bdee0a02fd0aef"
+        },
+        {
+          "variant": "cache_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.7205858470006206,
+            "p95": 0.8964894432010624,
+            "mean": 0.7309289478901223
+          },
+          "gain_percent": {
+            "p50": 6.337894338453776,
+            "p95": -0.4171600179556867,
+            "mean": 5.496779781130323
+          },
+          "worst_gain_percent": -0.4171600179556867,
+          "whole_card_peak_mib": 7231.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/result.json",
+          "result_sha256": "2c52e760c3439da699b66a5259e0b7d222b4c7164b2c2a20fc537793ae12c10a"
+        },
+        {
+          "variant": "kernel",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 273,
+          "latency_s": {
+            "p50": 0.7682850080000208,
+            "p95": 0.8610724209999716,
+            "mean": 0.7796966015714313
+          },
+          "gain_percent": {
+            "p50": 0.13793374237911493,
+            "p95": 3.5499550581878148,
+            "mean": -0.8084846754295771
+          },
+          "worst_gain_percent": -0.8084846754295771,
+          "whole_card_peak_mib": 8714.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/result.json",
+          "result_sha256": "0d8a5565dc948afeccbf131fbff16c2b10e57532c2e22bd50e7f83de622c0ced"
+        }
+      ]
+    },
+    "gptq": {
+      "winner": "combo0compact_visual_miss_wide_fast",
+      "required_success_ids": [
+        "1724",
+        "591"
+      ],
+      "ranking": [
+        {
+          "variant": "combo0compact_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 317,
+          "latency_s": {
+            "p50": 0.6387639910026337,
+            "p95": 0.7907859560000361,
+            "mean": 0.6566578284795532
+          },
+          "gain_percent": {
+            "p50": 16.08114107829548,
+            "p95": 12.545286990160864,
+            "mean": 14.591211648811441
+          },
+          "worst_gain_percent": 12.545286990160864,
+          "whole_card_peak_mib": 9392.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/result.json",
+          "result_sha256": "95238e95950f4fa9274e6dd5a70f6b15ef056e031c6f4a1a0541e3f78c33e410"
+        },
+        {
+          "variant": "combo12_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 317,
+          "latency_s": {
+            "p50": 0.6369353900008718,
+            "p95": 0.7909587072012073,
+            "mean": 0.648076708955908
+          },
+          "gain_percent": {
+            "p50": 16.321377083537524,
+            "p95": 12.526182064730785,
+            "mean": 15.707322642124744
+          },
+          "worst_gain_percent": 12.526182064730785,
+          "whole_card_peak_mib": 10533.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/result.json",
+          "result_sha256": "1d79a4d185f38a75452dc688a378e46e7f32f1422349bcd97f234de7379496a9"
+        },
+        {
+          "variant": "fused36_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.6643588900005852,
+            "p95": 0.8025649533015894,
+            "mean": 0.676346431824498
+          },
+          "gain_percent": {
+            "p50": 12.718561552244022,
+            "p95": 11.242622443914218,
+            "mean": 12.030395828017104
+          },
+          "worst_gain_percent": 11.242622443914218,
+          "whole_card_peak_mib": 10983.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/result.json",
+          "result_sha256": "bd50b3bb4b9e87a5dcb06c1d863eaaa19de956339038d552a68ccdc7571d78bd"
+        },
+        {
+          "variant": "marlin_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 317,
+          "latency_s": {
+            "p50": 0.6425474929965276,
+            "p95": 0.8057883172004949,
+            "mean": 0.6563292410504605
+          },
+          "gain_percent": {
+            "p50": 15.584076161475114,
+            "p95": 10.886143724778929,
+            "mean": 14.633949666952828
+          },
+          "worst_gain_percent": 10.886143724778929,
+          "whole_card_peak_mib": 9369.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/result.json",
+          "result_sha256": "286b23c56bcb8dc39badfebdcf338d52c408ec4ea7495c68dcd00b70ee526c17"
+        },
+        {
+          "variant": "combo23_visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 317,
+          "latency_s": {
+            "p50": 0.6308936919995176,
+            "p95": 0.8064266054010659,
+            "mean": 0.6464092868801038
+          },
+          "gain_percent": {
+            "p50": 17.115116883157977,
+            "p95": 10.815554065244692,
+            "mean": 15.924197387217188
+          },
+          "worst_gain_percent": 10.815554065244692,
+          "whole_card_peak_mib": 11589.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/result.json",
+          "result_sha256": "18bd14d37da13a4c41fcd110099a15bc5cdc2bc82b2c6eba0d3fd3eac1069d51"
+        },
+        {
+          "variant": "visual_miss_wide_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.6761916039995413,
+            "p95": 0.8225783313997453,
+            "mean": 0.6874036140533317
+          },
+          "gain_percent": {
+            "p50": 11.16401578772679,
+            "p95": 9.029300084492409,
+            "mean": 10.59223352219395
+          },
+          "worst_gain_percent": 9.029300084492409,
+          "whole_card_peak_mib": 7149.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/result.json",
+          "result_sha256": "f02c651ae65218a9094a095f221690f36c908c691409a338c920598e9dbe1474"
+        },
+        {
+          "variant": "cache",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.6928674099999625,
+            "p95": 0.8263190935999318,
+            "mean": 0.7030953700187997
+          },
+          "gain_percent": {
+            "p50": 8.973199412873722,
+            "p95": 8.615601178773158,
+            "mean": 8.551271234092805
+          },
+          "worst_gain_percent": 8.551271234092805,
+          "whole_card_peak_mib": 7177.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache/result.json",
+          "result_sha256": "78d386e90bb2e06778181c017055728fc1699c9bae1c061eb35abfd83764b313"
+        },
+        {
+          "variant": "combined",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.696731267999894,
+            "p95": 0.812259321599322,
+            "mean": 0.7037572261003467
+          },
+          "gain_percent": {
+            "p50": 8.465577569818993,
+            "p95": 10.170501485193173,
+            "mean": 8.465186330302533
+          },
+          "worst_gain_percent": 8.465186330302533,
+          "whole_card_peak_mib": 9052.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/result.json",
+          "result_sha256": "098439bc010bff521477daaae2ba55a78f2b2d99bf331272e2eabefe554c6aaf"
+        },
+        {
+          "variant": "cache_fast",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.6997583489992394,
+            "p95": 0.8073887390006348,
+            "mean": 0.707428051573715
+          },
+          "gain_percent": {
+            "p50": 8.067888929089728,
+            "p95": 10.70914964924693,
+            "mean": 7.987737128706929
+          },
+          "worst_gain_percent": 7.987737128706929,
+          "whole_card_peak_mib": 7319.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/result.json",
+          "result_sha256": "870827550a69f10aaa7749bf67f0bf1df09e9f14cc0a671c586e9d527e8fe62f"
+        },
+        {
+          "variant": "marlin",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 317,
+          "latency_s": {
+            "p50": 0.7318693130000611,
+            "p95": 0.8698041153991654,
+            "mean": 0.7399308209085415
+          },
+          "gain_percent": {
+            "p50": 3.849248718023457,
+            "p95": 3.8064994581067935,
+            "mean": 3.7602353362233387
+          },
+          "worst_gain_percent": 3.7602353362233387,
+          "whole_card_peak_mib": 8790.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin/result.json",
+          "result_sha256": "60b67f1773bd6096243642e5ffb358ce509bf244e2ba80a11aacf00183f2a314"
+        },
+        {
+          "variant": "baseline",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.7611685850001777,
+            "p95": 0.9042233732001023,
+            "mean": 0.7688410538965516
+          },
+          "gain_percent": {
+            "p50": 0.0,
+            "p95": 0.0,
+            "mean": 0.0
+          },
+          "worst_gain_percent": 0.0,
+          "whole_card_peak_mib": 7211.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_baseline/result.json",
+          "result_sha256": "2f5110e446bd965c1e8e7d139b610b9206bcbd729ea23bbebfd5ce08f9eb3f2b"
+        },
+        {
+          "variant": "kernel",
+          "eligible": true,
+          "lost_original_successes": [],
+          "success_ids": [
+            "1724",
+            "591"
+          ],
+          "errors": 0,
+          "requests": 319,
+          "latency_s": {
+            "p50": 0.7636311080004816,
+            "p95": 0.9128375079000307,
+            "mean": 0.7732426341567632
+          },
+          "gain_percent": {
+            "p50": -0.3235187380077331,
+            "p95": -0.9526556109075601,
+            "mean": -0.5724954771735957
+          },
+          "worst_gain_percent": -0.9526556109075601,
+          "whole_card_peak_mib": 8722.0,
+          "source": "logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/result.json",
+          "result_sha256": "11a50e97fa1422909544256eba42f8800149c70c7bf7296e30b00039528d5a85"
+        }
+      ]
+    }
+  }
+}

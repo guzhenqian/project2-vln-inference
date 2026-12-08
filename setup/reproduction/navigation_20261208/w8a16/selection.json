@@ -1,0 +1,169 @@
+{
+  "winners": {
+    "awq": "blas_gemv",
+    "gptq": "blas_gemv"
+  },
+  "pilot": {
+    "awq": {
+      "baseline": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 1.0298440709957504,
+        "p95": 1.1404447204979078,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/baseline/attempt01/result.json",
+          "sha256": "c233b8424d32f38aa8f2013af13f6950832c1a90395751c606e8e96391ca5daf",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "vision": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 0.9565427389970864,
+        "p95": 1.073650166801963,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/vision/attempt01/result.json",
+          "sha256": "7b37873e5f00730dd7a4b0e97cee7aad2191f4870d8d848625ca0a66fec9b1e0",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "kernel": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 0.8401505749934586,
+        "p95": 0.9555272804987909,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/kernel/attempt01/result.json",
+          "sha256": "71f7644a2a8e085039aaf07fbe030ef2afd2c109e18e794aa77ff9b36b6de6c2",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "combined": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 0.7640045909938635,
+        "p95": 0.8676006310008233,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/combined/attempt01/result.json",
+          "sha256": "cc1ce2d203910cf3fc287ea7942153a91c5d4750275f711810ff4ffaba3947e6",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "blas": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 0.8003571829976863,
+        "p95": 1.2077039691030222,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/blas/attempt01/result.json",
+          "sha256": "1f9852fde30576c5370746a36e0aca695839ef7ea749c724b987170ee3bde615",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "blas_gemv": {
+        "successes": 2,
+        "errors": 0,
+        "p50": 0.759185716000502,
+        "p95": 0.8931002659985097,
+        "spl": 0.37270311432167974,
+        "semantic_matches": 3,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/awq/blas_gemv/attempt01/result.json",
+          "sha256": "79503215836b24804491e87084f276e568d11ffd970d5ed3f12f73b3dcaf7249",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      }
+    },
+    "gptq": {
+      "baseline": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 1.0341934870011755,
+        "p95": 1.1237145925988443,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/baseline/attempt01/result.json",
+          "sha256": "434aa9040cfb532533a0ebe514d6dfadd4064110734dc586e3620e194d225e2c",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "vision": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 0.9627020620027906,
+        "p95": 1.0995319390000076,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/vision/attempt01/result.json",
+          "sha256": "ab313b9d49639ba3e798a5c24bd83e4a9dd28c8980896daf8218f1a48df51a9e",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "kernel": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 0.8413784730000771,
+        "p95": 0.9569165905981207,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/kernel/attempt01/result.json",
+          "sha256": "05dbc6a20f0ee30adbe0ff794a1254ebeb3f1eb8fea8064b1b116f08d0fa7e91",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "combined": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 0.7871371369983535,
+        "p95": 0.9038322968030115,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/combined/attempt01/result.json",
+          "sha256": "d1e57359375fbbe8e4e61fd1a6c2c6e9936e4035e310d97936af31aec5ecd4ee",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "blas": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 0.7920235359997605,
+        "p95": 0.9923512878012837,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 4,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/blas/attempt01/result.json",
+          "sha256": "0f7fe9baf39a4ee7bfdea9fc926ebcb8934348afcbd3564532637e91272e2620",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      },
+      "blas_gemv": {
+        "successes": 1,
+        "errors": 0,
+        "p50": 0.7668059620045824,
+        "p95": 0.8919715587013343,
+        "spl": 0.12089589980257039,
+        "semantic_matches": 1,
+        "result": {
+          "source": "logs/navigation_w8a16_20261207/pilot4/gptq/blas_gemv/attempt01/result.json",
+          "sha256": "ebed9ac408d11f3cd5f762db3a9f1f83212f078fb4f7efd4755349bf0eb1088e",
+          "protocol": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+        }
+      }
+    }
+  },
+  "protocol_sha256": "63f606f894d77c02da7a8e3513ad419727b68ff577d4d2793c0db0c8de16164d"
+}

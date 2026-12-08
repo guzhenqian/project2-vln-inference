@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "checked_local": "2026-12-02T08:12:59.7325376+08:00",
+  "completed_utc": "2026-12-02T00:10:45.280262+00:00",
+  "stage1_new_evaluations": 320,
+  "stage2_new_evaluations": 400,
+  "total_new_evaluations": 720,
+  "stage1_json_sha256": "2f777782932adbf993538b1cca21ca287eabf07e8f44feca133861d385ea5ebb",
+  "stage2_json_sha256": "b57620d4348b96f13e1371279d06ac7ae9c977734e66f2a7a11da7045dbaa101",
+  "controller_exit_code": 0,
+  "supervisor_exit_code": 0,
+  "observed_gpu_compute_processes": 0,
+  "observed_owned_experiment_processes": 0,
+  "temporary_wake_released": true,
+  "formal_quality_errors": 0,
+  "recovery_note": "Only a pre-service port reuse check failed after the first accepted20. It was retained and corrected with unique per-checkpoint ports. No completed navigation case was rerun or discarded.",
+  "stage2_execution_completion_receipt": "logs/navigation_quant_20261201/stage2_execution_completion.json"
+}

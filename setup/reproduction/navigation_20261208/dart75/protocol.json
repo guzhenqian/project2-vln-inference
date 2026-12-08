@@ -1,0 +1,238 @@
+{
+  "arms": [
+    "baseline",
+    "vision",
+    "selector",
+    "combined",
+    "combined_p2"
+  ],
+  "manifest": {
+    "version": "navigation_repair_20261112",
+    "scope": "FP16+DART75 same four development episodes for candidate screening",
+    "dataset": "R2R_VLNCE_v1-3",
+    "split": "val_unseen",
+    "scene": null,
+    "episodes": [
+      "558",
+      "1164",
+      "591",
+      "1724"
+    ],
+    "trajectory_ids": [
+      "2258",
+      "4633",
+      "2380",
+      "6843"
+    ],
+    "selection": "First four of frozen subset20, before optimization or outcomes",
+    "max_episode_steps": 400,
+    "success_distance_m": 3.0,
+    "step_size_m": 0.25,
+    "turn_deg": 15,
+    "rgb_hw": [
+      480,
+      640
+    ],
+    "camera_height_m": 1.25,
+    "hfov_deg": 90,
+    "renderer": "Mesa llvmpipe software",
+    "model": "navigation-combo-fp16-dart",
+    "dtype": "FP16",
+    "backend": "LMDeploy0.11.1 native decode CUDA Graph; full-prefill3072; FP16 KV64x64; TP/DP/batch1",
+    "output_actions": [
+      "STOP",
+      "MOVE_FORWARD",
+      "TURN_LEFT",
+      "TURN_RIGHT"
+    ],
+    "temperature": 0.3,
+    "max_tokens": 512,
+    "seed": 7,
+    "invalid_output_policy": "record error, execute STOP; count every fixed episode in denominator",
+    "model_inputs": "Author policy: RGB-only current and up to eight historical observations, uniformly sampled from last200. No action text, motion feedback, target truth or self-written memory.",
+    "source_annotation_sha256": "152c04e9eb0b5ecee136797441838293eefe74208d4d8bd0a8313c134e0106ad",
+    "horizon_note": "400 primitive actions includingSTOP; no collision early termination or policy changes",
+    "action_parser": "Author parser/action chunking: first two subcommands, at most3 primitive actions each; detect random fallback and mark failed STOP; no silent random action",
+    "scenes": [
+      "mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+      "mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+      "mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+      "mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+      "mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+      "mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+      "mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+      "mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+      "mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+      "mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+      "mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb"
+    ],
+    "dataset_path": "data/datasets/R2R_VLNCE_v1-3_overnight200/{split}/{split}.json.gz",
+    "scene_files": [
+      {
+        "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.glb",
+        "sha256": "982d3028b6fa82ca63930122065597171c8a8e84b17fe4926f67d9489a321444"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/2azQ1b91cZZ/2azQ1b91cZZ.navmesh",
+        "sha256": "7f64fd59beee93adb11772256ebc0894ebb91024cd8504559f7ee904b80b4f49"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.glb",
+        "sha256": "40a745d677562da1697de9a5faaeaa51f39e066ffec0fd2b0772f1a3738d7229"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/8194nk5LbLH/8194nk5LbLH.navmesh",
+        "sha256": "888bbdf1f17cab353c06a143f753fec7ce1ce3dfae5919c0fafb4cbbfd5b0f06"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.glb",
+        "sha256": "57aef31e1667b6c078b0c722dee83a7e3b616e4f69d0006de5c47cba78507c38"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/EU6Fwq7SyZv/EU6Fwq7SyZv.navmesh",
+        "sha256": "1be0a640e0cfa0af6c01f633191b33a7e1fc58616d33c80b24830a7f0a054a6f"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.glb",
+        "sha256": "8c7b2e79be1632775498206640023831e918d88af80023a00c278694d04ec58f"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/QUCTc6BB5sX/QUCTc6BB5sX.navmesh",
+        "sha256": "5550366a4b7ce8817c3ce4aa69ba21b2e0b30dce7e4075911f57f0528a2395cc"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.glb",
+        "sha256": "79de4fd9e64ac82a3183e6ecfd007cb3df28d93f8345fa4d5b3c822981418a38"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/TbHJrupSAjP/TbHJrupSAjP.navmesh",
+        "sha256": "e02496af9408e4f04c88ac4bcb6f4cedf40651d14002b10fb34447b1d14332f0"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.glb",
+        "sha256": "37323649877c8dbee948cf055739251953b74b996ca6f5eb83c742afd8c3f2f7"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/X7HyMhZNoso/X7HyMhZNoso.navmesh",
+        "sha256": "3c41054a76a7a2de05ebf95fe73beb3b47b1e46ac0dfa84014d599aba67c5d40"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.glb",
+        "sha256": "b27e60411c72bff7060f88f6fa1ae15ff8aa871dd4cc0ece675835e123538768"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/Z6MFQCViBuw/Z6MFQCViBuw.navmesh",
+        "sha256": "aef479b2a94c230108e247d3b74e471df9cb7740da108bc7433c2feec0c5abaf"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.glb",
+        "sha256": "aa1ff80501ad47ca9505616de05f7d383956154fe2b0b523bae1260cdfca2f23"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/oLBMNvg9in8/oLBMNvg9in8.navmesh",
+        "sha256": "686e5c40f85d18d1035d130b401816913a4be251e719d8affded82b39a0ce7d5"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.glb",
+        "sha256": "7faa385a31779ad1c0ef4594507f739840371de75a38b599945521dd26eea3f8"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/pLe4wQe7qrG/pLe4wQe7qrG.navmesh",
+        "sha256": "f1965baab7a21fcf01d48e20279c04449503526419015750edf501678361d1e3"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.glb",
+        "sha256": "9c30281ef4f394a0793ea0612bc24c6631e7de14147181f269c33b18eac8837c"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/x8F5xyUWy9e/x8F5xyUWy9e.navmesh",
+        "sha256": "e1e8e8d367b2e722479189f49134b25d92a5b9352afc49b08f9d74f212dea75b"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.glb",
+        "sha256": "3611ac3b2a2b76bb15ab2623054929a932aa40c03786b3890cb17a73eccc5689"
+      },
+      {
+        "path": "data/scene_datasets/mp3d/zsNo4HB9uLZ/zsNo4HB9uLZ.navmesh",
+        "sha256": "495495066a57c1eb662d7a3daa3c73f3889460695db148bd991044eef9b06c42"
+      }
+    ],
+    "top_p": 0.95,
+    "model_revision": "4078dab77f3c93a0711b57549ac54a59c1c1e1ea",
+    "author_policy_revision": "a450c57cff323587f54b0654c8e20e530a7202ac",
+    "author_policy_sha256": "72efa80174a832cec519eb7bb73ba2f635848b47af4dcaafaa03078e0d8d3a1f",
+    "differences_from_author_benchmark": "Original frozen development subset and policy; repaired inference execution and explicitly documented precision recipe.",
+    "pre_registered": "2026-11-12 before new repair inference results",
+    "sampling_seed": 20261112,
+    "source_full_annotation_sha256": "d173d8028537f30ab652dc5d24ead737e2b6010b6a4599f974351685710d18e8",
+    "graph": "on",
+    "repair_manifest_role": "FP16 base manifest; controller changes only model identity/precision metadata per configuration, then freezes run copy.",
+    "repair_roster_sha256": "d8d578a2c8a4af0d8c8faa484b62af012fc68e1d7478d2eed7ef6fc2ae2bea07",
+    "repair_protocol": "reports/navigation_repair_protocol_20261112.md",
+    "repair_protocol_sha256": "d80fbb5ba1d92c7ba958d6675595b6c13d1631bc32ebcaaf9ca66c6bebe0ac12",
+    "token_method": "dart",
+    "token_keep_ratio": 0.75
+  },
+  "reference": {
+    "path": "logs/navigation_latency_20261120/navigation_native2_v1/02_fp16_inprocess2/service/launch.json",
+    "sha256": "aa980bd0e3c38a9627927d9b6ca16cc618cef83043ce0eefd3cc8602aa158701"
+  },
+  "sources": {
+    "checks/run_navigation_vision_evaluator_20261204.py": {
+      "path": "checks/run_navigation_vision_evaluator_20261204.py",
+      "sha256": "724a4c3373acd9fce7bb137f1b0e25c0d9276544198c26974d4abaea0d3e5b90"
+    },
+    "checks/run_navigation_precision_diagnostic.py": {
+      "path": "checks/run_navigation_precision_diagnostic.py",
+      "sha256": "5f8be04ae9b9b78461a8b7c3762b77ae637203d527e1e99c88d6f62a36a27caf"
+    },
+    "checks/simplevln_env.py": {
+      "path": "checks/simplevln_env.py",
+      "sha256": "7d6fc47cc03c3aace6b7e9687798913c316a5269efbd7463e6797f116b454183"
+    },
+    "checks/simplevln_policy.py": {
+      "path": "checks/simplevln_policy.py",
+      "sha256": "e73eb87dfa0946a42fc9b8efb4e1911ac41e382478a0ace24e5e5e19cd8132bc"
+    },
+    "checks/run_closed_loop_baseline.py": {
+      "path": "checks/run_closed_loop_baseline.py",
+      "sha256": "fca113731e8f7e4da21a1f5ce8f8ce586b45443f1d5a5c5f5f355633a870d385"
+    },
+    "checks/run_navigation_repair_checked.py": {
+      "path": "checks/run_navigation_repair_checked.py",
+      "sha256": "0e2596e3c61c41d4050108c2a21db65b794e90545cd20f5fca52e592472b12a5"
+    },
+    "scripts/run_habitat_task_python.sh": {
+      "path": "scripts/run_habitat_task_python.sh",
+      "sha256": "687ec1aeffacd38a2d85786635a91843ff1b1ccc525cf8c5d8954570aac886b5"
+    }
+  },
+  "runner": {
+    "path": "checks/run_navigation_fp16_dart75_opt_20261207.py",
+    "sha256": "1c875d02d49535a7c448c6157f4c1b046b1cd842acc43792577ac90715c78d45"
+  },
+  "original_roster": {
+    "path": "data/baseline/navigation_repair_20261112/original100.json",
+    "sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c"
+  },
+  "subset20": {
+    "path": "data/baseline/navigation_repair_20261112/subset20.json",
+    "sha256": "0a0cad38c4caba4b2579524f11f526db4912dcc069cdbca58c4fa8ad6ef73882"
+  },
+  "weights_sha256": "b72a10c2b89a78f43c3c8bb05c4495b7d76dee85ec79f7125d9d795302aaa54b",
+  "config_sha256": "8c129761080666a7970e3bf3612c88e5ec64936a1fa8e92c821acc4e32c6c061",
+  "smoke_inputs": {
+    "701": {
+      "path": "logs/navigation_latency_20261120/navigation_native2_v1/02_fp16_inprocess2/service/input_701.json",
+      "sha256": "0297acb55e1a48c5819f48a0cbba9ed8732f1c7a6c652c730212220e33c80d56"
+    },
+    "2815": {
+      "path": "logs/navigation_latency_20261120/navigation_native2_v1/02_fp16_inprocess2/service/input_2815.json",
+      "sha256": "9d3ad747b23f9da3ed06bde0050eed526bd864519d2b241ccd89a7a670467e86"
+    }
+  },
+  "selection": "All candidates and baseline eligible. At least baseline successes, at most baseline errors, then lowest pooled real-request P50 and P95.",
+  "eos": "natural",
+  "timing": "Only actual formal model requests, pooled unrounded HTTP times",
+  "memory": "Whole card, 200 ms sampling, evaluator window including two simulator warmups"
+}

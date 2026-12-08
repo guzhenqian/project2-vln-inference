@@ -1,0 +1,714 @@
+{
+  "as_of": "2026-12-08",
+  "roster": {
+    "path": "data/baseline/navigation_repair_20261112/original100.json",
+    "sha256": "a9750fb607b8ff5c1397653d921467b610a9e03ef4abc6d94dc4727d3d263b8c",
+    "cases": 100,
+    "scope": "既有开发案例，保留全部失败案例"
+  },
+  "measurement": {
+    "hardware": "GeForce RTX 4070 Ti，单卡",
+    "single_step_latency": "按有效导航请求合并 HTTP 往返耗时，排除预热、收尾和动作队列步骤。",
+    "peak_memory": "评测器存活窗口内约每 200 毫秒采样的整卡峰值。",
+    "latency_reduction_percent": "100 × (before − after) / before，使用未舍入原始数值计算。",
+    "system": "进程内 UniExecutor，prefill_interval=2，完整 Prefill 上限 3072，session_len=4096，batch/TP/DP=1，FP16 KV 64 块 × 64 Token，Decode CUDA Graph。"
+  },
+  "experiments": {
+    "precision": {
+      "title": "新系统九组精度对照",
+      "comparison": "同一新系统上无 Token 压缩的 FP16。W4A8 两行使用原内核。",
+      "report": {
+        "path": "reports/navigation_precision_newsystem_same100_20261201.md",
+        "sha256": "fe3ff0a4c22da65cd2b139eeae96a41d2035564efa64db61057921ce7ebcbcdb"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_precision_newsystem_same100_20261201.json",
+        "sha256": "b57620d4348b96f13e1371279d06ac7ae9c977734e66f2a7a11da7045dbaa101"
+      },
+      "groups": {
+        "fp16": {
+          "cases": 100,
+          "successes": 66,
+          "sr_pct": 66.0,
+          "spl": 0.5436,
+          "single_step_p50_s": 0.929052,
+          "single_step_p95_s": 1.000863,
+          "peak_mib": 11726,
+          "valid_requests": 4098,
+          "single_step_mean_ms": 919.79,
+          "p50_reduction_vs_fp16_pct": 0.0
+        },
+        "awq_w4a16": {
+          "cases": 100,
+          "successes": 66,
+          "sr_pct": 66.0,
+          "spl": 0.5671,
+          "single_step_p50_s": 0.790299,
+          "single_step_p95_s": 0.873328,
+          "peak_mib": 6775,
+          "valid_requests": 4195,
+          "single_step_mean_ms": 786.49,
+          "p50_reduction_vs_fp16_pct": 14.93
+        },
+        "awq_w4a8": {
+          "cases": 100,
+          "successes": 65,
+          "sr_pct": 65.0,
+          "spl": 0.5599,
+          "single_step_p50_s": 0.856149,
+          "single_step_p95_s": 0.937676,
+          "peak_mib": 7873,
+          "valid_requests": 4379,
+          "single_step_mean_ms": 855.43,
+          "p50_reduction_vs_fp16_pct": 7.85
+        },
+        "awq_w4a4": {
+          "cases": 100,
+          "successes": 53,
+          "sr_pct": 53.0,
+          "spl": 0.4472,
+          "single_step_p50_s": 0.999744,
+          "single_step_p95_s": 1.077565,
+          "peak_mib": 7403,
+          "valid_requests": 4844,
+          "single_step_mean_ms": 990.25,
+          "p50_reduction_vs_fp16_pct": -7.61
+        },
+        "awq_w8a16": {
+          "cases": 100,
+          "successes": 65,
+          "sr_pct": 65.0,
+          "spl": 0.5584,
+          "single_step_p50_s": 1.034308,
+          "single_step_p95_s": 1.112624,
+          "peak_mib": 9113,
+          "valid_requests": 4120,
+          "single_step_mean_ms": 1022.86,
+          "p50_reduction_vs_fp16_pct": -11.33
+        },
+        "gptq_w4a16": {
+          "cases": 100,
+          "successes": 68,
+          "sr_pct": 68.0,
+          "spl": 0.5798,
+          "single_step_p50_s": 0.787517,
+          "single_step_p95_s": 0.877229,
+          "peak_mib": 6965,
+          "valid_requests": 3733,
+          "single_step_mean_ms": 785.07,
+          "p50_reduction_vs_fp16_pct": 15.23
+        },
+        "gptq_w4a8": {
+          "cases": 100,
+          "successes": 63,
+          "sr_pct": 63.0,
+          "spl": 0.5487,
+          "single_step_p50_s": 0.861418,
+          "single_step_p95_s": 0.94825,
+          "peak_mib": 8063,
+          "valid_requests": 4138,
+          "single_step_mean_ms": 857.44,
+          "p50_reduction_vs_fp16_pct": 7.28
+        },
+        "gptq_w4a4": {
+          "cases": 100,
+          "successes": 58,
+          "sr_pct": 58.0,
+          "spl": 0.4935,
+          "single_step_p50_s": 0.998719,
+          "single_step_p95_s": 1.080384,
+          "peak_mib": 7364,
+          "valid_requests": 4820,
+          "single_step_mean_ms": 989.93,
+          "p50_reduction_vs_fp16_pct": -7.5
+        },
+        "gptq_w8a16": {
+          "cases": 100,
+          "successes": 66,
+          "sr_pct": 66.0,
+          "spl": 0.5398,
+          "single_step_p50_s": 1.032798,
+          "single_step_p95_s": 1.121082,
+          "peak_mib": 9203,
+          "valid_requests": 4065,
+          "single_step_mean_ms": 1021.26,
+          "p50_reduction_vs_fp16_pct": -11.17
+        }
+      }
+    },
+    "w4a8_prefill": {
+      "title": "W4A8 权重预展开与 Prefill 分块",
+      "comparison": "同权重新系统原 W4A8 对比预展开优化版。优化版额外常驻 3465 MiB INT8 执行缓存。每组复用同 20 例，各补跑 80 例。",
+      "report": {
+        "path": "reports/navigation_w4a8_same100_20261201.md",
+        "sha256": "eca6ae19bb57c123205b22e6bc2f744b611e10808e055efdaaaa6801c3729ea9"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w4a8_same100_20261201.json",
+        "sha256": "2f777782932adbf993538b1cca21ca287eabf07e8f44feca133861d385ea5ebb"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5599,
+            "single_step_p50_s": 0.856149,
+            "single_step_p95_s": 0.937676,
+            "peak_mib": 7873,
+            "valid_requests": 4379,
+            "single_step_mean_ms": 855.43
+          },
+          "after": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5599,
+            "single_step_p50_s": 0.66681,
+            "single_step_p95_s": 0.747455,
+            "peak_mib": 11548,
+            "valid_requests": 4379,
+            "single_step_mean_ms": 669.06
+          },
+          "latency_reduction_pct": {
+            "p50": 22.12,
+            "p95": 20.29,
+            "mean": 21.79
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 63,
+            "sr_pct": 63.0,
+            "spl": 0.5487,
+            "single_step_p50_s": 0.861418,
+            "single_step_p95_s": 0.94825,
+            "peak_mib": 8063,
+            "valid_requests": 4138,
+            "single_step_mean_ms": 857.44
+          },
+          "after": {
+            "cases": 100,
+            "successes": 63,
+            "sr_pct": 63.0,
+            "spl": 0.5487,
+            "single_step_p50_s": 0.657692,
+            "single_step_p95_s": 0.748488,
+            "peak_mib": 11014,
+            "valid_requests": 4138,
+            "single_step_mean_ms": 656.94
+          },
+          "latency_reduction_pct": {
+            "p50": 23.65,
+            "p95": 21.07,
+            "mean": 23.38
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        }
+      }
+    },
+    "w4a8_followup": {
+      "title": "W4A8 专用 Decode、激活量化融合和图像复用",
+      "comparison": "基线为上一轮已启用 INT8 执行缓存和 Prefill 分块的优化版，两种权重的本轮优化版分别重跑 100 例。",
+      "report": {
+        "path": "reports/navigation_w4a8_winner100_20261205.md",
+        "sha256": "a05441f9b02e50af9d1636c60e230b9b6da8af631b31d1cd421bd220cfe1e6ec"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w4a8_winner100_20261205.json",
+        "sha256": "138f1aadc214c73b45af7d67d177c3c200fc2681fdb9b7c18d00d9b67c8eb880"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5599,
+            "single_step_p50_s": 0.66681,
+            "single_step_p95_s": 0.747455,
+            "peak_mib": 11548,
+            "valid_requests": 4379,
+            "single_step_mean_ms": 669.06
+          },
+          "after": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5599,
+            "single_step_p50_s": 0.515233,
+            "single_step_p95_s": 0.616968,
+            "peak_mib": 11280,
+            "valid_requests": 4379,
+            "single_step_mean_ms": 521.31
+          },
+          "latency_reduction_pct": {
+            "p50": 22.73,
+            "p95": 17.46,
+            "mean": 22.08
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 63,
+            "sr_pct": 63.0,
+            "spl": 0.5487,
+            "single_step_p50_s": 0.657692,
+            "single_step_p95_s": 0.748488,
+            "peak_mib": 11014,
+            "valid_requests": 4138,
+            "single_step_mean_ms": 656.94
+          },
+          "after": {
+            "cases": 100,
+            "successes": 63,
+            "sr_pct": 63.0,
+            "spl": 0.5487,
+            "single_step_p50_s": 0.51313,
+            "single_step_p95_s": 0.623851,
+            "peak_mib": 11472,
+            "valid_requests": 4138,
+            "single_step_mean_ms": 517.56
+          },
+          "latency_reduction_pct": {
+            "p50": 21.98,
+            "p95": 16.65,
+            "mean": 21.22
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        }
+      }
+    },
+    "w4a16": {
+      "title": "W4A16 单 Token Marlin Decode 与视觉复用",
+      "comparison": "同权重、同新系统的原 W4A16 百例对比本轮新跑的百例。四例筛选及反序确认单列。",
+      "report": {
+        "path": "reports/navigation_w4a16_selected_same100_20261206.md",
+        "sha256": "66f0f0ee6393a52ca03b4f6f1ebd8451a093e6ea37b285ac71742d3a6e6716e9"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w4a16_selected_same100_20261206.json",
+        "sha256": "97e0469b0097a000b97302c24fd96539f6ea42939e91def5497a7702a46e97da"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 66,
+            "sr_pct": 66.0,
+            "spl": 0.5671,
+            "single_step_p50_s": 0.790299,
+            "single_step_p95_s": 0.873328,
+            "peak_mib": 6775,
+            "valid_requests": 4195,
+            "single_step_mean_ms": 786.49
+          },
+          "after": {
+            "cases": 100,
+            "successes": 63,
+            "sr_pct": 63.0,
+            "spl": 0.5365,
+            "single_step_p50_s": 0.671349,
+            "single_step_p95_s": 0.821297,
+            "peak_mib": 10189,
+            "valid_requests": 4258,
+            "single_step_mean_ms": 678.53
+          },
+          "latency_reduction_pct": {
+            "p50": 15.05,
+            "p95": 5.96,
+            "mean": 13.73
+          },
+          "paired_cases": {
+            "same_output": 45,
+            "same_action_sequence": 63,
+            "same_semantic_trajectory": 45,
+            "success_to_failure": 5,
+            "failure_to_success": 2
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 68,
+            "sr_pct": 68.0,
+            "spl": 0.5798,
+            "single_step_p50_s": 0.787517,
+            "single_step_p95_s": 0.877229,
+            "peak_mib": 6965,
+            "valid_requests": 3733,
+            "single_step_mean_ms": 785.07
+          },
+          "after": {
+            "cases": 100,
+            "successes": 69,
+            "sr_pct": 69.0,
+            "spl": 0.5819,
+            "single_step_p50_s": 0.666472,
+            "single_step_p95_s": 0.832606,
+            "peak_mib": 10127,
+            "valid_requests": 3668,
+            "single_step_mean_ms": 673.52
+          },
+          "latency_reduction_pct": {
+            "p50": 15.37,
+            "p95": 5.09,
+            "mean": 14.21
+          },
+          "paired_cases": {
+            "same_output": 64,
+            "same_action_sequence": 76,
+            "same_semantic_trajectory": 64,
+            "success_to_failure": 2,
+            "failure_to_success": 3
+          }
+        }
+      }
+    },
+    "w4a4": {
+      "title": "W4A4 原生 INT4 MMA Prefill、DP4A Decode 与图像复用",
+      "comparison": "同权重、同新系统的原 W4A4 百例对比本轮优胜配置的筛选四例及其余 96 例。",
+      "report": {
+        "path": "reports/navigation_w4a4_selected_same100_20261206.md",
+        "sha256": "fdfa504918cbc7dc4c165f43e97b627f1fb3d333fb0ae9e7f3ed0a907ffc3343"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w4a4_selected_same100_20261206.json",
+        "sha256": "a5c5f77a33936a348a820d1c39d3dbecd6ae1367394f4ec34297b3f6ea74353c"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 53,
+            "sr_pct": 53.0,
+            "spl": 0.4472,
+            "single_step_p50_s": 0.999744,
+            "single_step_p95_s": 1.077565,
+            "peak_mib": 7403,
+            "valid_requests": 4844,
+            "single_step_mean_ms": 990.25
+          },
+          "after": {
+            "cases": 100,
+            "successes": 53,
+            "sr_pct": 53.0,
+            "spl": 0.4472,
+            "single_step_p50_s": 0.506094,
+            "single_step_p95_s": 0.646563,
+            "peak_mib": 9768,
+            "valid_requests": 4844,
+            "single_step_mean_ms": 517.67
+          },
+          "latency_reduction_pct": {
+            "p50": 49.38,
+            "p95": 40.0,
+            "mean": 47.72
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 58,
+            "sr_pct": 58.0,
+            "spl": 0.4935,
+            "single_step_p50_s": 0.998719,
+            "single_step_p95_s": 1.080384,
+            "peak_mib": 7364,
+            "valid_requests": 4820,
+            "single_step_mean_ms": 989.93
+          },
+          "after": {
+            "cases": 100,
+            "successes": 58,
+            "sr_pct": 58.0,
+            "spl": 0.4935,
+            "single_step_p50_s": 0.497883,
+            "single_step_p95_s": 0.641198,
+            "peak_mib": 9559,
+            "valid_requests": 4820,
+            "single_step_mean_ms": 508.66
+          },
+          "latency_reduction_pct": {
+            "p50": 50.15,
+            "p95": 40.65,
+            "mean": 48.62
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        }
+      }
+    },
+    "w8a16": {
+      "title": "W8A16 cuBLAS Prefill、专用 Decode 与图像复用",
+      "comparison": "同权重、同新系统的原 W8A16 百例对比本轮优胜配置的筛选四例及其余 96 例。",
+      "report": {
+        "path": "reports/navigation_w8a16_20261207.md",
+        "sha256": "64695a6671ca8632caa2703bebc8fe7c3d9d3904b44ee62d9d3d0565e287f6a4"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w8a16_20261207.json",
+        "sha256": "db3144d3fb0905cc18be0197e3135d30fe98306f2fa00981641c7ca78932f094"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5584,
+            "single_step_p50_s": 1.034308,
+            "single_step_p95_s": 1.112624,
+            "peak_mib": 9113,
+            "valid_requests": 4120,
+            "single_step_mean_ms": 1022.86
+          },
+          "after": {
+            "cases": 100,
+            "successes": 65,
+            "sr_pct": 65.0,
+            "spl": 0.5445,
+            "single_step_p50_s": 0.778082,
+            "single_step_p95_s": 0.889064,
+            "peak_mib": 10108,
+            "valid_requests": 3961,
+            "single_step_mean_ms": 778.47
+          },
+          "latency_reduction_pct": {
+            "p50": 24.77,
+            "p95": 20.09,
+            "mean": 23.89
+          },
+          "paired_cases": {
+            "same_output": 56,
+            "same_action_sequence": 76,
+            "same_semantic_trajectory": 56,
+            "success_to_failure": 3,
+            "failure_to_success": 3
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 66,
+            "sr_pct": 66.0,
+            "spl": 0.5398,
+            "single_step_p50_s": 1.032798,
+            "single_step_p95_s": 1.121082,
+            "peak_mib": 9203,
+            "valid_requests": 4065,
+            "single_step_mean_ms": 1021.26
+          },
+          "after": {
+            "cases": 100,
+            "successes": 66,
+            "sr_pct": 66.0,
+            "spl": 0.5437,
+            "single_step_p50_s": 0.776221,
+            "single_step_p95_s": 0.889272,
+            "peak_mib": 10186,
+            "valid_requests": 4047,
+            "single_step_mean_ms": 777.14
+          },
+          "latency_reduction_pct": {
+            "p50": 24.84,
+            "p95": 20.68,
+            "mean": 23.9
+          },
+          "paired_cases": {
+            "same_output": 59,
+            "same_action_sequence": 75,
+            "same_semantic_trajectory": 59,
+            "success_to_failure": 1,
+            "failure_to_success": 1
+          }
+        }
+      }
+    },
+    "w8a8": {
+      "title": "W8A8 转置权重、INT8 Prefill、DP4A Decode 与图像复用",
+      "comparison": "原九组之外新增的格式。AWQ 与 GPTQ 各使用同一份 W8 权重做本组前后对照。原版与优胜版均在本轮跑完固定四例及其余 96 例。",
+      "report": {
+        "path": "reports/navigation_w8a8_20261207.md",
+        "sha256": "234e742998bb55440f3ee88c585351a3a65b113af386ab6371e8ecdab47018c6"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_w8a8_20261207.json",
+        "sha256": "8fc41fe00ae14800139aaae9bc387348ed25016abec2650a06c1fc34ce50270f"
+      },
+      "groups": {
+        "awq": {
+          "before": {
+            "cases": 100,
+            "successes": 70,
+            "sr_pct": 70.0,
+            "spl": 0.5796,
+            "single_step_p50_s": 0.839552,
+            "single_step_p95_s": 0.948313,
+            "peak_mib": 9047,
+            "valid_requests": 3720,
+            "single_step_mean_ms": 835.64
+          },
+          "after": {
+            "cases": 100,
+            "successes": 70,
+            "sr_pct": 70.0,
+            "spl": 0.5796,
+            "single_step_p50_s": 0.656434,
+            "single_step_p95_s": 0.772021,
+            "peak_mib": 9392,
+            "valid_requests": 3720,
+            "single_step_mean_ms": 659.13
+          },
+          "latency_reduction_pct": {
+            "p50": 21.81,
+            "p95": 18.59,
+            "mean": 21.12
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        },
+        "gptq": {
+          "before": {
+            "cases": 100,
+            "successes": 71,
+            "sr_pct": 71.0,
+            "spl": 0.58,
+            "single_step_p50_s": 0.839413,
+            "single_step_p95_s": 0.946545,
+            "peak_mib": 9155,
+            "valid_requests": 3833,
+            "single_step_mean_ms": 835.05
+          },
+          "after": {
+            "cases": 100,
+            "successes": 71,
+            "sr_pct": 71.0,
+            "spl": 0.58,
+            "single_step_p50_s": 0.65293,
+            "single_step_p95_s": 0.766564,
+            "peak_mib": 9285,
+            "valid_requests": 3833,
+            "single_step_mean_ms": 657.06
+          },
+          "latency_reduction_pct": {
+            "p50": 22.22,
+            "p95": 19.01,
+            "mean": 21.32
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          }
+        }
+      }
+    },
+    "dart75": {
+      "title": "FP16＋DART 75% 图像复用与 GPU 选择器（四个视觉及四个文本枢轴）",
+      "comparison": "同一新系统、每图均保留 75%。原版 CPU 选择器和 GPU 选择优化版均复用本轮四例，各补 96 例。",
+      "report": {
+        "path": "reports/navigation_fp16_dart75_same100_20261207.md",
+        "sha256": "bc8af4139c0540d72f4a1377f2afd3bf5376c0edf76d61a376c89551bd56d9fa"
+      },
+      "detailed_result": {
+        "path": "reports/navigation_fp16_dart75_same100_20261207.json",
+        "sha256": "039e76c1c3a763ccd3d93e48c89116a3d0f6ea1a6c8cbfb0f487ddf3a8cad402"
+      },
+      "groups": {
+        "fp16_dart75": {
+          "before": {
+            "cases": 100,
+            "successes": 72,
+            "sr_pct": 72.0,
+            "spl": 0.5982,
+            "single_step_p50_s": 0.852918,
+            "single_step_p95_s": 0.963998,
+            "peak_mib": 11858,
+            "valid_requests": 3960,
+            "single_step_mean_ms": 851.13
+          },
+          "after": {
+            "cases": 100,
+            "successes": 72,
+            "sr_pct": 72.0,
+            "spl": 0.5982,
+            "single_step_p50_s": 0.762578,
+            "single_step_p95_s": 0.876512,
+            "peak_mib": 11810,
+            "valid_requests": 3960,
+            "single_step_mean_ms": 766.66
+          },
+          "latency_reduction_pct": {
+            "p50": 10.59,
+            "p95": 9.08,
+            "mean": 9.92
+          },
+          "paired_cases": {
+            "same_output": 100,
+            "same_action_sequence": 100,
+            "same_semantic_trajectory": 100,
+            "success_to_failure": 0,
+            "failure_to_success": 0
+          },
+          "matched_requests": 3960,
+          "same_selected_positions": 3957,
+          "held_out_96": {
+            "before_successes": 70,
+            "after_successes": 70,
+            "p50_reduction_pct": 10.46,
+            "p95_reduction_pct": 9.04
+          }
+        }
+      }
+    }
+  }
+}

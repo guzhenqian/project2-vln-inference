@@ -324,3 +324,23 @@ reports/navigation_vision_cache_opportunity_20261120.json -text
 reports/navigation_vision_cpu_cache_design_20261120.json -text
 reports/navigation_vision_replay_inventory_20261120.json -text
 reports/*.docx binary
+
+# Navigation studies published 2026-12-08: retain the bytes hashed during measurement.
+checks/*20261126* -text
+reports/*20261126*.md -text
+checks/*20261128* -text
+reports/*20261128*.md -text
+checks/*20261130* -text
+reports/*20261130*.md -text
+checks/*20261201* -text
+reports/*20261201*.md -text
+checks/*20261204* -text
+reports/*20261204*.md -text
+checks/*20261205* -text
+reports/*20261205*.md -text
+checks/*20261206* -text
+reports/*20261206*.md -text
+checks/*20261207* -text
+reports/*20261207*.md -text
+setup/reproduction/navigation_20261208/** -text
+reports/navigation_same100_cases_20261208.csv text eol=lf

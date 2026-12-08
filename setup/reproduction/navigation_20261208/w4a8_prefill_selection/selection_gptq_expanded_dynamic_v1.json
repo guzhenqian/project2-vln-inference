@@ -1,0 +1,199 @@
+{
+  "algorithm": "gptq",
+  "model_weights_sha256": "2479144ad32b5209cfb7f3b0927d863492e2894cc742603a2567c2802e99260f",
+  "kernel_sha256": "2a10477eac0279e17989f8bbe47089695082c8704fa4f4b7e377561c24e88a9f",
+  "dispatch_policy": "representative_17_701_2815",
+  "mandatory_prefill_m": [
+    701,
+    2815
+  ],
+  "shapes": [
+    {
+      "projection": "qkv",
+      "m": 701,
+      "k": 2560,
+      "n": 6144,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "qkv",
+      "m": 2815,
+      "k": 2560,
+      "n": 6144,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "o",
+      "m": 701,
+      "k": 4096,
+      "n": 2560,
+      "config": {
+        "bm": 64,
+        "bn": 128,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "o",
+      "m": 2815,
+      "k": 4096,
+      "n": 2560,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "gate_up",
+      "m": 701,
+      "k": 2560,
+      "n": 19456,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "gate_up",
+      "m": 2815,
+      "k": 2560,
+      "n": 19456,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "down",
+      "m": 701,
+      "k": 9728,
+      "n": 2560,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "down",
+      "m": 2815,
+      "k": 9728,
+      "n": 2560,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      }
+    },
+    {
+      "projection": "qkv",
+      "m": 17,
+      "k": 2560,
+      "n": 6144,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      },
+      "configuration_origin": "701 selection; independently checked at M17 on layers0/18/35, not M17 speed tuned"
+    },
+    {
+      "projection": "o",
+      "m": 17,
+      "k": 4096,
+      "n": 2560,
+      "config": {
+        "bm": 64,
+        "bn": 128,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      },
+      "configuration_origin": "701 selection; independently checked at M17 on layers0/18/35, not M17 speed tuned"
+    },
+    {
+      "projection": "gate_up",
+      "m": 17,
+      "k": 2560,
+      "n": 19456,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      },
+      "configuration_origin": "701 selection; independently checked at M17 on layers0/18/35, not M17 speed tuned"
+    },
+    {
+      "projection": "down",
+      "m": 17,
+      "k": 9728,
+      "n": 2560,
+      "config": {
+        "bm": 128,
+        "bn": 64,
+        "split_k": 1,
+        "num_warps": 4,
+        "num_stages": 2,
+        "group_m": 8,
+        "representation": "expanded_nk"
+      },
+      "configuration_origin": "701 selection; independently checked at M17 on layers0/18/35, not M17 speed tuned"
+    }
+  ],
+  "source": "logs\\navigation_w4a8_opt_20261130\\micro_gptq_v1\\result.json",
+  "same_quantization_recipe": true,
+  "requires_separate_validation": false
+}
