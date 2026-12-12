@@ -1,8 +1,14 @@
-# 项目2：资源受限的多模态推理部署与业务联调
+# 单卡视觉语言导航推理优化
 
-导航代码交付、固定依赖恢复、校准与量化流程，以及干净副本的无 GPU 检查，见[导航复现指南](docs/navigation_reproduction.md)。
+在 RTX 4070 Ti 12 GB 上部署 SimpleVLN Qwen3-VL 4B RL，用 Habitat 做闭环导航评测。**每次请求平均只生成约 18 个 Token，如何在保留导航质量的同时缩短单步延迟？**
 
-在 RTX 4070 Ti 12 GB 上完成视觉语言模型部署、业务联调和导航压缩实验。早期使用 Qwen3-VL-2B-Instruct 验证 LMDeploy、FastAPI、Gradio 图片问答与视频功能；当前导航实验使用 SimpleVLN Qwen3-VL 4B RL，在 Habitat 中评测 FP16、AWQ、DART 及组合方案。
+**[优化过程与关键代码](docs/navigation_optimization.md)** · **[发布说明与测试报告](RELEASE_NOTES.md)** · [复现实验](docs/navigation_reproduction.md) · [逐案例数据](reports/navigation_same100_cases_20261208.csv)
+
+先减少进程间传递和多余的 Decode 前向，再按量化格式分别优化矩阵计算与权重布局，并复用导航历史中的重复图像。在同一批 100 个开发案例中，GPTQ W8A8 的单步延迟 P50 从 0.839 秒降至 **0.653 秒**，成功数保持 **71/100**。这 22.22% 的降幅来自同一系统下的内核和图像复用，两版均未使用 Token 压缩。
+
+在仓库根目录运行 `python -B checks/verify_w8a8_release.py`，可用 Python 3.10+ 标准库从 [15,106 次有效请求](reports/w8a8_latency_samples_20261212.json)复算 AWQ、GPTQ 两种 W8A8 优化前后的结果，无需 GPU。
+
+早期部署使用 Qwen3-VL-2B-Instruct 验证 LMDeploy、FastAPI、Gradio 图片问答与视频功能。下文的导航评测使用 4B 模型。
 
 ## 项目进展 · 2026 年 12 月 8 日
 
