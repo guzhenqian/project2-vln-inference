@@ -1,6 +1,6 @@
 # 单卡视觉语言导航的推理优化过程
 
-[返回项目首页](../README.md) · [百例测试报告与复核命令](../RELEASE_NOTES.md) · [环境和复现步骤](navigation_reproduction.md)
+[项目首页](../README.md) · [术语与示例](README.md) · [代码导读](../checks/README.md) · [各批实验](../reports/README.md) · [复现步骤](navigation_reproduction.md)
 
 在 RTX 4070 Ti 12 GB 上运行 SimpleVLN Qwen3-VL 4B RL，模型根据指令和历史图像预测下一步动作。导航有两个直接影响优化选择的特点。第一，输入可以包含 9 张图、约 2,815 个 Token，而一次请求平均只返回约 18 个 Token。第二，相邻两次请求往往包含相同的历史图像。
 

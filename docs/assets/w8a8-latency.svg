@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 250" width="944" height="250" role="img" aria-labelledby="title detail">
+  <title id="title">GPTQ W8A8 单步平均延迟对比（毫秒）</title>
+  <desc id="detail">优化前 835.05 毫秒，优化后 657.06 毫秒。视觉编码节省 72.41 毫秒，语言 Prefill 节省 98.41 毫秒，Decode 累计节省 9.16 毫秒，未细分净差额增加 1.99 毫秒。</desc>
+  <rect width="944" height="250" rx="12" fill="#F6F8FC"/>
+  <g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif" fill="#172C48">
+    <text x="26" y="36" font-size="21" font-weight="700">GPTQ W8A8</text>
+    <text x="168" y="36" font-size="18">单步平均延迟（毫秒）</text>
+    <rect x="397" y="21" width="16" height="16" rx="3" fill="#087B76"/><text x="420" y="36" font-size="17">视觉编码</text>
+    <rect x="507" y="21" width="16" height="16" rx="3" fill="#2352A0"/><text x="530" y="36" font-size="17">语言 Prefill</text>
+    <rect x="635" y="21" width="16" height="16" rx="3" fill="#66449D"/><text x="658" y="36" font-size="17">Decode 累计</text>
+    <rect x="775" y="21" width="16" height="16" rx="3" fill="#DFE6EF"/><text x="798" y="36" font-size="17">未细分净差额</text>
+    <text x="26" y="92" font-size="19" font-weight="600">优化前</text>
+    <rect x="104.00" y="60" width="107.78" height="51" fill="#087B76"/><text x="157.89" y="92" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">129.9</text>
+    <rect x="211.78" y="60" width="312.61" height="51" fill="#2352A0"/><text x="368.09" y="92" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">376.6</text>
+    <rect x="524.39" y="60" width="191.78" height="51" fill="#66449D"/><text x="620.28" y="92" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">231.1</text>
+    <rect x="716.17" y="60" width="80.92" height="51" fill="#DFE6EF"/><text x="756.63" y="92" font-size="17" font-weight="600" text-anchor="middle" fill="#142B44">97.5</text>
+    <text x="811.09" y="93" font-weight="700" font-size="22">835.05 ms</text>
+    <text x="26" y="163" font-size="19" font-weight="600">优化后</text>
+    <rect x="104.00" y="131" width="47.68" height="51" fill="#087B76"/><text x="127.84" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">57.5</text>
+    <rect x="151.68" y="131" width="230.93" height="51" fill="#2352A0"/><text x="267.15" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">278.2</text>
+    <rect x="382.61" y="131" width="184.18" height="51" fill="#66449D"/><text x="474.70" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#FFFFFF">221.9</text>
+    <rect x="566.79" y="131" width="82.57" height="51" fill="#DFE6EF"/><text x="608.08" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="#142B44">99.5</text>
+    <text x="663.36" y="164" font-weight="700" font-size="22">657.06 ms</text>
+    <path stroke="#CAD4E2" d="M26 201 H918"/>
+    <text x="26" y="231" font-size="16" fill="#445670">按正式请求取均值。Prefill、Decode 均含各自的输出层 Logits。</text>
+    <text x="918" y="231" text-anchor="end" font-size="18" font-weight="700" fill="#076B68">每步节省 177.99 毫秒</text>
+  </g>
+</svg>

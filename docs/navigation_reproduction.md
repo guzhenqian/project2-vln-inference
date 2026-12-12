@@ -1,16 +1,40 @@
-# 导航实验源码交付与复现
+# 复现 SimpleVLN 4B 导航实验
 
-本指南补齐 SimpleVLN 导航闭环、实验编排、第一阶段 C/D 入口、AWQ 量化与转换，以及校准输入和模型整理的依赖。原有运行源码和冻结配置按原字节交付；新增工具只负责恢复依赖、生成独立复现清单和静态检查。
+[项目首页](../README.md) · [核心代码](../checks/README.md) · [实验结果](../reports/README.md) · [环境清单](../setup/README.md) · [2B 视频演示](demo_2b.md)
 
-只读源码检查通过不等于 GPU 运行通过。权重、场景、渲染图、校准张量和历史原始日志不随 Git 分发。静态验收不导入实验模块，不执行服务、仿真、量化、显存探测或进程控制。本文后面的环境安装和实验命令需要另行执行，不能在现有测量期间运行。
+## 选择复现范围
+
+| 目标 | 需要准备 | 能验证什么 |
+|---|---|---|
+| [离线复核 W8A8](../RELEASE_NOTES.md#不用-gpu-复核百例结果) | Python 3.10+，公开仓库 | 复算 4 组百例的 SR、SPL、时延、峰值显存和降幅 |
+| [检查已有源码](#在干净副本检查代码) | Python 3.10+，Git 克隆 | 校验清单内的源码哈希、本地依赖和恢复工具 |
+| [新跑一组闭环导航](#环境与授权数据) | GPU、独立环境、授权场景、模型权重 | 准备数据和模型，按[示例](#服务入口与新一轮闭环)生成新的 FP16 运行记录 |
+| [追溯历史实验](#2026-年-12-月百例专项) | 读取归档只需浏览器。完整重跑还需匹配的本地文件 | 查[11 月系统测量](#2026年11月量化时延研究归档)和 12 月各格式的原始入口、协议及结果 |
+
+以下命令均从仓库根目录运行。只想验证公开样本时，到这里运行这一条即可。
+
+```bash
+python -B checks/verify_w8a8_release.py
+```
+
+看到 `PASS: four published 100-case results and latency reductions verified.` 即表示公开样本与已发布汇总一致。原始图像、逐步输出和完整轨迹未随仓库分发，离线脚本无法重新模拟这些导航过程。
 
 ## 在干净副本检查代码
 
-在新克隆目录中，用 Python 3.10 或更新版本运行：
+### 本地静态检查
+
+使用 `git clone` 得到的副本执行下面两条命令。第一条依赖 Git 跟踪信息，下载的源码 ZIP 不含该信息。这两条命令无需联网或 GPU。
 
 ```bash
 python -B checks/check_navigation_repository.py --require-tracked
 python -B checks/check_navigation_reproduction_unit.py
+```
+
+### 恢复外部源码
+
+准备重跑实验时再执行下列命令。第一条会联网下载并写入缺失的外部文件，第二条将这些文件纳入检查。
+
+```bash
 python -B checks/restore_navigation_sources.py --restore
 python -B checks/check_navigation_repository.py --require-tracked --require-external
 ```
@@ -38,7 +62,19 @@ python -B checks/check_navigation_repository.py --require-tracked --require-exte
 | 量化与张量预处理 | torch 2.8.0，Transformers 4.57.3，llmcompressor 0.9.0，compressed-tensors 0.13.0 | `~/.venvs/project2-quant312` |
 | Habitat | Python 3.6.15，Habitat-Sim/Lab 0.1.7，NumPy 1.19.5，CPU torch 1.10.2 | `~/.local/share/project2-habitat/mamba/envs/vlnce-017` |
 
-推理环境按根 README 的环境安装步骤配置，版本见 `setup/inference-requirements.txt`。量化依赖使用 `setup/navigation-quant-requirements.txt` 和已记录的 `setup/navigation-quant-lock.txt`，不要通过旧 `setup_navigation_quant.sh` 重新覆盖锁文件：
+先在 Linux 或 WSL2 中安装 `uv` 并确认 NVIDIA 驱动可用。以下步骤仅在独立环境中执行。历史实验的路径约定见上表。
+
+**推理环境**使用[固定依赖](../setup/inference-requirements.txt)，无需安装视频演示的 Gradio 环境。
+
+```bash
+uv venv --python 3.12.14 ~/.venvs/project2
+uv pip install --python ~/.venvs/project2/bin/python torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+uv pip install --python ~/.venvs/project2/bin/python -r setup/inference-requirements.txt -e ./Qwen3VL-main/Qwen3VL-main
+~/.venvs/project2/bin/python checks/check_gpu.py
+~/.venvs/project2/bin/python checks/check_inference_imports.py
+```
+
+**量化环境**按照[依赖锁](../setup/navigation-quant-lock.txt)安装，直接依赖见[版本要求](../setup/navigation-quant-requirements.txt)。旧的 `setup_navigation_quant.sh` 会改写锁文件。
 
 ```bash
 uv venv --python 3.12.14 ~/.venvs/project2-quant312
@@ -56,7 +92,7 @@ bash scripts/install_habitat_task_environment.sh
 
 这些安装脚本会安装软件或检查依赖导入，不属于上述静态验收命令。渲染采用 `LIBGL_ALWAYS_SOFTWARE=1` 和 llvmpipe。旧二进制的系统兼容问题需单独诊断，不能通过更换版本后继续声称完全相同的执行环境。
 
-按 [VLN-CE 官方数据说明](https://github.com/jacobkrantz/VLN-CE#data)获取 `R2R_VLNCE_v1-3.zip`，按官方授权渠道获取 Matterport3D 场景；许可和来源沿用 `datasets/navigation_20261110/README.md`。将场景放到 `data/scene_datasets/mp3d/<scene>/<scene>.glb` 和同目录 `.navmesh`。
+按 [VLN-CE 官方数据说明](https://github.com/jacobkrantz/VLN-CE#data)获取 `R2R_VLNCE_v1-3.zip`，按官方授权渠道获取 Matterport3D 场景；许可和来源见[数据说明](../datasets/navigation_20261110/README.md)。将场景放到 `data/scene_datasets/mp3d/<scene>/<scene>.glb` 和同目录 `.navmesh`。
 
 ```bash
 python -B checks/restore_navigation_frozen_inputs.py --archive /path/to/R2R_VLNCE_v1-3.zip
@@ -66,7 +102,7 @@ python -B checks/restore_navigation_frozen_inputs.py --archive /path/to/R2R_VLNC
 
 ## 模型整理与校准输入
 
-以下步骤在新的复现目录执行，目标目录不得复用正在运行的实验目录。源模型 RL revision 固定为 `4078dab77f3c93a0711b57549ac54a59c1c1e1ea`：
+在独立的复现目录中准备模型。只跑 FP16 闭环时，完成下面的模型下载与适配即可跳到[服务入口](#服务入口与新一轮闭环)。源模型 RL revision 固定为 `4078dab77f3c93a0711b57549ac54a59c1c1e1ea`：
 
 ```bash
 python checks/download_simplevln_rl.py
@@ -75,7 +111,9 @@ python checks/prepare_simplevln_serving.py --variant RL
 
 下载器校验模型文件并写 `source_manifest.json`；整理脚本为权重建立硬链接，转换 Transformers 配置字段，并写 `serving_adapter.json`。模型源目录和整理目录应位于支持硬链接的同一文件系统。不要手动对硬链接权重原地修改。
 
-已恢复校准 manifest 和场景后，生成原作者格式的 RGB 输入；这一步执行仿真，应与当前测量错开：
+### 重新量化时准备校准输入
+
+恢复校准清单和场景后，单独执行仿真，生成原作者格式的 RGB 输入。
 
 ```bash
 env -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 bash scripts/run_habitat_task_python.sh checks/capture_navigation_calibration.py
@@ -88,7 +126,7 @@ env -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 bash scripts/run_habitat_task_python.sh c
 
 ## 量化和格式转换
 
-以下命令加载模型并使用 GPU，属于之后单独安排的实验步骤。AWQ 和 GPTQ 共用同一组 32 个输入、FP16 舍入后的源权重及冻结配方；目标模型和日志目录必须为空。
+以下命令对应早期 AWQ 和 GPTQ 的 W4A16 示例，需要加载模型并使用 GPU。W8A8 的权重配方和转换入口见[量化与格式转换说明](navigation_optimization.md#哪些参数来自量化哪些改动发生在推理时)。AWQ 和 GPTQ 共用同一组 32 个输入、FP16 舍入后的源权重及冻结配方；目标模型和日志目录必须为空。
 
 ```bash
 ~/.venvs/project2-quant312/bin/python checks/quantize_navigation_awq_learning.py --config setup/navigation-awq-learning-20261104.json
@@ -108,18 +146,18 @@ env -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 bash scripts/run_habitat_task_python.sh c
 | 第二阶段 FP16/AWQ/GPTQ/FastV/SparseVLM | `checks/serve_navigation_stage2.py --group <group> --run-dir <新日志目录>` |
 | 第一阶段 C，DART75 | `bash scripts/start_simplevln_rl_dart_learning.sh 0.75 navigation` |
 | 第一阶段 D，AWQ+DART75 | `bash scripts/start_simplevln_rl_awq_dart.sh 0.75` |
-| 九组编排 | `checks/run_navigation_stage2_validation.py`、`checks/run_navigation_stage2_screen.py` |
-| 中断恢复 | `checks/resume_overnight_batch.py`、`checks/resume_navigation_dart150.py`、`checks/audit_navigation_dart_recovery.py` |
+| 九组编排 | [run_navigation_stage2_validation.py](../checks/run_navigation_stage2_validation.py)、[run_navigation_stage2_screen.py](../checks/run_navigation_stage2_screen.py) |
+| 中断恢复 | [resume_overnight_batch.py](../checks/resume_overnight_batch.py)、[resume_navigation_dart150.py](../checks/resume_navigation_dart150.py)、[audit_navigation_dart_recovery.py](../checks/audit_navigation_dart_recovery.py) |
 
 第一阶段 D 有专用组合运行时和模块映射。第二阶段量化组保留 keep=1.0 的边界，不通过修改阶段二入口来替代 D 组。恢复脚本必须配套原运行目录、进程身份记录和审计证据；干净克隆不能凭汇总报告“恢复”一个不存在的历史进程。
 
-从干净副本运行同 100 条的新评测，可先生成独立清单。例如 FP16（这一步仅写元数据）：
+下面以第二阶段 FP16 为例，展示从干净副本发起闭环评测的流程。这组命令使用第二阶段配置。第 5 批 FP16 和第 7 批量化的入口见[12 月专项](#2026-年-12-月百例专项)。先生成独立清单，这一步仅写元数据。
 
 ```bash
 python -B checks/prepare_navigation_reproduction.py --group fp16 --count 100 --output data/reproduction/fp16_same100
 ```
 
-在之后允许测量的时段，终端一启动服务：
+确认 GPU 空闲后，在终端一启动服务。
 
 ```bash
 ~/.venvs/project2/bin/python checks/serve_navigation_stage2.py --group fp16 --run-dir logs/reproduction_fp16_service
@@ -144,12 +182,12 @@ SR/SPL 保留全部固定案例作为分母；延迟只统计真实模型请求�
 
 | 用途 | 入口或文件 |
 | --- | --- |
-| 固定输入时延研究 | `checks/run_navigation_latency_study_20261120.py` |
-| 统一系统优化服务 | `checks/serve_navigation_latency_20261120.py` |
-| 进程内执行与 IPC | `checks/navigation_latency_inprocess_20261120.py`、`checks/navigation_latency_ipc_20261120.py` |
-| 固定历史输入准备与回放 | `checks/prepare_navigation_latency_replay_20261120.py`、`checks/run_navigation_latency_replay_20261120.py` |
-| 导航质量复测 | `checks/run_navigation_latency_navigation_20261120.py` |
-| 结果审计 | `checks/summarize_navigation_latency_20261120.py`、`checks/summarize_navigation_latency_replay_20261120.py` |
+| 固定输入时延研究 | [run_navigation_latency_study_20261120.py](../checks/run_navigation_latency_study_20261120.py) |
+| 统一系统优化服务 | [serve_navigation_latency_20261120.py](../checks/serve_navigation_latency_20261120.py) |
+| 进程内执行与 IPC | [navigation_latency_inprocess_20261120.py](../checks/navigation_latency_inprocess_20261120.py)、[navigation_latency_ipc_20261120.py](../checks/navigation_latency_ipc_20261120.py) |
+| 固定历史输入准备与回放 | [prepare_navigation_latency_replay_20261120.py](../checks/prepare_navigation_latency_replay_20261120.py)、[run_navigation_latency_replay_20261120.py](../checks/run_navigation_latency_replay_20261120.py) |
+| 导航质量复测 | [run_navigation_latency_navigation_20261120.py](../checks/run_navigation_latency_navigation_20261120.py) |
+| 结果审计 | [summarize_navigation_latency_20261120.py](../checks/summarize_navigation_latency_20261120.py)、[summarize_navigation_latency_replay_20261120.py](../checks/summarize_navigation_latency_replay_20261120.py) |
 | 冻结会话配置 | `setup/reproduction/latency_20261120/sessions/` |
 | 原协议与冻结 launch 表 | `setup/reproduction/latency_20261120/protocols/`、`frozen_launch_tables/` |
 | 新版三组各 20 条结果凭据 | `setup/reproduction/latency_20261120/native20/` |
@@ -178,16 +216,16 @@ SR/SPL 保留全部固定案例作为分母；延迟只统计真实模型请求�
 
 固定名单保存在 [original100.json](../data/baseline/navigation_repair_20261112/original100.json)。每个配置使用同一组案例号和轨迹号。下列入口对应当时冻结的环境、代码和配置。第一轮 W4A8 专项在同 20 例后补跑 80 例，后续专项的筛选与百例复用范围见各报告。
 
-| 实验 | 运行或续跑入口 | 汇总入口 |
-|---|---|---|
-| W4A8 首轮 | `checks/run_navigation_quant_20261201.py` | `checks/summarize_navigation_quant_20261201.py` |
-| 通用新系统九种精度 | `checks/run_navigation_precision_newsystem_20261201.py` | `checks/summarize_navigation_precision_newsystem_20261201.py` |
-| W4A8 后续四项优化 | `checks/run_navigation_w4a8_winner100_20261205.py` | `checks/summarize_w4a8_winner100_20261205.py` |
-| W4A16 | `checks/run_w4a16_selected_same100_20261206.py` | `checks/summarize_w4a16_selected_same100_20261206.py` |
-| W4A4 | `checks/run_navigation_w4a4_selected_same100_20261206.py` | `checks/summarize_navigation_w4a4_selected_same100_20261206.py` |
-| W8A16 | `checks/run_navigation_w8a16_20261207.py` | `checks/summarize_navigation_w8a16_20261207.py` |
-| W8A8 | `checks/run_navigation_w8a8_20261207.py` | `checks/summarize_navigation_w8a8_20261207.py` |
-| FP16＋DART 75% | `checks/run_navigation_fp16_dart75_opt_20261207.py`（四例），`checks/run_fp16_dart75_same100_verified_20261207.py`（百例） | `checks/summarize_fp16_dart75_same100_20261207.py` |
+| 实验 | 运行记录对应的代码 | 结果处理 | 实测报告 |
+|---|---|---|---|
+| 第 5 批 · 统一系统九组 | [运行控制器](../checks/run_navigation_precision_newsystem_20261201.py) | [汇总脚本](../checks/summarize_navigation_precision_newsystem_20261201.py) | [百例报告](../reports/navigation_precision_newsystem_same100_20261201.md) |
+| 第 6 批 · W4A8 首轮 | [运行控制器](../checks/run_navigation_quant_20261201.py) | [汇总脚本](../checks/summarize_navigation_quant_20261201.py) | [百例报告](../reports/navigation_w4a8_same100_20261201.md) |
+| 第 7 批 · W4A8 后续优化 | [运行控制器](../checks/run_navigation_w4a8_winner100_20261205.py) | [汇总脚本](../checks/summarize_w4a8_winner100_20261205.py) | [百例报告](../reports/navigation_w4a8_winner100_20261205.md) |
+| 第 7 批 · W4A16 | [运行控制器](../checks/run_w4a16_selected_same100_20261206.py) | [汇总脚本](../checks/summarize_w4a16_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a16_selected_same100_20261206.md) |
+| 第 7 批 · W4A4 | [运行控制器](../checks/run_navigation_w4a4_selected_same100_20261206.py) | [汇总脚本](../checks/summarize_navigation_w4a4_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a4_selected_same100_20261206.md) |
+| 第 7 批 · W8A16 | [运行控制器](../checks/run_navigation_w8a16_20261207.py) | [汇总脚本](../checks/summarize_navigation_w8a16_20261207.py) | [百例报告](../reports/navigation_w8a16_20261207.md) |
+| 第 7 批 · W8A8 | [筛选与百例验证](../checks/run_navigation_w8a8_20261207.py) | [汇总脚本](../checks/summarize_navigation_w8a8_20261207.py) | [百例报告](../reports/navigation_w8a8_20261207.md) |
+| FP16 + DART 75% | [四例筛选](../checks/run_navigation_fp16_dart75_opt_20261207.py) · [百例验证](../checks/run_fp16_dart75_same100_verified_20261207.py) | [汇总脚本](../checks/summarize_fp16_dart75_same100_20261207.py) | [百例报告](../reports/navigation_fp16_dart75_same100_20261207.md) |
 
 可直接下载[机器可读汇总](../reports/project_progress_20261208.json)和[逐案例 CSV](../reports/navigation_same100_cases_20261208.csv)。CSV 按轮次、配置和版本记录成功、SPL、有效请求数与案例内的分位数。每组有 100 行，跨轮比较会再次列出复用的基线。按组平均成功标记和 SPL 可复核表中导航质量。汇总表的单步延迟 P50/P95 则需合并所有有效请求后计算，逐例分位数不能直接平均得到该值。
 
