@@ -1,6 +1,6 @@
 # 单卡视觉语言导航的推理优化过程
 
-[项目首页](../README.md) · [术语与示例](README.md) · [代码导读](../checks/README.md) · [各批实验](../reports/README.md) · [复现步骤](navigation_reproduction.md)
+[项目首页](../README.md) · [术语与示例](README.md) · [代码导读](../src/README.md) · [各批实验](../reports/README.md) · [复现步骤](navigation_reproduction.md)
 
 在 RTX 4070 Ti 12 GB 上运行 SimpleVLN Qwen3-VL 4B RL，模型根据指令和历史图像预测下一步动作。导航有两个直接影响优化选择的特点。第一，输入可以包含 9 张图、约 2,815 个 Token，而一次请求平均只返回约 18 个 Token。第二，相邻两次请求往往包含相同的历史图像。
 
@@ -30,7 +30,7 @@
 
 **再测调度。** 引擎按块安排 Decode。即使模型已发出停止信号，块里仍可能有多余前向。将 `prefill_interval` 从 16 改为 2，缩短每块的执行长度。这个选择与负载有关。进程内 FP16 九图固定 18 个输出时，间隔 1、2、4 的 P50 分别为 0.9087、0.8803、0.9317 秒。固定 64 个输出时，间隔 4 反而优于 2。导航以短输出为主，选择 2。[间隔筛选](../reports/navigation_latency_system_candidates_v1_audit_20261120.md#L15-L26)
 
-**最后核对实际执行配置。** 启动参数中可以出现 `enable_mp_engine=True`。[运行时适配代码](../checks/navigation_latency_inprocess_20261120.py#L79-L101)在构造前将其关闭，构造后检查实际执行器类型和引擎状态，写入 `effective_inprocess_engine.json`。对照以运行时记录为准。
+**最后核对实际执行配置。** 启动参数中可以出现 `enable_mp_engine=True`。[运行时适配代码](../src/runtime/navigation_latency_inprocess_20261120.py#L79-L101)在构造前将其关闭，构造后检查实际执行器类型和引擎状态，写入 `effective_inprocess_engine.json`。对照以运行时记录为准。
 
 [343 条历史输入回放](../reports/navigation_latency_replay_native_oldnew_v1_audit_20261120.md)给出了区分收益的方法。固定返回 18 个 Token，系统调整前后每个配置的实际 Decode 前向从平均 32 次降到 18 次。
 
@@ -43,7 +43,7 @@
 
 ## 用 W4A8 定位权重读取开销
 
-`W4A8` 表示权重按 4 位量化、激活按 8 位量化。[原内核](../checks/navigation_precision_repair_kernels.py#L97-L137)每次从打包的 32 位字里拆出 W4 和零点，得到有符号 INT8 的差值。矩阵乘一直使用 **INT8 × INT8，INT32 累加**，每 128 个输入通道应用一次分组缩放。最终写回 FP16。这里的 FP16 是输出类型。
+`W4A8` 表示权重按 4 位量化、激活按 8 位量化。[原内核](../src/kernels/navigation_precision_repair_kernels.py#L97-L137)每次从打包的 32 位字里拆出 W4 和零点，得到有符号 INT8 的差值。矩阵乘一直使用 **INT8 × INT8，INT32 累加**，每 128 个输入通道应用一次分组缩放。最终写回 FP16。这里的 FP16 是输出类型。
 
 为判断时间花在哪里，固定 AWQ 第 0 层的 gate_up 投影、2,815 行输入和相同分块。K 表示输入通道，N 表示输出通道。[同配置微测](../reports/navigation_w4a8_kernel_diagnosis_20261130.md#L7-L18)包含激活量化和投影，每种布局热测 7 次。
 
@@ -54,9 +54,9 @@
 | 预展开 INT8，按 [N, K] 存储 | **1.714** | 同样的整数和字节数，改为同一输出通道的 K 连续存放后更快 |
 | 重新打包 W4，按 [N, K] 存储 | 3.868 | 保留在线解包时，单改布局的收益有限 |
 
-**第一轮只改 Prefill。** [启动时解包并减零点](../checks/navigation_w4a8_opt_kernels_20261130.py#L34-L49)，保留原 W4 数值和 A8 规则。为 144 个投影准备 INT8 执行缓存，按 [17、701、2815 三档代表长度选择分块](../checks/navigation_w4a8_opt_runtime_20261130.py#L159-L184)，仍按真实行数计算。Decode 沿用原内核。代价是每个模型额外常驻约 3,465 MiB，部署时要同时容纳 W4 权重和这份缓存。
+**第一轮只改 Prefill。** [启动时解包并减零点](../src/kernels/navigation_w4a8_opt_kernels_20261130.py#L34-L49)，保留原 W4 数值和 A8 规则。为 144 个投影准备 INT8 执行缓存，按 [17、701、2815 三档代表长度选择分块](../src/runtime/navigation_w4a8_opt_runtime_20261130.py#L159-L184)，仍按真实行数计算。Decode 沿用原内核。代价是每个模型额外常驻约 3,465 MiB，部署时要同时容纳 W4 权重和这份缓存。
 
-**第二轮改 Decode、融合和图像复用。** 单 Token 采用[按量化组重排的打包 W4 和 DP4A](../checks/navigation_w4a8_decode_groupmajor_20261204.py)，[融合 SiLU 门控与 A8 量化](../checks/navigation_w4a8_silu_a8_fused_20261204.py#L12-L32)，保留 FP16 舍入，减少中间张量写回与重读。另在同一案例内复用视觉特征、JPEG 解码和预处理结果。单独开关融合时，[两次正反顺序的固定请求对照](../reports/navigation_w4a8_silu_fusion_20261204.md)分别降低 P50 2.21% 和 2.91%，百例整套方案的降幅还包括其他改动。
+**第二轮改 Decode、融合和图像复用。** 单 Token 采用[按量化组重排的打包 W4 和 DP4A](../src/kernels/navigation_w4a8_decode_groupmajor_20261204.py)，[融合 SiLU 门控与 A8 量化](../src/kernels/navigation_w4a8_silu_a8_fused_20261204.py#L12-L32)，保留 FP16 舍入，减少中间张量写回与重读。另在同一案例内复用视觉特征、JPEG 解码和预处理结果。单独开关融合时，[两次正反顺序的固定请求对照](../reports/navigation_w4a8_silu_fusion_20261204.md)分别降低 P50 2.21% 和 2.91%，百例整套方案的降幅还包括其他改动。
 
 | 配置 | SR ↑ | SPL ↑ | 单步延迟 P50（秒）↓ | 单步延迟 P95（秒）↓ | 峰值显存（MiB）↓ |
 |---|---:|---:|---:|---:|---:|
@@ -71,14 +71,14 @@
 
 ### 哪些参数来自量化，哪些改动发生在推理时
 
-[AWQ 配方](../setup/navigation-awq-w8-20261110.json)和 [GPTQ 配方](../setup/navigation-gptq-w8-20261110.json)使用同一组 32 份训练集校准输入。只量化语言模型各层的注意力与前馈投影，排除视觉编码器和输出头。权重按每 128 个输入通道一组做非对称 8 位量化。两套算法分别生成检查点。
+[AWQ 配方](../configs/navigation-awq-w8-20261110.json)和 [GPTQ 配方](../configs/navigation-gptq-w8-20261110.json)使用同一组 32 份训练集校准输入。只量化语言模型各层的注意力与前馈投影，排除视觉编码器和输出头。权重按每 128 个输入通道一组做非对称 8 位量化。两套算法分别生成检查点。
 
 | 阶段 | 项目里的具体实现 | 代码入口 |
 |---|---|---|
-| 离线生成权重 | 使用固定校准数据生成压缩权重，转换成 LMDeploy 可加载的格式 | [AWQ 量化](../checks/quantize_navigation_awq_w8_20261110.py) · [转换](../checks/convert_navigation_awq_w8_20261110.py) · [GPTQ 量化](../checks/quantize_navigation_gptq_w8_20261110.py) · [转换](../checks/convert_navigation_gptq_w8_20261110.py) |
-| 建立 W8A8 对照 | 分别沿用各自 W8A16 的 W8 检查点，推理时对每个 Token 的激活动态量化到 −127 至 127 | [绑定权重与激活规则](../checks/serve_navigation_w8a8_20261207.py#L18-L23) |
-| 加载与重排 | 把 [K, N] 转成 [N, K]，沿 K 连续存放。每个投影先暂存转换结果，再写回已加载的权重空间，磁盘权重保持不变 | [布局转换](../checks/navigation_w8a8_kernels_20261207.py#L53-L54) · [安装到 144 个投影](../checks/navigation_w8a8_runtime_20261207.py#L72-L95) |
-| 执行与检查 | 多行输入使用 INT8 矩阵乘。单 Token 使用 DP4A，一次做四对有符号字节乘加，沿 K 拆成四份再归约 | [矩阵乘](../checks/navigation_w8a8_kernels_20261207.py#L9-L31) · [单 Token 与分派](../checks/navigation_w8a8_kernels_20261207.py#L34-L75) |
+| 离线生成权重 | 使用固定校准数据生成压缩权重，转换成 LMDeploy 可加载的格式 | [AWQ 量化](../src/quantization/quantize_navigation_awq_w8_20261110.py) · [转换](../src/quantization/convert_navigation_awq_w8_20261110.py) · [GPTQ 量化](../src/quantization/quantize_navigation_gptq_w8_20261110.py) · [转换](../src/quantization/convert_navigation_gptq_w8_20261110.py) |
+| 建立 W8A8 对照 | 分别沿用各自 W8A16 的 W8 检查点，推理时对每个 Token 的激活动态量化到 −127 至 127 | [绑定权重与激活规则](../src/runtime/services/serve_navigation_w8a8_20261207.py#L18-L23) |
+| 加载与重排 | 把 [K, N] 转成 [N, K]，沿 K 连续存放。每个投影先暂存转换结果，再写回已加载的权重空间，磁盘权重保持不变 | [布局转换](../src/kernels/navigation_w8a8_kernels_20261207.py#L53-L54) · [安装到 144 个投影](../src/runtime/navigation_w8a8_runtime_20261207.py#L72-L95) |
+| 执行与检查 | 多行输入使用 INT8 矩阵乘。单 Token 使用 DP4A，一次做四对有符号字节乘加，沿 K 拆成四份再归约 | [矩阵乘](../src/kernels/navigation_w8a8_kernels_20261207.py#L9-L31) · [单 Token 与分派](../src/kernels/navigation_w8a8_kernels_20261207.py#L34-L75) |
 
 W8A8 不必再保留一整份展开权重。重排时有临时存储，运行时额外常驻**权重**为 0 字节。整卡还有工作区、图像处理和其他分配，实测峰值依然可能上升。
 
@@ -92,11 +92,11 @@ W8A8 不必再保留一整份展开权重。重排时有临时存储，运行时
 
 例如 `w = [200, 100]`、`a = [2, −1]`、`z = 120`，直接计算得到 180。重排后点积为 172，校正项为 8，结果仍是 180。两版都按这条等式做 INT32 计算，再做 FP32 分组缩放和逐 Token 缩放。优化版把逐次读取时的权重转换提前到了启动阶段。
 
-[数值检查](../checks/navigation_w8a8_runtime_20261207.py#L36-L56)覆盖四类投影形状，每类选代表权重，测试 1、16、17、701、2815、2816 行，比较优化前后 FP16 输出的每一位。再对 1 和 701 行输入抽取输出列，用 CPU 直接计算减零点后的整数点积。此处的位级检查只覆盖这些测试输入，导航行为还需单独验证。
+[数值检查](../src/runtime/navigation_w8a8_runtime_20261207.py#L36-L56)覆盖四类投影形状，每类选代表权重，测试 1、16、17、701、2815、2816 行，比较优化前后 FP16 输出的每一位。再对 1 和 701 行输入抽取输出列，用 CPU 直接计算减零点后的整数点积。此处的位级检查只覆盖这些测试输入，导航行为还需单独验证。
 
 ### 图像复用如何保证输入不变
 
-一次导航中，多次请求会携带相同的 JPEG。服务端按原始图像和预处理参数识别可复用项，在每个案例内缓存 RGB 图像、预处理张量和视觉特征。对于满足形状和身份检查的九图输入，只上传并编码缺失的图像，再按原顺序组装特征。其他形状沿用原处理路径。历史图像仍全部参与语言模型计算，Token 数量不变。[缓存身份与容量](../checks/navigation_w4a8_jpeg_preprocess_next_20261204.py#L20-L28) · [九图适用条件](../checks/navigation_w4a16_visual_miss_20261205.py#L23-L37) · [W8A8 启用的 CPU 缓存](../checks/serve_navigation_w8a8_20261207.py#L65-L85)
+一次导航中，多次请求会携带相同的 JPEG。服务端按原始图像和预处理参数识别可复用项，在每个案例内缓存 RGB 图像、预处理张量和视觉特征。对于满足形状和身份检查的九图输入，只上传并编码缺失的图像，再按原顺序组装特征。其他形状沿用原处理路径。历史图像仍全部参与语言模型计算，Token 数量不变。[缓存身份与容量](../src/vision/navigation_w4a8_jpeg_preprocess_next_20261204.py#L20-L28) · [九图适用条件](../src/vision/navigation_w4a16_visual_miss_20261205.py#L23-L37) · [W8A8 启用的 CPU 缓存](../src/runtime/services/serve_navigation_w8a8_20261207.py#L65-L85)
 
 ### 如何分清内核和图像复用各自的作用
 
@@ -110,7 +110,7 @@ W8A8 不必再保留一整份展开权重。重排时有临时存储，运行时
 
 仅改内核比原版少约 110 毫秒，仅复用图像少约 70 毫秒。两者一起开启最快。长输入输出列分块从 128 加宽至 256、单 Token 从 16 加宽至 32 后反而慢了。这些对照支持在当前硬件上选择较窄的配置，具体原因还需硬件计数器验证。
 
-[筛选和扩展控制器](../checks/run_navigation_w8a8_20261207.py)先要求四例成功数不降低、格式错误不增加，再选 P50 最低者，平局看 P95。选定后冻结配置，保留四例并补齐剩余 96 例。AWQ 和 GPTQ 各自优化前后都实跑百例。四例用于选择方案，百例用于检查扩大范围后的表现。[完整结果及分阶段耗时](../RELEASE_NOTES.md) · [统计实现](../checks/summarize_navigation_w8a8_20261207.py)
+[筛选和扩展控制器](../experiments/run_navigation_w8a8_20261207.py)先要求四例成功数不降低、格式错误不增加，再选 P50 最低者，平局看 P95。选定后冻结配置，保留四例并补齐剩余 96 例。AWQ 和 GPTQ 各自优化前后都实跑百例。四例用于选择方案，百例用于检查扩大范围后的表现。[完整结果及分阶段耗时](../RELEASE_NOTES.md) · [统计实现](../experiments/analysis/summarize_navigation_w8a8_20261207.py)
 
 ## 不同格式如何选择内核
 
@@ -120,23 +120,23 @@ W8A8 不必再保留一整份展开权重。重排时有临时存储，运行时
 
 在 2,815 行的 AWQ 四投影微测中，完整展开为 FP16 要多占 6,930 MiB，只省 1.39%。另一组 2,810 行测试把 W4 减零点后存为 INT8，耗时反而增加 53.05%。[未入选方案对照](../reports/navigation_w4a16_latency_kernel_screen_20261205.md#L8-L22)
 
-最终保留原 W4 Prefill 路径，为单 Token Decode [适配 vLLM Marlin](../checks/navigation_w4a16_marlin_20261205.py#L19-L42)，重新打包权重、零点和缩放因子。两组均用 GPU 视觉缓存，AWQ 增大预处理缓存，GPTQ 另改门控输出布局。[百例](../reports/navigation_w4a16_selected_same100_20261206.md)中，AWQ 的 P50 下降 15.05%，原成功的 5 例转为失败，另有 2 例转为成功，净减 3 例。GPTQ 的 P50 下降 15.37%，成功数从 68 到 69。四例筛选无法保证百例成功率。
+最终保留原 W4 Prefill 路径，为单 Token Decode [适配 vLLM Marlin](../src/kernels/navigation_w4a16_marlin_20261205.py#L19-L42)，重新打包权重、零点和缩放因子。两组均用 GPU 视觉缓存，AWQ 增大预处理缓存，GPTQ 另改门控输出布局。[百例](../reports/navigation_w4a16_selected_same100_20261206.md)中，AWQ 的 P50 下降 15.05%，原成功的 5 例转为失败，另有 2 例转为成功，净减 3 例。GPTQ 的 P50 下降 15.37%，成功数从 68 到 69。四例筛选无法保证百例成功率。
 
 ### W4A4 让矩阵乘实际使用四位指令
 
-原版在点积前把四位数展开到 INT8。优化后，[CUDA 内核](../checks/navigation_w4a4_mma_20261206.cu#L19-L96)用有符号 A4 和无符号 W4 做两次 K=64 的矩阵乘，按 K=128 合并并减去零点乘激活和，再应用该组的权重与激活缩放。[反汇编](../reports/navigation_w4a4_pilot_20261206.md)验证了 `IMMA.16864.S4.U4` 指令。[单 Token DP4A](../checks/navigation_w4a4_packed_decode_20261206.py)复用打包布局，额外权重缓存为 1,759.57 MiB。
+原版在点积前把四位数展开到 INT8。优化后，[CUDA 内核](../src/kernels/navigation_w4a4_mma_20261206.cu#L19-L96)用有符号 A4 和无符号 W4 做两次 K=64 的矩阵乘，按 K=128 合并并减去零点乘激活和，再应用该组的权重与激活缩放。[反汇编](../reports/navigation_w4a4_pilot_20261206.md)验证了 `IMMA.16864.S4.U4` 指令。[单 Token DP4A](../src/kernels/navigation_w4a4_packed_decode_20261206.py)复用打包布局，额外权重缓存为 1,759.57 MiB。
 
 [百例](../reports/navigation_w4a4_selected_same100_20261206.md)中，AWQ、GPTQ 的 P50 分别下降 49.38%、50.15%，成功数仍为 53、58。内核加速保住了原 W4A4 的成功数，和 FP16 的 66 例仍有差距。
 
 ### W8A16 让多行输入共享反量化结果
 
-原版在矩阵乘的各分块中解包、反量化。优化后，大于 16 行的 Prefill 先将当前投影还原到各层共用的 FP16 工作区，再调用 `torch.mm` 走 cuBLAS。单 Token Decode 仍直接读 W8，采用四段归约，避免为了单行输入展开整个矩阵。[运行条件](../checks/navigation_w8a16_runtime_20261207.py) · [工作区、矩阵乘和单 Token 路径](../checks/navigation_w8a16_kernels_20261207.py)
+原版在矩阵乘的各分块中解包、反量化。优化后，大于 16 行的 Prefill 先将当前投影还原到各层共用的 FP16 工作区，再调用 `torch.mm` 走 cuBLAS。单 Token Decode 仍直接读 W8，采用四段归约，避免为了单行输入展开整个矩阵。[运行条件](../src/runtime/navigation_w8a16_runtime_20261207.py) · [工作区、矩阵乘和单 Token 路径](../src/kernels/navigation_w8a16_kernels_20261207.py)
 
 [百例](../reports/navigation_w8a16_20261207.md)中，AWQ、GPTQ 的 P50 分别下降 24.77%、24.84%。各自前后成功总数持平，但 AWQ 有 3 例由成功转失败、3 例反向变化，GPTQ 各 1 例。**只看成功率会漏掉这些变化。**
 
 ## 下一步如何验证 W8A8 与视觉 Token 压缩
 
-目前 [FP16＋DART 75%](../reports/navigation_fp16_dart75_same100_20261207.md) 已将逐图 CPU 选择改为 [GPU 批量评分与排序](../checks/navigation_fp16_dart75_selector_20261207.py)，结合图像复用，单步延迟 P50 从 0.853 降至 0.763 秒。75% 表示每张图保留 225/300 个视觉 Token。3,960 对请求中有 3 对保留位置不同，输出文本全部一致。
+目前 [FP16＋DART 75%](../reports/navigation_fp16_dart75_same100_20261207.md) 已将逐图 CPU 选择改为 [GPU 批量评分与排序](../src/vision/navigation_fp16_dart75_selector_20261207.py)，结合图像复用，单步延迟 P50 从 0.853 降至 0.763 秒。75% 表示每张图保留 225/300 个视觉 Token。3,960 对请求中有 3 对保留位置不同，输出文本全部一致。
 
 已有[七组 150 例组合](../reports/navigation_combo150_summary_20261126.md#L37-L49)用的是 W4A16。GPTQ W4A16 加入 DART 75% 后，P50 从 0.7930 降至 0.7091 秒，成功数从 102 降到 92。组合后的质量必须重测。
 

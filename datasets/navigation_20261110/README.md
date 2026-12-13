@@ -24,7 +24,7 @@ R2R由Peter Anderson等发布，VLN-CE连续环境版本由Jacob Krantz、Erik W
 2. 在仓库根目录运行下面命令。脚本核对官方压缩包SHA256、逐条核对公开标注，并保留官方词表生成可供Habitat加载的子集。
 
 ```bash
-python checks/restore_navigation_dataset_release.py \
+python scripts/restore_navigation_dataset_release.py \
   --archive data/datasets/R2R_VLNCE_v1-3.zip \
   --output data/reproduced_navigation_20261110
 ```

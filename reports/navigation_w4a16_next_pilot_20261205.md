@@ -1,5 +1,7 @@
 # W4A16 同四例导航优化对比
 
+> 本页脚注保留本地原始记录的相对路径。公开仓库提供实验报告，完整日志和逐请求明细留在实验机上。
+
 全部方案使用案例 558、1164、591、1724，按同一份策略执行到自然结束或步数上限，每组保留失败案例。下表均以同期复测、同权重的原 W4A16 为基线。
 
 设备为 RTX 4070 Ti 12 GB。SimpleVLN Qwen3-VL 4B 在 LMDeploy 0.11.1 上以单请求、进程内 UniExecutor 运行，AWQ、GPTQ 各用本组冻结的 W4 权重与 FP16 激活。各服务共用导航策略、视觉历史和 Token 预算。[项目硬件与模型记录](navigation_w4a16_optimization_method_20261112.md)
@@ -24,7 +26,7 @@
 | 首次 | 273 / 266 | 773.44 / 667.67 | +14.54% / +13.26% / +13.68% | 591、1724 | 无 / 无 | 1 / 2 / 1 | 172 / 168 |
 | 复测 | 273 / 266 | 760.67 / 674.97 | +11.88% / +9.38% / +11.27% | 591、1724 | 无 / 无 | 1 / 2 / 1 | 172 / 168 |
 
-同配置两次运行之间，原版完整轨迹一致 4/4，入选方案一致 4/4。[复测入选窗口](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_v2/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/result.json) · [复测原版窗口](../logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v2/awq/chunk01/attempt01/00_awq_w4a16_baseline/result.json)
+同配置两次运行之间，原版完整轨迹一致 4/4，入选方案一致 4/4。复测入选窗口[^local-1] · 复测原版窗口[^local-2]
 
 | 同输入、同返回文本的请求 | 配对数 | 原版单步延迟 P50（秒）↓ | 入选单步延迟 P50（秒）↓ | P50 降幅 | 原版单步延迟 P95（秒）↓ | 入选单步延迟 P95（秒）↓ | P95 降幅 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -49,7 +51,7 @@
 | 首次 | 319 / 317 | 768.84 / 656.66 | +16.08% / +12.55% / +14.59% | 591、1724 | 无 / 无 | 2 / 3 / 2 | 204 / 202 |
 | 复测 | 319 / 317 | 757.52 / 655.95 | +14.12% / +8.04% / +13.41% | 591、1724 | 无 / 无 | 2 / 3 / 2 | 204 / 202 |
 
-同配置两次运行之间，原版完整轨迹一致 4/4，入选方案一致 4/4。[复测入选窗口](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_gptq_v2/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/result.json) · [复测原版窗口](../logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v2/gptq/chunk01/attempt01/00_gptq_w4a16_baseline/result.json)
+同配置两次运行之间，原版完整轨迹一致 4/4，入选方案一致 4/4。复测入选窗口[^local-3] · 复测原版窗口[^local-4]
 
 | 同输入、同返回文本的请求 | 配对数 | 原版单步延迟 P50（秒）↓ | 入选单步延迟 P50（秒）↓ | P50 降幅 | 原版单步延迟 P95（秒）↓ | 入选单步延迟 P95（秒）↓ | P95 降幅 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -74,7 +76,7 @@
 
 逐案例计算 P50 时，4/4 例耗时缩短，各例降幅为 558 +15.67%、1164 +16.37%、591 +17.41%、1724 +19.19%。
 
-长尾方面，P99 从 0.943 变为 0.921 秒。基线最慢请求为 0.982 秒，此配置最慢请求为 0.972 秒（案例 1724，步骤 12）。[逐步原始记录](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/navigation/episode_1724/steps.jsonl)
+长尾方面，P99 从 0.943 变为 0.921 秒。基线最慢请求为 0.982 秒，此配置最慢请求为 0.972 秒（案例 1724，步骤 12）。逐步原始记录[^local-5]
 
 | 配置 | SR ↑ | SPL ↑ | 单步延迟 P50（秒）↓ | 单步延迟 P95（秒）↓ | 峰值显存（MiB）↓ |
 |---|---:|---:|---:|---:|---:|
@@ -166,18 +168,18 @@
 
 原始窗口及检查回执如下。
 
-- 单 Token Marlin Decode＋GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/result.json) · [Marlin Decode 路由](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/marlin_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/fast_pixels_audit.json)
-- GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，273 个正式模型请求。九图请求实际上传 902/2376 个图像槽，少传 10.12 GiB 像素数据。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/cache_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/visual_miss_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋12 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 2941.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/result.json) · [Marlin 与 12 层 Prefill 路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/combo12_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋原 W4 门控连续写出＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/result.json) · [Marlin 与原 W4 门控连续写出路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/combo0compact_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/fast_pixels_audit.json)
-- 视觉与 JPEG 缓存，273 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache/cache_audit.json)
-- 内核与缓存组合，273 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/result.json) · [144 个投影的数值验证](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/service/w4a16_kernel_install.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/cache_audit.json)
-- 36 层长 Prefill 门控融合＋GPU 视觉缓存与缺失图像上传，273 个正式模型请求。九图请求实际上传 902/2376 个图像槽，少传 10.12 GiB 像素数据。语言内核额外常驻 3420.00 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/result.json) · [36 层 Prefill 门控融合验证](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/fused36_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋23 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 3986.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/result.json) · [Marlin 与 23 层 Prefill 路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/combo23_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode，266 个正式模型请求。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin/result.json) · [Marlin Decode 路由](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin/marlin_audit.json)
-- 同期基线，273 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_baseline/result.json)
-- 图像缓存＋快速预处理，273 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/fast_pixels_audit.json)
-- 语言内核优化，273 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/result.json) · [144 个投影的数值验证](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/service/w4a16_kernel_install.json)
+- 单 Token Marlin Decode＋GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-6] · Marlin Decode 路由[^local-7] · 缺失图像上传[^local-8] · 缓存验证[^local-9] · 快速预处理[^local-10]
+- GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，273 个正式模型请求。九图请求实际上传 902/2376 个图像槽，少传 10.12 GiB 像素数据。窗口结果[^local-11] · 缓存验证[^local-12] · 缺失图像上传[^local-13] · 快速预处理[^local-14]
+- 单 Token Marlin Decode＋12 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 2941.23 MiB，整卡采样峰值见上表。窗口结果[^local-15] · Marlin 与 12 层 Prefill 路由[^local-16] · 缺失图像上传[^local-17] · 缓存验证[^local-18] · 快速预处理[^local-19]
+- 单 Token Marlin Decode＋原 W4 门控连续写出＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-20] · Marlin 与原 W4 门控连续写出路由[^local-21] · 缺失图像上传[^local-22] · 缓存验证[^local-23] · 快速预处理[^local-24]
+- 视觉与 JPEG 缓存，273 个正式模型请求。窗口结果[^local-25] · 缓存验证[^local-26]
+- 内核与缓存组合，273 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。窗口结果[^local-27] · 144 个投影的数值验证[^local-28] · 缓存验证[^local-29]
+- 36 层长 Prefill 门控融合＋GPU 视觉缓存与缺失图像上传，273 个正式模型请求。九图请求实际上传 902/2376 个图像槽，少传 10.12 GiB 像素数据。语言内核额外常驻 3420.00 MiB，整卡采样峰值见上表。窗口结果[^local-30] · 36 层 Prefill 门控融合验证[^local-31] · 缺失图像上传[^local-32] · 缓存验证[^local-33] · 快速预处理[^local-34]
+- 单 Token Marlin Decode＋23 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，266 个正式模型请求。九图请求实际上传 843/2313 个图像槽，少传 10.09 GiB 像素数据。语言内核额外常驻 3986.23 MiB，整卡采样峰值见上表。窗口结果[^local-35] · Marlin 与 23 层 Prefill 路由[^local-36] · 缺失图像上传[^local-37] · 缓存验证[^local-38] · 快速预处理[^local-39]
+- 单 Token Marlin Decode，266 个正式模型请求。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-40] · Marlin Decode 路由[^local-41]
+- 同期基线，273 个正式模型请求。窗口结果[^local-42]
+- 图像缓存＋快速预处理，273 个正式模型请求。窗口结果[^local-43] · 缓存验证[^local-44] · 快速预处理[^local-45]
+- 语言内核优化，273 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。窗口结果[^local-46] · 144 个投影的数值验证[^local-47]
 
 ## GPTQ W4A16 首轮候选对比
 
@@ -197,7 +199,7 @@
 
 逐案例计算 P50 时，4/4 例耗时缩短，各例降幅为 558 +18.55%、1164 +14.05%、591 +18.29%、1724 +15.43%。
 
-长尾方面，P99 从 0.945 变为 0.882 秒。基线最慢请求为 0.965 秒，此配置最慢请求为 1.045 秒（案例 558，步骤 218）。[逐步原始记录](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/navigation/episode_558/steps.jsonl)
+长尾方面，P99 从 0.945 变为 0.882 秒。基线最慢请求为 0.965 秒，此配置最慢请求为 1.045 秒（案例 558，步骤 218）。逐步原始记录[^local-48]
 
 | 配置 | SR ↑ | SPL ↑ | 单步延迟 P50（秒）↓ | 单步延迟 P95（秒）↓ | 峰值显存（MiB）↓ |
 |---|---:|---:|---:|---:|---:|
@@ -289,25 +291,25 @@
 
 原始窗口及检查回执如下。
 
-- 单 Token Marlin Decode＋GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/result.json) · [Marlin Decode 路由](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/marlin_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/fast_pixels_audit.json)
-- GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，319 个正式模型请求。九图请求实际上传 815/2790 个图像槽，少传 13.56 GiB 像素数据。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/cache_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/visual_miss_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋12 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 2941.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/result.json) · [Marlin 与 12 层 Prefill 路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/combo12_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋原 W4 门控连续写出＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/result.json) · [Marlin 与原 W4 门控连续写出路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/combo0compact_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/fast_pixels_audit.json)
-- 视觉与 JPEG 缓存，319 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache/cache_audit.json)
-- 内核与缓存组合，319 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/result.json) · [144 个投影的数值验证](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/service/w4a16_kernel_install.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/cache_audit.json)
-- 36 层长 Prefill 门控融合＋GPU 视觉缓存与缺失图像上传，319 个正式模型请求。九图请求实际上传 815/2790 个图像槽，少传 13.56 GiB 像素数据。语言内核额外常驻 3420.00 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/result.json) · [36 层 Prefill 门控融合验证](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/fused36_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode＋23 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 3986.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/result.json) · [Marlin 与 23 层 Prefill 路由](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/combo23_audit.json) · [缺失图像上传](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/visual_miss_audit.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/fast_pixels_audit.json)
-- 单 Token Marlin Decode，317 个正式模型请求。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin/result.json) · [Marlin Decode 路由](../logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin/marlin_audit.json)
-- 同期基线，319 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_baseline/result.json)
-- 图像缓存＋快速预处理，319 个正式模型请求。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/result.json) · [缓存验证](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/cache_audit.json) · [快速预处理](../logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/fast_pixels_audit.json)
-- 语言内核优化，319 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。[窗口结果](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/result.json) · [144 个投影的数值验证](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/service/w4a16_kernel_install.json)
+- 单 Token Marlin Decode＋GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-49] · Marlin Decode 路由[^local-50] · 缺失图像上传[^local-51] · 缓存验证[^local-52] · 快速预处理[^local-53]
+- GPU 视觉缓存＋仅上传缺失图像＋扩容预处理缓存，319 个正式模型请求。九图请求实际上传 815/2790 个图像槽，少传 13.56 GiB 像素数据。窗口结果[^local-54] · 缓存验证[^local-55] · 缺失图像上传[^local-56] · 快速预处理[^local-57]
+- 单 Token Marlin Decode＋12 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 2941.23 MiB，整卡采样峰值见上表。窗口结果[^local-58] · Marlin 与 12 层 Prefill 路由[^local-59] · 缺失图像上传[^local-60] · 缓存验证[^local-61] · 快速预处理[^local-62]
+- 单 Token Marlin Decode＋原 W4 门控连续写出＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-63] · Marlin 与原 W4 门控连续写出路由[^local-64] · 缺失图像上传[^local-65] · 缓存验证[^local-66] · 快速预处理[^local-67]
+- 视觉与 JPEG 缓存，319 个正式模型请求。窗口结果[^local-68] · 缓存验证[^local-69]
+- 内核与缓存组合，319 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。窗口结果[^local-70] · 144 个投影的数值验证[^local-71] · 缓存验证[^local-72]
+- 36 层长 Prefill 门控融合＋GPU 视觉缓存与缺失图像上传，319 个正式模型请求。九图请求实际上传 815/2790 个图像槽，少传 13.56 GiB 像素数据。语言内核额外常驻 3420.00 MiB，整卡采样峰值见上表。窗口结果[^local-73] · 36 层 Prefill 门控融合验证[^local-74] · 缺失图像上传[^local-75] · 缓存验证[^local-76] · 快速预处理[^local-77]
+- 单 Token Marlin Decode＋23 层长 Prefill 优化＋GPU 视觉缓存与缺失图像上传，317 个正式模型请求。九图请求实际上传 809/2772 个图像槽，少传 13.48 GiB 像素数据。语言内核额外常驻 3986.23 MiB，整卡采样峰值见上表。窗口结果[^local-78] · Marlin 与 23 层 Prefill 路由[^local-79] · 缺失图像上传[^local-80] · 缓存验证[^local-81] · 快速预处理[^local-82]
+- 单 Token Marlin Decode，317 个正式模型请求。语言内核额外常驻 1801.23 MiB，整卡采样峰值见上表。窗口结果[^local-83] · Marlin Decode 路由[^local-84]
+- 同期基线，319 个正式模型请求。窗口结果[^local-85]
+- 图像缓存＋快速预处理，319 个正式模型请求。窗口结果[^local-86] · 缓存验证[^local-87] · 快速预处理[^local-88]
+- 语言内核优化，319 个正式模型请求。Decode 权重重排额外常驻 1732.50 MiB。窗口结果[^local-89] · 144 个投影的数值验证[^local-90]
 
 ## 未验收的尝试与单项小测
 
 - 压缩 W4、展开权重与 Decode 布局筛选（screen，仅完成单项小测）。比较原 W4 分块、展开 FP16、中心化 INT8 和两种 Decode 权重布局。报告区分冷缓存算子与整条导航路径。。[证据](../reports/navigation_w4a16_latency_kernel_screen_20261205.md)
-- 长 Prefill 直接读取 K/V（screen，仅完成单项小测）。2810 和 2815 行时，与原注意力输出逐位相等的实现分别从 1.189 增至 1.214 毫秒、从 1.231 增至 1.269 毫秒。较快的 FlashAttention 实现存在浮点差异。。[证据](../logs/navigation_w4a16_latency_20261205/direct_attention_micro_v2/result.json)
-- 长 Prefill 门控与下投影头对头（screen，仅完成单项小测）。在相同真实权重、输入长度及下投影计时窗口比较原 W4、cuBLASLt 与门控融合。导航表中只列实际运行过的完整配置。。[证据](../logs/navigation_w4a16_latency_20261205/gate_headtohead_v1/result.json)
-- 主机共享已预处理张量（screen，仅完成单项小测）。CPU 九图交接的中位耗时从 2.79 降至 0.27 毫秒，核对下游输入内容并验证修改检测与案例清空。此记录衡量主机交接耗时。。[证据](../logs/navigation_w4a16_latency_20261205/host_shared_cpu_v3/cpu_probe.json)
+- 长 Prefill 直接读取 K/V（screen，仅完成单项小测）。2810 和 2815 行时，与原注意力输出逐位相等的实现分别从 1.189 增至 1.214 毫秒、从 1.231 增至 1.269 毫秒。较快的 FlashAttention 实现存在浮点差异。。证据[^local-91]
+- 长 Prefill 门控与下投影头对头（screen，仅完成单项小测）。在相同真实权重、输入长度及下投影计时窗口比较原 W4、cuBLASLt 与门控融合。导航表中只列实际运行过的完整配置。。证据[^local-92]
+- 主机共享已预处理张量（screen，仅完成单项小测）。CPU 九图交接的中位耗时从 2.79 降至 0.27 毫秒，核对下游输入内容并验证修改检测与案例清空。此记录衡量主机交接耗时。。证据[^local-93]
 
 ## 统计口径
 
@@ -318,3 +320,97 @@ Marlin 在单 Token Decode 中重排 W4 权重，并使用 FP16 激活与 FP32 �
 阶段时延单位为毫秒。Prefill、Decode 均含各自的输出层 Logits。语言 Prefill 含首个输出 Token 的 Logits。Decode 按实际模型前向次数统计，单次均时等于全组累计 Decode 耗时除以全组实际前向次数。未细分净差额为实测单步总时延扣除视觉、语言 Prefill 和 Decode 累计的差额。
 
 先筛选原成功案例全部保留且请求无错误的配置。兼顾时延时，比较每种配置在 P50、P95 和均值中最小的那项降幅，优先选三项中最弱一项改善最多的方案，并列时优先使用更少峰值显存。同时给出 P50 最低的方案，并核对四例完整轨迹一致时的选择。正降幅表示耗时缩短，负降幅表示耗时增加。四个既有开发案例只用于筛选候选，原始输入、输出、动作及逐请求时延的对照均保存在配套 JSON。
+
+[^local-1]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_v2/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/result.json`
+[^local-2]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v2/awq/chunk01/attempt01/00_awq_w4a16_baseline/result.json`
+[^local-3]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_gptq_v2/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/result.json`
+[^local-4]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v2/gptq/chunk01/attempt01/00_gptq_w4a16_baseline/result.json`
+[^local-5]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/navigation/episode_1724/steps.jsonl`
+[^local-6]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/result.json`
+[^local-7]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/marlin_audit.json`
+[^local-8]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-9]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/cache_audit.json`
+[^local-10]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-11]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/result.json`
+[^local-12]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/cache_audit.json`
+[^local-13]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-14]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-15]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/result.json`
+[^local-16]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/combo12_audit.json`
+[^local-17]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-18]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/cache_audit.json`
+[^local-19]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo12_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-20]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/result.json`
+[^local-21]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/combo0compact_audit.json`
+[^local-22]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-23]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/cache_audit.json`
+[^local-24]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo0compact_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-25]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache/result.json`
+[^local-26]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache/cache_audit.json`
+[^local-27]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/result.json`
+[^local-28]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/service/w4a16_kernel_install.json`
+[^local-29]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/cache_audit.json`
+[^local-30]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/result.json`
+[^local-31]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/fused36_audit.json`
+[^local-32]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-33]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/cache_audit.json`
+[^local-34]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_fused36_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-35]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/result.json`
+[^local-36]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/combo23_audit.json`
+[^local-37]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-38]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/cache_audit.json`
+[^local-39]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combo23_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-40]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin/result.json`
+[^local-41]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_marlin/marlin_audit.json`
+[^local-42]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_baseline/result.json`
+[^local-43]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/result.json`
+[^local-44]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/cache_audit.json`
+[^local-45]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_cache_fast/fast_pixels_audit.json`
+[^local-46]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/result.json`
+[^local-47]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/service/w4a16_kernel_install.json`
+[^local-48]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/navigation/episode_558/steps.jsonl`
+[^local-49]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/result.json`
+[^local-50]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/marlin_audit.json`
+[^local-51]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-52]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/cache_audit.json`
+[^local-53]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-54]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/result.json`
+[^local-55]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/cache_audit.json`
+[^local-56]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-57]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-58]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/result.json`
+[^local-59]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/combo12_audit.json`
+[^local-60]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-61]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/cache_audit.json`
+[^local-62]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo12_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo12_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-63]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/result.json`
+[^local-64]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/combo0compact_audit.json`
+[^local-65]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-66]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/cache_audit.json`
+[^local-67]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo0compact_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo0compact_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-68]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache/result.json`
+[^local-69]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache/cache_audit.json`
+[^local-70]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/result.json`
+[^local-71]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/service/w4a16_kernel_install.json`
+[^local-72]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/cache_audit.json`
+[^local-73]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/result.json`
+[^local-74]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/fused36_audit.json`
+[^local-75]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-76]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/cache_audit.json`
+[^local-77]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_fused36_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_fused36_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-78]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/result.json`
+[^local-79]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/combo23_audit.json`
+[^local-80]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/visual_miss_audit.json`
+[^local-81]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/cache_audit.json`
+[^local-82]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combo23_visual_miss_wide_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combo23_visual_miss_wide_fast/fast_pixels_audit.json`
+[^local-83]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin/result.json`
+[^local-84]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_marlin_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_marlin/marlin_audit.json`
+[^local-85]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_baseline_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_baseline/result.json`
+[^local-86]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/result.json`
+[^local-87]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/cache_audit.json`
+[^local-88]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_cache_fast_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_cache_fast/fast_pixels_audit.json`
+[^local-89]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/result.json`
+[^local-90]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/service/w4a16_kernel_install.json`
+[^local-91]: 本地归档 `logs/navigation_w4a16_latency_20261205/direct_attention_micro_v2/result.json`
+[^local-92]: 本地归档 `logs/navigation_w4a16_latency_20261205/gate_headtohead_v1/result.json`
+[^local-93]: 本地归档 `logs/navigation_w4a16_latency_20261205/host_shared_cpu_v3/cpu_probe.json`

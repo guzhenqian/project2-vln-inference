@@ -1,6 +1,6 @@
 # 导航推理优化发布说明 · 2026-12-12
 
-[项目首页](README.md) · [全部实验与批次](reports/README.md) · [核心代码](checks/README.md) · [离线复核](#不用-gpu-复核百例结果)
+[项目首页](README.md) · [全部实验与批次](reports/README.md) · [核心代码](src/README.md) · [离线复核](#不用-gpu-复核百例结果)
 
 **[GitHub Release · 从单卡部署到量化与视觉 Token 压缩](https://github.com/guzhenqian/project2-vln-inference/releases/tag/vln-benchmarks-2026-12-12)** 覆盖 2026 年 10 月 19 日至 12 月 12 日的项目历程。下文聚焦本次发布中可以直接用公开样本复算的 W8A8 对照。
 

@@ -1,6 +1,6 @@
 # 复现 SimpleVLN 4B 导航实验
 
-[项目首页](../README.md) · [核心代码](../checks/README.md) · [实验结果](../reports/README.md) · [环境清单](../setup/README.md) · [2B 视频演示](demo_2b.md)
+[项目首页](../README.md) · [核心代码](../src/README.md) · [实验结果](../reports/README.md) · [环境清单](../setup/README.md) · [2B 视频演示](demo_2b.md)
 
 ## 选择复现范围
 
@@ -11,7 +11,7 @@
 | [新跑一组闭环导航](#环境与授权数据) | GPU、独立环境、授权场景、模型权重 | 准备数据和模型，按[示例](#服务入口与新一轮闭环)生成新的 FP16 运行记录 |
 | [追溯历史实验](#2026-年-12-月百例专项) | 读取归档只需浏览器。完整重跑还需匹配的本地文件 | 查[11 月系统测量](#2026年11月量化时延研究归档)和 12 月各格式的原始入口、协议及结果 |
 
-以下命令均从仓库根目录运行。只想验证公开样本时，到这里运行这一条即可。
+下面的离线复核和静态检查从仓库根目录运行。只想验证公开样本时，到这里运行这一条即可。
 
 ```bash
 python -B checks/verify_w8a8_release.py
@@ -30,13 +30,27 @@ python -B checks/check_navigation_repository.py --require-tracked
 python -B checks/check_navigation_reproduction_unit.py
 ```
 
+## 准备历史运行目录
+
+源码按职责存放在 [src/](../src/)、[benchmarks/](../benchmarks/)、[experiments/](../experiments/) 等目录。历史脚本依赖同目录导入、子进程路径和文件哈希。要运行它们，在 Git 克隆根目录生成一份独立副本。只复算公开结果时可以跳过这一步。
+
+```bash
+python -B scripts/prepare_replay.py ../vln-replay
+cd ../vln-replay
+python -B checks/check_navigation_repository.py
+```
+
+[准备脚本](../scripts/prepare_replay.py)按[迁移清单](../setup/reproduction/layout.sha256)校验文件，在新目录中恢复原先的 `checks/` 和 `setup/` 路径。它只复制 Git 跟踪的实验材料，目标目录必须尚不存在。副本不含 Git 元数据、权重、场景、外部源码或私人日志。切换版本后请另建副本。
+
+**后续命令都在这个副本内执行**，包括在新终端启动服务时。文中可点击的源码链接指向 GitHub 上的新位置。若沿用已有资源，请在副本中配置对应路径。第七批 W8A8 的 [旧输入检查](../src/runtime/services/serve_navigation_precision_newsystem_20261201.py#L47-L52)还依赖历史日志中的 `input_701.json` 和 `input_2815.json`，单靠目录重建无法恢复这些私有记录。
+
 ### 恢复外部源码
 
 准备重跑实验时再执行下列命令。第一条会联网下载并写入缺失的外部文件，第二条将这些文件纳入检查。
 
 ```bash
 python -B checks/restore_navigation_sources.py --restore
-python -B checks/check_navigation_repository.py --require-tracked --require-external
+python -B checks/check_navigation_repository.py --require-external
 ```
 
 检查器只解析和编译 Python 语法，核对交付清单、静态本地依赖、源码字节和冻结引用。它不会运行被检查脚本，亦不会调用那些可能在导入时创建目录、加载框架或停止服务的旧脚本。输出中的 `data_and_model_artifacts_not_validated` 明确列出尚未验证的数据和模型资产。
@@ -146,8 +160,8 @@ env -u DISPLAY LIBGL_ALWAYS_SOFTWARE=1 bash scripts/run_habitat_task_python.sh c
 | 第二阶段 FP16/AWQ/GPTQ/FastV/SparseVLM | `checks/serve_navigation_stage2.py --group <group> --run-dir <新日志目录>` |
 | 第一阶段 C，DART75 | `bash scripts/start_simplevln_rl_dart_learning.sh 0.75 navigation` |
 | 第一阶段 D，AWQ+DART75 | `bash scripts/start_simplevln_rl_awq_dart.sh 0.75` |
-| 九组编排 | [run_navigation_stage2_validation.py](../checks/run_navigation_stage2_validation.py)、[run_navigation_stage2_screen.py](../checks/run_navigation_stage2_screen.py) |
-| 中断恢复 | [resume_overnight_batch.py](../checks/resume_overnight_batch.py)、[resume_navigation_dart150.py](../checks/resume_navigation_dart150.py)、[audit_navigation_dart_recovery.py](../checks/audit_navigation_dart_recovery.py) |
+| 九组编排 | [run_navigation_stage2_validation.py](../experiments/run_navigation_stage2_validation.py)、[run_navigation_stage2_screen.py](../experiments/run_navigation_stage2_screen.py) |
+| 中断恢复 | [resume_overnight_batch.py](../experiments/resume_overnight_batch.py)、[resume_navigation_dart150.py](../experiments/resume_navigation_dart150.py)、[audit_navigation_dart_recovery.py](../checks/audit_navigation_dart_recovery.py) |
 
 第一阶段 D 有专用组合运行时和模块映射。第二阶段量化组保留 keep=1.0 的边界，不通过修改阶段二入口来替代 D 组。恢复脚本必须配套原运行目录、进程身份记录和审计证据；干净克隆不能凭汇总报告“恢复”一个不存在的历史进程。
 
@@ -182,12 +196,12 @@ SR/SPL 保留全部固定案例作为分母；延迟只统计真实模型请求�
 
 | 用途 | 入口或文件 |
 | --- | --- |
-| 固定输入时延研究 | [run_navigation_latency_study_20261120.py](../checks/run_navigation_latency_study_20261120.py) |
-| 统一系统优化服务 | [serve_navigation_latency_20261120.py](../checks/serve_navigation_latency_20261120.py) |
-| 进程内执行与 IPC | [navigation_latency_inprocess_20261120.py](../checks/navigation_latency_inprocess_20261120.py)、[navigation_latency_ipc_20261120.py](../checks/navigation_latency_ipc_20261120.py) |
-| 固定历史输入准备与回放 | [prepare_navigation_latency_replay_20261120.py](../checks/prepare_navigation_latency_replay_20261120.py)、[run_navigation_latency_replay_20261120.py](../checks/run_navigation_latency_replay_20261120.py) |
-| 导航质量复测 | [run_navigation_latency_navigation_20261120.py](../checks/run_navigation_latency_navigation_20261120.py) |
-| 结果审计 | [summarize_navigation_latency_20261120.py](../checks/summarize_navigation_latency_20261120.py)、[summarize_navigation_latency_replay_20261120.py](../checks/summarize_navigation_latency_replay_20261120.py) |
+| 固定输入时延研究 | [run_navigation_latency_study_20261120.py](../benchmarks/run_navigation_latency_study_20261120.py) |
+| 统一系统优化服务 | [serve_navigation_latency_20261120.py](../src/runtime/services/serve_navigation_latency_20261120.py) |
+| 进程内执行与 IPC | [navigation_latency_inprocess_20261120.py](../src/runtime/navigation_latency_inprocess_20261120.py)、[navigation_latency_ipc_20261120.py](../src/runtime/navigation_latency_ipc_20261120.py) |
+| 固定历史输入准备与回放 | [prepare_navigation_latency_replay_20261120.py](../benchmarks/prepare_navigation_latency_replay_20261120.py)、[run_navigation_latency_replay_20261120.py](../benchmarks/run_navigation_latency_replay_20261120.py) |
+| 导航质量复测 | [run_navigation_latency_navigation_20261120.py](../experiments/run_navigation_latency_navigation_20261120.py) |
+| 结果审计 | [summarize_navigation_latency_20261120.py](../experiments/analysis/summarize_navigation_latency_20261120.py)、[summarize_navigation_latency_replay_20261120.py](../benchmarks/summarize_navigation_latency_replay_20261120.py) |
 | 冻结会话配置 | `setup/reproduction/latency_20261120/sessions/` |
 | 原协议与冻结 launch 表 | `setup/reproduction/latency_20261120/protocols/`、`frozen_launch_tables/` |
 | 新版三组各 20 条结果凭据 | `setup/reproduction/latency_20261120/native20/` |
@@ -218,14 +232,14 @@ SR/SPL 保留全部固定案例作为分母；延迟只统计真实模型请求�
 
 | 实验 | 运行记录对应的代码 | 结果处理 | 实测报告 |
 |---|---|---|---|
-| 第 5 批 · 统一系统九组 | [运行控制器](../checks/run_navigation_precision_newsystem_20261201.py) | [汇总脚本](../checks/summarize_navigation_precision_newsystem_20261201.py) | [百例报告](../reports/navigation_precision_newsystem_same100_20261201.md) |
-| 第 6 批 · W4A8 首轮 | [运行控制器](../checks/run_navigation_quant_20261201.py) | [汇总脚本](../checks/summarize_navigation_quant_20261201.py) | [百例报告](../reports/navigation_w4a8_same100_20261201.md) |
-| 第 7 批 · W4A8 后续优化 | [运行控制器](../checks/run_navigation_w4a8_winner100_20261205.py) | [汇总脚本](../checks/summarize_w4a8_winner100_20261205.py) | [百例报告](../reports/navigation_w4a8_winner100_20261205.md) |
-| 第 7 批 · W4A16 | [运行控制器](../checks/run_w4a16_selected_same100_20261206.py) | [汇总脚本](../checks/summarize_w4a16_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a16_selected_same100_20261206.md) |
-| 第 7 批 · W4A4 | [运行控制器](../checks/run_navigation_w4a4_selected_same100_20261206.py) | [汇总脚本](../checks/summarize_navigation_w4a4_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a4_selected_same100_20261206.md) |
-| 第 7 批 · W8A16 | [运行控制器](../checks/run_navigation_w8a16_20261207.py) | [汇总脚本](../checks/summarize_navigation_w8a16_20261207.py) | [百例报告](../reports/navigation_w8a16_20261207.md) |
-| 第 7 批 · W8A8 | [筛选与百例验证](../checks/run_navigation_w8a8_20261207.py) | [汇总脚本](../checks/summarize_navigation_w8a8_20261207.py) | [百例报告](../reports/navigation_w8a8_20261207.md) |
-| FP16 + DART 75% | [四例筛选](../checks/run_navigation_fp16_dart75_opt_20261207.py) · [百例验证](../checks/run_fp16_dart75_same100_verified_20261207.py) | [汇总脚本](../checks/summarize_fp16_dart75_same100_20261207.py) | [百例报告](../reports/navigation_fp16_dart75_same100_20261207.md) |
+| 第 5 批 · 统一系统九组 | [运行控制器](../experiments/run_navigation_precision_newsystem_20261201.py) | [汇总脚本](../experiments/analysis/summarize_navigation_precision_newsystem_20261201.py) | [百例报告](../reports/navigation_precision_newsystem_same100_20261201.md) |
+| 第 6 批 · W4A8 首轮 | [运行控制器](../experiments/run_navigation_quant_20261201.py) | [汇总脚本](../experiments/analysis/summarize_navigation_quant_20261201.py) | [百例报告](../reports/navigation_w4a8_same100_20261201.md) |
+| 第 7 批 · W4A8 后续优化 | [运行控制器](../experiments/run_navigation_w4a8_winner100_20261205.py) | [汇总脚本](../experiments/analysis/summarize_w4a8_winner100_20261205.py) | [百例报告](../reports/navigation_w4a8_winner100_20261205.md) |
+| 第 7 批 · W4A16 | [运行控制器](../experiments/run_w4a16_selected_same100_20261206.py) | [汇总脚本](../experiments/analysis/summarize_w4a16_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a16_selected_same100_20261206.md) |
+| 第 7 批 · W4A4 | [运行控制器](../experiments/run_navigation_w4a4_selected_same100_20261206.py) | [汇总脚本](../experiments/analysis/summarize_navigation_w4a4_selected_same100_20261206.py) | [百例报告](../reports/navigation_w4a4_selected_same100_20261206.md) |
+| 第 7 批 · W8A16 | [运行控制器](../experiments/run_navigation_w8a16_20261207.py) | [汇总脚本](../experiments/analysis/summarize_navigation_w8a16_20261207.py) | [百例报告](../reports/navigation_w8a16_20261207.md) |
+| 第 7 批 · W8A8 | [筛选与百例验证](../experiments/run_navigation_w8a8_20261207.py) | [汇总脚本](../experiments/analysis/summarize_navigation_w8a8_20261207.py) | [百例报告](../reports/navigation_w8a8_20261207.md) |
+| FP16 + DART 75% | [四例筛选](../experiments/run_navigation_fp16_dart75_opt_20261207.py) · [百例验证](../experiments/run_fp16_dart75_same100_verified_20261207.py) | [汇总脚本](../experiments/analysis/summarize_fp16_dart75_same100_20261207.py) | [百例报告](../reports/navigation_fp16_dart75_same100_20261207.md) |
 
 可直接下载[机器可读汇总](../reports/project_progress_20261208.json)和[逐案例 CSV](../reports/navigation_same100_cases_20261208.csv)。CSV 按轮次、配置和版本记录成功、SPL、有效请求数与案例内的分位数。每组有 100 行，跨轮比较会再次列出复用的基线。按组平均成功标记和 SPL 可复核表中导航质量。汇总表的单步延迟 P50/P95 则需合并所有有效请求后计算，逐例分位数不能直接平均得到该值。
 

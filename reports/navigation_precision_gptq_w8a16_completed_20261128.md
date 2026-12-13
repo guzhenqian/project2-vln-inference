@@ -1,5 +1,7 @@
 # 第三批初版量化精度实验：GPTQ W8A16 补齐记录
 
+> 本页脚注保留本地原始记录的相对路径。公开仓库提供实验报告，完整日志和逐请求明细留在实验机上。
+
 GPTQ W8A16 已按原冻结模型、代码与 eager＋完整 Prefill 配置补齐同100条。前50条复用11月12日记录，后50条为11月28日续跑；全部经过原审计及独立逐案例重算。原停止快照未覆盖。
 
 | 配置 | 案例数 | SR | SPL | 单步HTTP P50/秒 | 单步HTTP P95/秒 | 整卡峰值/MiB |
@@ -22,4 +24,6 @@ W4A4两组包含严重输出截断/格式错误，失败保留在100条分母内
 
 GPTQ W8A16质量错误数：0。实际模型请求总数：3894。
 
-[独立复核结果与原始证据](navigation_precision_gptq_w8a16_completed_20261128.json) · [原停止快照](navigation_precision_progress_20261110.md)
+独立复核结果与原始证据[^local-1] · [原停止快照](navigation_precision_progress_20261110.md)
+
+[^local-1]: 本地归档 `reports/navigation_precision_gptq_w8a16_completed_20261128.json`

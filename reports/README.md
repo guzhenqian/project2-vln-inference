@@ -1,6 +1,6 @@
 # 导航实验结果与报告索引
 
-[项目首页](../README.md) · [分批记录](#从部署到百例验证) · [复核数据](#按问题选择数据) · [代码索引](../checks/README.md) · [评测环境](../docs/navigation_reproduction.md)
+[项目首页](../README.md) · [分批记录](#从部署到百例验证) · [复核数据](#按问题选择数据) · [代码索引](../src/README.md) · [评测环境](../docs/navigation_reproduction.md)
 
 ## 同一批 100 例的结果
 

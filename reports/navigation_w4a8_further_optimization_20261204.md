@@ -1,5 +1,7 @@
 # W4A8 还能再快多少
 
+> 本页脚注保留本地原始记录的相对路径。公开仓库提供实验报告，完整日志和逐请求明细留在实验机上。
+
 2026-12-04，RTX 4070 Ti 12 GiB，AWQ / GPTQ W4A8 导航推理。
 
 ## 同四例完整导航
@@ -30,7 +32,7 @@
 
 **百例等权请求复核中，AWQ、GPTQ 的 P50 分别下降 12.26%、11.20%，P95 分别下降 6.31%、4.08%。** AWQ 有 93/100 个请求变快，其中 69 个降幅超过 10%。GPTQ 对应为 90/100、64/100。两组各 100 对请求的返回文本、实际输出 Token ID、停止原因和实际 Decode 次数全部一致。按案例成对重采样 4000 次，P50 降幅的 95% 百分位区间为 AWQ 11.43%–12.99%、GPTQ 10.25%–11.92%。该区间反映这批已测请求的案例构成，跨次启动和设备状态的变动需用独立重复测试评估。
 
-回放沿用自然结束与原生成策略，两臂都要求服务返回实际 Token ID 以核验输出。计时从请求 JSON 序列化开始，包含本地 HTTP 往返和响应解析，图像预读及 Base64 准备在窗口之外。每组测得 100 个请求，每个开发案例权重相同。整例 SR/SPL 只能从完整导航计算。[AWQ 逐请求结果](../logs/navigation_w4a8_vision_reuse_20261204/gm_same100_awq_reverse_v1/result.json) · [GPTQ 逐请求结果](../logs/navigation_w4a8_vision_reuse_20261204/gm_same100_gptq_v1/result.json)
+回放沿用自然结束与原生成策略，两臂都要求服务返回实际 Token ID 以核验输出。计时从请求 JSON 序列化开始，包含本地 HTTP 往返和响应解析，图像预读及 Base64 准备在窗口之外。每组测得 100 个请求，每个开发案例权重相同。整例 SR/SPL 只能从完整导航计算。AWQ 逐请求结果[^local-1] · GPTQ 逐请求结果[^local-2]
 
 ## 两项内核改动
 
@@ -65,6 +67,15 @@
 
 ## 原始证据
 
-各配置沿用固定开发案例。机器可读汇总保存来源路径、SHA-256、完整精度指标及逐案例对照信息。[机器可读汇总](navigation_w4a8_further_optimization_20261204.json) · [四例新基线](../logs/navigation_w4a8_vision_reuse_20261204/baseline4_v1/result.json) · [四例最佳内核](../logs/navigation_w4a8_decode_20261204/navigation4_groupmajor_v1/result.json) · [AWQ 反序四格](../logs/navigation_w4a8_decode_20261204/gm_fixed_awq_reverse_v1/result.json) · [GPTQ 四格](../logs/navigation_w4a8_decode_20261204/gm_fixed_gptq_v1/result.json)
+各配置沿用固定开发案例。机器可读汇总保存来源路径、SHA-256、完整精度指标及逐案例对照信息。机器可读汇总[^local-3] · 四例新基线[^local-4] · 四例最佳内核[^local-5] · AWQ 反序四格[^local-6] · GPTQ 四格[^local-7]
 
-中间版 GPTQ 固定测试的两个服务之间，另一次导入检查曾短暂初始化 CUDA。起止时间核对表明，该活动发生在前一臂测量结束后、后一臂采样开始前。最终按组重排的固定、闭环及等权回放均使用独立窗口。[时间窗口审计](../logs/navigation_w4a8_decode_20261204/fixed_gptq_v1/external_cuda_initialization_audit.json)
+中间版 GPTQ 固定测试的两个服务之间，另一次导入检查曾短暂初始化 CUDA。起止时间核对表明，该活动发生在前一臂测量结束后、后一臂采样开始前。最终按组重排的固定、闭环及等权回放均使用独立窗口。时间窗口审计[^local-8]
+
+[^local-1]: 本地归档 `logs/navigation_w4a8_vision_reuse_20261204/gm_same100_awq_reverse_v1/result.json`
+[^local-2]: 本地归档 `logs/navigation_w4a8_vision_reuse_20261204/gm_same100_gptq_v1/result.json`
+[^local-3]: 本地归档 `reports/navigation_w4a8_further_optimization_20261204.json`
+[^local-4]: 本地归档 `logs/navigation_w4a8_vision_reuse_20261204/baseline4_v1/result.json`
+[^local-5]: 本地归档 `logs/navigation_w4a8_decode_20261204/navigation4_groupmajor_v1/result.json`
+[^local-6]: 本地归档 `logs/navigation_w4a8_decode_20261204/gm_fixed_awq_reverse_v1/result.json`
+[^local-7]: 本地归档 `logs/navigation_w4a8_decode_20261204/gm_fixed_gptq_v1/result.json`
+[^local-8]: 本地归档 `logs/navigation_w4a8_decode_20261204/fixed_gptq_v1/external_cuda_initialization_audit.json`

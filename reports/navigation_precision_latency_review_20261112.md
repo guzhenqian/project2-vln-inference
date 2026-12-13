@@ -42,7 +42,7 @@
 | 新W8A16 | 权重按8位存储，在算子里解包、反量化为FP16，再做FP16矩阵乘法 | 没有使用INT8乘法吞吐；相比FP16增加了解包处理，能否靠少读权重抵消须实测 |
 | 新W4A4 | 激活以4位打包，计算时扩展到INT8；不是原生INT4矩阵乘法 | 没有直接获得原生四位计算吞吐，并增加打包、解包开销；当前还存在严重质量失败 |
 
-项目实验内核采用固定分块：prefill最多32行、64列，沿K维按128一组循环；没有原生内核的输出列自动调优、分组缓存排序及split-K路径。原生实现长prefill采用最多128行分块，并包含专门的四位解包优化。这些是明确的代码差异和优先排查点；缺少新配置的算子级计时，不能把4倍退化精确归到其中某一项。[项目实验内核](../checks/navigation_precision_kernels.py) · [运行接入](../checks/navigation_precision_runtime.py) · [LMDeploy v0.11.1原生实现](https://github.com/InternLM/lmdeploy/blob/v0.11.1/lmdeploy/pytorch/kernels/cuda/awq_kernels.py)。
+项目实验内核采用固定分块：prefill最多32行、64列，沿K维按128一组循环；没有原生内核的输出列自动调优、分组缓存排序及split-K路径。原生实现长prefill采用最多128行分块，并包含专门的四位解包优化。这些是明确的代码差异和优先排查点；缺少新配置的算子级计时，不能把4倍退化精确归到其中某一项。[项目实验内核](../src/kernels/navigation_precision_kernels.py) · [运行接入](../src/runtime/navigation_precision_runtime.py) · [LMDeploy v0.11.1原生实现](https://github.com/InternLM/lmdeploy/blob/v0.11.1/lmdeploy/pytorch/kernels/cuda/awq_kernels.py)。
 
 矩阵乘法的分块、数据复用和自动调优会影响性能，采用INT8指令本身不等于已经获得端到端加速。这里对具体瓶颈的判断是结合本项目代码作出的推断，并非新增的性能测量。[Triton矩阵乘法官方教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)。
 
@@ -66,7 +66,7 @@ FP16、W4A16及已完成的W4A8/W8A16，真实请求输出中位均为18 token�
 
 停止时实查发现，调度与评测进程已经不在，模型服务仍驻留；状态文件仍写着运行中。已关闭该服务及其子进程、将状态明确记录为用户停止，并解除临时防休眠。前50条于12:58结束，后50条未启动。此前仅凭进度文件把任务持续性说得过于确定，之后状态检查必须同时核对调度进程与最近进度，不能把模型服务存活当作实验仍在推进。
 
-[离线统计、匹配案例与源文件哈希](navigation_precision_latency_review_20261112.json) · [只读日志分析脚本](../checks/analyze_navigation_precision_latency_offline.py) · [含FP16与停止状态的结果表](navigation_precision_progress_20261110.md)。原始步骤和显存采样的哈希、成功数、SPL、延迟、错误均重新核对；未完成组不补造统计。
+[离线统计、匹配案例与源文件哈希](navigation_precision_latency_review_20261112.json) · [只读日志分析脚本](../experiments/analysis/analyze_navigation_precision_latency_offline.py) · [含FP16与停止状态的结果表](navigation_precision_progress_20261110.md)。原始步骤和显存采样的哈希、成功数、SPL、延迟、错误均重新核对；未完成组不补造统计。
 
 ## 补充 原W4A16的prefill与decode为何没有变快
 

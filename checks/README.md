@@ -1,48 +1,17 @@
-# 导航推理代码导读
+# 环境检查与实验复核
 
-[项目首页](../README.md) · [优化原理](../docs/navigation_optimization.md) · [实验结果](../reports/README.md) · [复现指南](../docs/navigation_reproduction.md)
+[核心源码](../src/README.md) · [GPU 内核](../src/kernels/) · [测试](../tests/) · [性能基准](../benchmarks/) · [实验报告](../reports/README.md)
 
-`checks/` 同时存放模型实现、实验控制器、结果汇总和检查脚本。第一次读代码建议沿着一条 W8A8 请求往下看。下面的链接直接指向关键函数，无需先下载模型。
+在 Git 克隆根目录执行以下命令。只需 Python 3.10+ 标准库，无需下载权重。
 
-## 一条导航请求如何执行
+```bash
+python -B checks/check_navigation_repository.py --require-tracked
+python -B checks/check_navigation_reproduction_unit.py
+python -B checks/verify_w8a8_release.py
+```
 
-| 步骤 | 读哪段代码 | 关注什么 |
-|---|---|---|
-| 1. 判断是否需要请求模型 | [评测主循环](run_navigation_precision_diagnostic.py#L94-L142) · [导航策略](simplevln_policy.py#L66-L82) | 模拟器返回观测。有待执行的动作时直接出队，否则使用路线指令、当前图像和历史观测请求新动作。 |
-| 2. 载入模型和量化实现 | [W8A8 服务](serve_navigation_w8a8_20261207.py#L36-L85) · [模型适配](navigation_w8a8_runtime_20261207.py#L16-L56) | 查看 LMDeploy 如何绑定自定义实现，以及原版和优化版在哪里选择不同的计算路径。 |
-| 3. 复用已处理的历史图像 | [案例边界](run_navigation_vision_evaluator_20261204.py) · [JPEG 与预处理](navigation_w4a8_jpeg_preprocess_next_20261204.py) · [视觉特征](navigation_w4a16_visual_miss_20261205.py) | 每次重置环境时隔离缓存。符合复用条件的九图请求只上传并编码缺失图像，再按原顺序组装。 |
-| 4. 计算线性层 | [权重布局与分派](navigation_w8a8_kernels_20261207.py#L53-L75) · [多行矩阵乘](navigation_w8a8_kernels_20261207.py#L9-L31) · [单行点积](navigation_w8a8_kernels_20261207.py#L34-L51) | 从 `linear` 看输入行数 `m`。入选版在 `m == 1` 时走专用点积，其余情况走矩阵乘。 |
-| 5. 让模拟器执行动作 | [动作与轨迹记录](run_navigation_precision_diagnostic.py#L111-L165) | 找到 `env.step(action)`，把这次输出与下一次观测连起来。成功与否由整条路线决定。 |
+- [仓库检查](check_navigation_repository.py)按[迁移清单](../setup/reproduction/layout.sha256)、原交付清单、12 月归档和 W8A8 协议校验路径与字节，编译检查 Python 语法。
+- [复现工具测试](../tests/check_navigation_reproduction_unit.py)覆盖文件冲突、输入校验和案例顺序。
+- [公开结果复算](verify_w8a8_release.py)从有效请求重算时延分位数，核对 SR、SPL 与评测窗口峰值。原始日志中的模型输出和轨迹需要另行验证。
 
-模型加载只在服务启动时发生。上表按阅读顺序组织，单次请求不会重新加载模型。
-
-## 如何从实验追到数字
-
-以 [W8A8 百例报告](../reports/navigation_w8a8_20261207.md) 为例，先读[固定名单与分组](../setup/reproduction/navigation_20261208/w8a8/protocol.json)，再选下面一个入口。
-
-| 想了解的问题 | 入口 | 运行条件 |
-|---|---|---|
-| 四例初筛如何扩展到百例？ | [运行与分组](run_navigation_w8a8_20261207.py#L116-L222) | 历史 GPU 环境、模型、场景与运行目录 |
-| 如何检查各测量窗口并汇总？ | [原始记录汇总](summarize_navigation_w8a8_20261207.py#L19-L100) | 本地逐例日志及运行记录 |
-| 公开样本能否算回报告中的值？ | [统计函数](verify_w8a8_release.py#L36-L61) · [一致性校验](verify_w8a8_release.py#L62-L124) | 仅需 Python 3.10+ 标准库 |
-
-在仓库根目录运行 `python -B checks/verify_w8a8_release.py` 即可执行最后一项。完整对照见[逐请求复核说明](../RELEASE_NOTES.md#不用-gpu-复核百例结果)。
-
-## 按优化点查找实现
-
-| 优化点 | 关键代码 | 评测依据 |
-|---|---|---|
-| 推理系统 | [进程内执行](navigation_latency_inprocess_20261120.py) · [调度探测](navigation_latency_schedule_probe_20261120.py) | [同输入配对回放](../reports/navigation_latency_replay_native_oldnew_v1_audit_20261120.md) |
-| W4A8 | [权重预展开](navigation_w4a8_opt_runtime_20261130.py) · [Prefill](navigation_w4a8_opt_kernels_20261130.py) · [Decode](navigation_w4a8_decode_groupmajor_20261204.py) · [SiLU 融合](navigation_w4a8_silu_a8_fused_20261204.py) | [第一轮](../reports/navigation_w4a8_same100_20261201.md) · [第二轮](../reports/navigation_w4a8_winner100_20261205.md) |
-| W4A16 | [Marlin 适配](navigation_w4a16_marlin_20261205.py) | [内核筛选](../reports/navigation_w4a16_latency_kernel_screen_20261205.md) · [百例](../reports/navigation_w4a16_selected_same100_20261206.md) |
-| W4A4 | [INT4 矩阵乘](navigation_w4a4_mma_20261206.cu) · [压缩权重 Decode](navigation_w4a4_packed_decode_20261206.py) | [百例](../reports/navigation_w4a4_selected_same100_20261206.md) |
-| W8A16 | [反量化工作区与调用](navigation_w8a16_runtime_20261207.py) · [专用内核](navigation_w8a16_kernels_20261207.py) | [百例](../reports/navigation_w8a16_20261207.md) |
-| W8A8 | [AWQ](quantize_navigation_awq_w8_20261110.py) · [GPTQ](quantize_navigation_gptq_w8_20261110.py) · [运行时](navigation_w8a8_runtime_20261207.py) · [Triton 内核](navigation_w8a8_kernels_20261207.py) | [百例](../reports/navigation_w8a8_20261207.md) |
-| FP16 + DART | [GPU 选择器](navigation_fp16_dart75_selector_20261207.py#L11-L97) · [百例控制器](run_fp16_dart75_same100_verified_20261207.py) | [百例](../reports/navigation_fp16_dart75_same100_20261207.md) |
-| W4A16 与视觉 Token 压缩组合 | [模型服务](serve_navigation_combo_20261126.py) · [实验编排](run_navigation_combo_20261126.py) | [150 例](../reports/navigation_combo150_summary_20261126.md) |
-
-## 读懂文件名
-
-`serve_` 启动服务，`run_` 编排实验或执行评测，`summarize_` 和 `export_` 汇总结果，`check_`、`audit_`、`verify_` 用来检查不同环节。部分检查需要模型、服务或历史日志，运行前请看对应[复现条件](../docs/navigation_reproduction.md)。
-
-日期后缀标记实验版本。同一方案可能调用更早日期的共享模块。以每个实验的[归档清单](../setup/README.md)和调用关系为准。保留这些文件的路径和字节，便于检查当时实际使用的代码。
+其余 `check_`、`audit_`、`verify_` 脚本可能需要特定服务、数据或 GPU，使用前请查[复现条件](../docs/navigation_reproduction.md#准备历史运行目录)。

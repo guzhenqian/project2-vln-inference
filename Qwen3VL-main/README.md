@@ -1,8 +1,8 @@
 # 早期 2B 图片问答与视频服务
 
-[项目首页](../README.md) · [启动与验证](../docs/demo_2b.md) · [单帧测试报告](../reports/baseline_report_20261024.md) · [4B 导航代码](../checks/README.md)
+[项目首页](../README.md) · [启动与验证](../docs/demo_2b.md) · [单帧测试报告](../reports/baseline_report_20261024.md) · [4B 导航代码](../src/README.md)
 
-这里保留早期业务服务的原始目录层级，便于沿用安装路径。单卡演示使用 Qwen3-VL-2B-Instruct。内层项目文档中的 32B 多卡方案属于原始部署说明。要了解后续 4B 导航、量化内核和百例实验，请从[代码导读](../checks/README.md)开始。
+这里保留早期业务服务的原始目录层级，便于沿用安装路径。单卡演示使用 Qwen3-VL-2B-Instruct。内层项目文档中的 32B 多卡方案属于原始部署说明。要了解后续 4B 导航、量化内核和百例实验，请从[代码导读](../src/README.md)开始。
 
 | 层级 | 源码入口 | 功能 |
 |---|---|---|

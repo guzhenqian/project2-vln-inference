@@ -1,5 +1,7 @@
 # W4A16 时延优化的 4 例闭环导航对比
 
+> 本页脚注保留本地原始记录的相对路径。公开仓库提供实验报告，完整日志和逐请求明细留在实验机上。
+
 各方案使用同一批 4 条既有开发案例，保留失败导航。表中的成功率和 SPL 均按完整案例计算。
 
 | 配置 | SR ↑ | SPL ↑ | 单步延迟 P50（秒）↓ | 单步延迟 P95（秒）↓ | 峰值显存（MiB）↓ |
@@ -110,7 +112,7 @@ Prefill 按实际投影调用计数，每个请求包含 144 个投影。短输�
 | GPTQ 语言内核优化 | 319 | 4 | 45648 | 288 | 5878 | 1732.5 |
 | GPTQ 内核与缓存组合 | 319 | 4 | 45648 | 288 | 5878 | 1732.5 |
 
-每个窗口均核对了 144 个投影的 W4 打包值和单行 FP16 输出逐位一致，Decode 的重放次数逐请求和阶段计时器对齐。额外常驻量只统计新布局中的权重，整卡峰值另见首表。逐请求回执的路径和 SHA-256 记录在 JSON 中。[AWQ 语言内核优化首个窗口安装回执](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/service/w4a16_kernel_install.json)、[AWQ 内核与缓存组合首个窗口安装回执](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/service/w4a16_kernel_install.json)、[GPTQ 语言内核优化首个窗口安装回执](../logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/service/w4a16_kernel_install.json)、[GPTQ 内核与缓存组合首个窗口安装回执](../logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/service/w4a16_kernel_install.json)。
+每个窗口均核对了 144 个投影的 W4 打包值和单行 FP16 输出逐位一致，Decode 的重放次数逐请求和阶段计时器对齐。额外常驻量只统计新布局中的权重，整卡峰值另见首表。逐请求回执的路径和 SHA-256 记录在 JSON 中。AWQ 语言内核优化首个窗口安装回执[^local-1]、AWQ 内核与缓存组合首个窗口安装回执[^local-2]、GPTQ 语言内核优化首个窗口安装回执[^local-3]、GPTQ 内核与缓存组合首个窗口安装回执[^local-4]。
 
 AWQ 语言内核优化的 273 次请求中，4 次进入 640–768 行的短 Prefill 分支（1.5%），264 次的输入至少 2600 行。AWQ 内核与缓存组合的 273 次请求中，4 次进入 640–768 行的短 Prefill 分支（1.5%），264 次的输入至少 2600 行。GPTQ 语言内核优化的 319 次请求中，4 次进入 640–768 行的短 Prefill 分支（1.3%），310 次的输入至少 2600 行。GPTQ 内核与缓存组合的 319 次请求中，4 次进入 640–768 行的短 Prefill 分支（1.3%），310 次的输入至少 2600 行。
 
@@ -119,3 +121,8 @@ AWQ 语言内核优化的 273 次请求中，4 次进入 640–768 行的短 Pre
 AWQ 和 GPTQ 各用自己的冻结 W4 权重，激活与视觉、KV 均为 FP16。使用进程内 UniExecutor、调度间隔 2、完整 Prefill 3072、session 4096、单卡单批、64 块 × 64 Token KV 和 Decode CUDA Graph。关闭前缀缓存和 Token 压缩。各案例冷启动图像缓存，保持原作者导航策略、temperature 0.3、top_p 0.95、seed 7、自然 EOS、最多 512 个生成 Token 和 400 步预算。
 
 历史基线来自 11 月 26–27 日已经核验的十个十例窗口。跨日期的计时和显存对比可能受到整卡桌面占用、负载和时钟状态影响。本实验覆盖既有导航开发案例，每组每例以所列运行次数为准。与阶段计时、显存采样和逐案例对照相关的原始文件路径及哈希保存在配套 JSON 中。
+
+[^local-1]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_kernel/service/w4a16_kernel_install.json`
+[^local-2]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/awq/chunk01/attempt01/00_awq_w4a16_combined/service/w4a16_kernel_install.json`
+[^local-3]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_kernel_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_kernel/service/w4a16_kernel_install.json`
+[^local-4]: 本地归档 `logs/navigation_w4a16_latency_20261205/pilot4_combined_awq_gptq_v1/gptq/chunk01/attempt01/00_gptq_w4a16_combined/service/w4a16_kernel_install.json`

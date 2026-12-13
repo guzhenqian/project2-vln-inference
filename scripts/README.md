@@ -1,6 +1,8 @@
 # 服务启动、仿真与本地回放
 
-[项目首页](../README.md) · [4B 环境和授权数据](../docs/navigation_reproduction.md) · [实验控制器和内核](../checks/README.md) · [2B 演示](../docs/demo_2b.md)
+[项目首页](../README.md) · [4B 环境和授权数据](../docs/navigation_reproduction.md) · [实验控制器和内核](../src/README.md) · [2B 演示](../docs/demo_2b.md)
+
+历史启动脚本按原目录查找输入和模块。要运行这些脚本，请先从 Git 克隆根目录执行 `python -B scripts/prepare_replay.py ../vln-replay`，再进入新建的 `../vln-replay`。详情见[准备历史运行目录](../docs/navigation_reproduction.md#准备历史运行目录)。离线复核可以直接在源码仓库执行。
 
 ## 选择入口
 
@@ -14,9 +16,9 @@
 
 ## 回放本地导航日志
 
-已有评测目录时，用[回放服务](../checks/serve_navigation_replay.py)读取保存的画面、模型回答和动作。它不发起新推理。公开仓库只含整理后的评测数据，回放还需要本地的逐步日志和原始画面。
+已有评测目录时，用[回放服务](serve_navigation_replay.py)读取保存的画面、模型回答和动作。它不发起新推理。公开仓库只含整理后的评测数据，回放还需要本地的逐步日志和原始画面。
 
-以下示例在仓库根目录运行。将 `logs/your_run/batch_01` 换成自己的评测批次目录，按终端选择一条命令。
+以下示例在准备好的历史运行目录执行。将 `logs/your_run/batch_01` 换成自己的评测批次目录，按终端选择一条命令。
 
 ```bash
 bash scripts/start_navigation_replay.sh logs/your_run/batch_01

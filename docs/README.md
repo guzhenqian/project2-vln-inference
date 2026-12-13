@@ -1,6 +1,8 @@
 # 第一次读这个项目
 
-[项目首页](../README.md) · [优化过程](navigation_optimization.md) · [核心代码](../checks/README.md) · [实验索引](../reports/README.md) · [复现指南](navigation_reproduction.md)
+[项目首页](../README.md) · [优化过程](navigation_optimization.md) · [核心代码](../src/README.md) · [实验索引](../reports/README.md) · [复现指南](navigation_reproduction.md)
+
+[直接看 Triton 和 CUDA](../src/kernels/README.md) · [单算子与固定请求基准](../benchmarks/README.md) · [百例实验如何编排](../experiments/README.md)
 
 ## 先理解一次导航
 
@@ -24,6 +26,6 @@
 ## 接下来读哪一份
 
 - 想动手核对数字，运行[免 GPU 复核](../RELEASE_NOTES.md#不用-gpu-复核百例结果)。
-- 想学习 GPU 优化，先看[系统调度与量化内核](navigation_optimization.md)，再沿着[一条请求](../checks/README.md)读代码。
+- 想学习 GPU 优化，先看[系统调度与量化内核](navigation_optimization.md)，再沿着[一条请求](../src/README.md)读代码。
 - 想在自己的设备上测导航，从 [4B 复现指南](navigation_reproduction.md)准备模型和授权场景。
 - 想用图片或视频体验接口，使用独立的 [2B 演示](demo_2b.md)。[部署记录](archive/项目2_阶段汇报_20261019.md)和[单帧测试](archive/项目2_初步性能记录.md)只涉及早期演示。

@@ -44,7 +44,7 @@
 
 ## 共同配置与边界
 
-第二阶段实际运行以 [执行配置](../setup/navigation-stage2-execution-20261109.json) 为准；[早期统一配置](../setup/navigation-stage2-common-20261109.json)保留为历史方案，其中日志和样本安排由执行配置覆盖。使用Qwen3-VL 4B Dense、LMDeploy 0.11.1 PyTorch、FP16、eager、最多3072输入token一次完整prefill。AWQ/GPTQ共用W4A16、非对称group128、252个语言投影层和同一批32个校准模型输入；视觉塔、merger、DeepStack、嵌入及输出头保持原精度。
+第二阶段实际运行以 [执行配置](../configs/navigation-stage2-execution-20261109.json) 为准；[早期统一配置](../configs/navigation-stage2-common-20261109.json)保留为历史方案，其中日志和样本安排由执行配置覆盖。使用Qwen3-VL 4B Dense、LMDeploy 0.11.1 PyTorch、FP16、eager、最多3072输入token一次完整prefill。AWQ/GPTQ共用W4A16、非对称group128、252个语言投影层和同一批32个校准模型输入；视觉塔、merger、DeepStack、嵌入及输出头保持原精度。
 
 七组真实接入验收于11月9日19:51全部通过；11月10日07:15完成九组50条初筛，19:40完成累计100条复筛。七个新配置追加原batch02，第一批没有重跑；DART75/50复用相同100条。九组均无请求/解析错误，900条逐配置案例记录及新运行29,227对执行记录独立复核通过。原冻结代码和第一阶段结果保持原样；基线/AWQ已按eager/3072重跑，DART沿用原统计方式，未切换轻量日志。初筛后保留全部配置的理由见[复筛决定](navigation_stage2_rescreen_plan_20261110.json)，最终观察与下一步候选见[100条进展](project_progress_20261110.md)。
 

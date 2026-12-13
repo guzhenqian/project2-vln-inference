@@ -2,7 +2,17 @@
 
 在 Habitat 模拟器里，智能体要根据一句路线指令和沿途图像走到目标。这个项目研究如何让 **SimpleVLN Qwen3-VL 4B RL** 在单张 **RTX 4070 Ti 12 GB** 上更快地做出下一步决策，同时保持导航成功率。
 
-**[第一次读这个项目](docs/README.md)　·　[优化原理](docs/navigation_optimization.md)　·　[核心代码](checks/README.md)　·　[完整结果](reports/README.md)　·　[复现指南](docs/navigation_reproduction.md)　·　[发布记录](https://github.com/guzhenqian/project2-vln-inference/releases/tag/vln-benchmarks-2026-12-12)**
+**[第一次读这个项目](docs/README.md)　·　[优化原理](docs/navigation_optimization.md)　·　[核心代码](src/README.md)　·　[完整结果](reports/README.md)　·　[复现指南](docs/navigation_reproduction.md)　·　[发布记录](https://github.com/guzhenqian/project2-vln-inference/releases/tag/vln-benchmarks-2026-12-12)**
+
+## 核心实现
+
+| 项目中实现的优化 | 直接读源码 | 实测与验证 |
+|---|---|---|
+| W8A8 按输入行数选择计算路径 | [Triton INT8 矩阵乘](src/kernels/navigation_w8a8_kernels_20261207.py#L9-L31) · [单 Token 点积](src/kernels/navigation_w8a8_kernels_20261207.py#L34-L51) · [DP4A 内联 PTX](src/kernels/navigation_w4a8_decode_dp4a_20261204.py#L22-L24) | [四例消融与百例对照](reports/navigation_w8a8_20261207.md) |
+| W4A4 在 CUDA 中实现原生 INT4 矩阵乘 | [MMA 指令与 Warp 分工](src/kernels/navigation_w4a4_mma_20261206.cu#L17-L75) · [打包权重 Decode](src/kernels/navigation_w4a4_packed_decode_20261206.py) | [指令核验](reports/navigation_w4a4_pilot_20261206.md#固定输入内核筛选) · [导航质量](reports/navigation_w4a4_selected_same100_20261206.md) |
+| W4A8 调整权重布局，融合门控与激活量化 | [权重预展开](src/kernels/navigation_w4a8_opt_kernels_20261130.py#L34-L49) · [Triton SiLU + A8](src/kernels/navigation_w4a8_silu_a8_fused_20261204.py#L11-L32) | [布局消融](reports/navigation_w4a8_kernel_diagnosis_20261130.md) · [融合前后对照](reports/navigation_w4a8_silu_fusion_20261204.md) |
+
+[全部 GPU 内核与第三方算子适配](src/kernels/README.md) · [沿一次导航请求阅读源码](src/README.md) · [从配置追到实验结果](experiments/README.md)
 
 ## 同一批 100 个导航案例，哪些方案更快？
 
@@ -40,11 +50,21 @@ python -B checks/verify_w8a8_release.py
 
 [脚本](checks/verify_w8a8_release.py)从 15,106 次有效请求复算四组 W8A8 指标。看到 `PASS: four published 100-case results and latency reductions verified.` 表示公开样本与汇总一致。逐步输出和轨迹比对需要原始运行日志。
 
+## 仓库结构
+
+| 代码与配置 | 评测与证据 |
+|---|---|
+| [GPU 内核](src/kernels/) · [权重量化](src/quantization/) · [推理运行时](src/runtime/) | [性能基准](benchmarks/) · [实验编排与分析](experiments/) |
+| [视觉缓存与裁剪](src/vision/) · [闭环导航评测](src/evaluation/) | [单元测试](tests/) · [环境和结果检查](checks/) |
+| [模型与实验配置](configs/) · [依赖与历史协议](setup/) · [启动脚本](scripts/) | [固定案例](datasets/) · [技术文档](docs/) · [实验报告](reports/) |
+
+历史实验在运行时依赖原来的文件名和相对路径。离线复核可以直接执行。运行历史服务或实验前，先按[复现指南](docs/navigation_reproduction.md#准备历史运行目录)生成独立目录。
+
 ## 继续阅读
 
 | 想了解什么 | 建议从这里开始 |
 |---|---|
-| 为什么优先优化 Prefill，怎样替换内核 | [从瓶颈到实现](docs/navigation_optimization.md) → [按功能找源码](checks/README.md) |
+| 为什么优先优化 Prefill，怎样替换内核 | [从瓶颈到实现](docs/navigation_optimization.md) → [按功能找源码](src/README.md) |
 | 各批实验有什么区别，如何核对结果 | [13 组结果和历次实验](reports/README.md) → [案例与校准数据](datasets/README.md) |
 | 如何在 GPU 上运行 4B 导航 | [复现步骤](docs/navigation_reproduction.md) → [环境与配置](setup/README.md) → [服务与回放](scripts/README.md) |
 | 如何启动早期的图片问答和视频演示 | [2B 演示指南](docs/demo_2b.md) → [FastAPI 与 Gradio 源码](Qwen3VL-main/README.md) |
