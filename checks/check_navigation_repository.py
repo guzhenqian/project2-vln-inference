@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from prepare_replay import MANIFEST, layout, tracked_files
+from prepare_replay import KERNEL_PATHS, MANIFEST, layout, tracked_files
 
 
 def frozen_sources():
@@ -51,7 +51,7 @@ def main():
     modules = {Path(p).stem for p in paths if p.startswith('checks/') and p.endswith('.py')}
     if args.require_tracked:
         needed = {relocated.get(name, name) for name in paths}
-        needed.update([MANIFEST, 'scripts/prepare_replay.py', 'checks/check_navigation_repository.py'])
+        needed.update([MANIFEST, KERNEL_PATHS, 'scripts/prepare_replay.py', 'checks/check_navigation_repository.py'])
         failures.extend('untracked: '+p for p in sorted(needed - tracked_files()))
     compiled = 0
     for name, expected in expected_hashes.items():

@@ -24,6 +24,7 @@ __pycache__/
 /.codex-remote-attachments/
 # Original machine-specific SSH connection notes
 /Qwen3VL-main/Qwen3VL-main/server.md
+/demo/server.md
 
 # Local assistant/editor settings
 .codex/

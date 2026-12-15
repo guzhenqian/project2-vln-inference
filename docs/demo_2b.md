@@ -1,12 +1,12 @@
 # Qwen3-VL 2B 单卡部署与视频演示
 
-[项目首页](../README.md) · [服务与接口代码](../Qwen3VL-main/README.md) · [图像诊断报告](../reports/baseline_report_20261024.md) · [4B 闭环评测](navigation_reproduction.md)
+[项目首页](../README.md) · [服务与接口代码](../demo/README.md) · [图像诊断报告](../reports/baseline_report_20261024.md) · [4B 闭环评测](navigation_reproduction.md)
 
 这条路线用于验证图片问答、单帧导航接口和离线视频送帧。运行的是 **Qwen3-VL-2B-Instruct**，样例来自 TUM RGB-D。没有机器人执行动作并返回新观测，因此这里只测接口、延迟和输出质量。百例导航结果来自另一条 4B 仿真路线。
 
 [安装与运行](#从源码运行2b业务服务) · [检查与证据](#检查与证据) · [实测结果](#单帧和视频实测) · [已知限制](#早期2b业务的已知限制)
 
-运行本页的历史脚本前，请先[准备历史运行目录](navigation_reproduction.md#准备历史运行目录)。下文的项目根目录指生成的副本。
+源码在 [demo/](../demo/)。运行本页的历史脚本前，请先[准备历史运行目录](navigation_reproduction.md#准备历史运行目录)。准备脚本会把演示服务还原到副本中的 `Qwen3VL-main/Qwen3VL-main/`，下文的项目根目录指这个副本。
 
 ## 架构
 
@@ -162,7 +162,7 @@ bash scripts/start_webui.sh
 
 本轮仅反映桌面样例中停止约束的改善；新版至少5条理由仍声称可在桌面移动，整体质量未通过。输入与生成长度均变化，耗时下降不构成推理引擎加速结论。完整证据见[提示词对照报告](../reports/navigation_prompt_v2_comparison_20261019.md)。
 
-原业务目录中的README、部署文档仍保留原方案（例如32B、多卡及响应频率描述）。这些描述不是本项目已经实测的成果；当前配置与验证范围以本页及[baseline报告](../reports/baseline_report_20261024.md)为准。[10/19阶段汇报](archive/项目2_阶段汇报_20261019.md)保留当时状态。
+[原项目说明](../demo/README.original.md)和[部署文档](../demo/DEPLOY.md)记录了原有 32B 多卡方案。单卡 2B 的配置与实测范围见本页和[基线报告](../reports/baseline_report_20261024.md)。[10/19 阶段汇报](archive/项目2_阶段汇报_20261019.md)保留当时状态。
 
 ## 早期2B业务的已知限制
 

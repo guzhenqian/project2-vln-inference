@@ -8,9 +8,9 @@
 
 | 项目中实现的优化 | 直接读源码 | 实测与验证 |
 |---|---|---|
-| W8A8 按输入行数选择计算路径 | [Triton INT8 矩阵乘](src/kernels/navigation_w8a8_kernels_20261207.py#L9-L31) · [单 Token 点积](src/kernels/navigation_w8a8_kernels_20261207.py#L34-L51) · [DP4A 内联 PTX](src/kernels/navigation_w4a8_decode_dp4a_20261204.py#L22-L24) | [四例消融与百例对照](reports/navigation_w8a8_20261207.md) |
-| W4A4 在 CUDA 中实现原生 INT4 矩阵乘 | [MMA 指令与 Warp 分工](src/kernels/navigation_w4a4_mma_20261206.cu#L17-L75) · [打包权重 Decode](src/kernels/navigation_w4a4_packed_decode_20261206.py) | [指令核验](reports/navigation_w4a4_pilot_20261206.md#固定输入内核筛选) · [导航质量](reports/navigation_w4a4_selected_same100_20261206.md) |
-| W4A8 调整权重布局，融合门控与激活量化 | [权重预展开](src/kernels/navigation_w4a8_opt_kernels_20261130.py#L34-L49) · [Triton SiLU + A8](src/kernels/navigation_w4a8_silu_a8_fused_20261204.py#L11-L32) | [布局消融](reports/navigation_w4a8_kernel_diagnosis_20261130.md) · [融合前后对照](reports/navigation_w4a8_silu_fusion_20261204.md) |
+| W8A8 按输入行数选择计算路径 | [Triton INT8 矩阵乘](src/kernels/w8a8/linear.py#L9-L31) · [单 Token 点积](src/kernels/w8a8/linear.py#L34-L51) · [DP4A 内联 PTX](src/kernels/w4a8/decode_dp4a.py#L22-L24) | [四例消融与百例对照](reports/navigation_w8a8_20261207.md) |
+| W4A4 在 CUDA 中实现原生 INT4 矩阵乘 | [MMA 指令与 Warp 分工](src/kernels/w4a4/int4_mma.cu#L17-L75) · [打包权重 Decode](src/kernels/w4a4/packed_decode.py) | [指令核验](reports/navigation_w4a4_pilot_20261206.md#固定输入内核筛选) · [导航质量](reports/navigation_w4a4_selected_same100_20261206.md) |
+| W4A8 调整权重布局，融合门控与激活量化 | [权重预展开](src/kernels/w4a8/prefill.py#L34-L49) · [Triton SiLU + A8](src/kernels/w4a8/silu_fusion.py#L11-L32) | [布局消融](reports/navigation_w4a8_kernel_diagnosis_20261130.md) · [融合前后对照](reports/navigation_w4a8_silu_fusion_20261204.md) |
 
 [全部 GPU 内核与第三方算子适配](src/kernels/README.md) · [沿一次导航请求阅读源码](src/README.md) · [从配置追到实验结果](experiments/README.md)
 
@@ -67,4 +67,4 @@ python -B checks/verify_w8a8_release.py
 | 为什么优先优化 Prefill，怎样替换内核 | [从瓶颈到实现](docs/navigation_optimization.md) → [按功能找源码](src/README.md) |
 | 各批实验有什么区别，如何核对结果 | [13 组结果和历次实验](reports/README.md) → [案例与校准数据](datasets/README.md) |
 | 如何在 GPU 上运行 4B 导航 | [复现步骤](docs/navigation_reproduction.md) → [环境与配置](setup/README.md) → [服务与回放](scripts/README.md) |
-| 如何启动早期的图片问答和视频演示 | [2B 演示指南](docs/demo_2b.md) → [FastAPI 与 Gradio 源码](Qwen3VL-main/README.md) |
+| 如何启动早期的图片问答和视频演示 | [2B 演示指南](docs/demo_2b.md) → [FastAPI 与 Gradio 源码](demo/README.md) |

@@ -42,7 +42,7 @@
 | 新W8A16 | 权重按8位存储，在算子里解包、反量化为FP16，再做FP16矩阵乘法 | 没有使用INT8乘法吞吐；相比FP16增加了解包处理，能否靠少读权重抵消须实测 |
 | 新W4A4 | 激活以4位打包，计算时扩展到INT8；不是原生INT4矩阵乘法 | 没有直接获得原生四位计算吞吐，并增加打包、解包开销；当前还存在严重质量失败 |
 
-项目实验内核采用固定分块：prefill最多32行、64列，沿K维按128一组循环；没有原生内核的输出列自动调优、分组缓存排序及split-K路径。原生实现长prefill采用最多128行分块，并包含专门的四位解包优化。这些是明确的代码差异和优先排查点；缺少新配置的算子级计时，不能把4倍退化精确归到其中某一项。[项目实验内核](../src/kernels/navigation_precision_kernels.py) · [运行接入](../src/runtime/navigation_precision_runtime.py) · [LMDeploy v0.11.1原生实现](https://github.com/InternLM/lmdeploy/blob/v0.11.1/lmdeploy/pytorch/kernels/cuda/awq_kernels.py)。
+项目实验内核采用固定分块：prefill最多32行、64列，沿K维按128一组循环；没有原生内核的输出列自动调优、分组缓存排序及split-K路径。原生实现长prefill采用最多128行分块，并包含专门的四位解包优化。这些是明确的代码差异和优先排查点；缺少新配置的算子级计时，不能把4倍退化精确归到其中某一项。[项目实验内核](../src/kernels/experimental/packed_linear.py) · [运行接入](../src/runtime/navigation_precision_runtime.py) · [LMDeploy v0.11.1原生实现](https://github.com/InternLM/lmdeploy/blob/v0.11.1/lmdeploy/pytorch/kernels/cuda/awq_kernels.py)。
 
 矩阵乘法的分块、数据复用和自动调优会影响性能，采用INT8指令本身不等于已经获得端到端加速。这里对具体瓶颈的判断是结合本项目代码作出的推断，并非新增的性能测量。[Triton矩阵乘法官方教程](https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html)。
 

@@ -26,7 +26,7 @@
 
 局部筛选还测了`decode_nosplit`、`prefill_dequant`、`hybrid`：分别尝试小M关闭split-K、长prefill逐投影临时反量化后调用FP16 GEMM，以及两者组合。实际第0层四种融合投影、M=1/701/2815的热微测中，关闭split-K令down投影变慢，临时反量化路线未显示足以优先于`phase_tuned`的稳定优势，因此未进入全模型候选。这个淘汰只依据局部微测，不能称为这些路线已经完成全模型或导航验证。微测中的FP16参考是同一量化矩阵反量化后的表示，并非原FP16模型质量对照。
 
-实现：[候选内核](../src/kernels/navigation_w4a16_candidate_kernels.py)、[局部筛选](../benchmarks/probe_navigation_w4a16_fixes.py)、[独立运行类](../src/runtime/navigation_w4a16_fix_runtime.py)。
+实现：[候选内核](../src/kernels/w4a16/linear_variants.py)、[局部筛选](../benchmarks/probe_navigation_w4a16_fixes.py)、[独立运行类](../src/runtime/navigation_w4a16_fix_runtime.py)。
 
 ## 如何证明实际执行，而不是只打开配置
 

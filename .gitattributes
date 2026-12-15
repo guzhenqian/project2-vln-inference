@@ -165,5 +165,6 @@ scripts/*.py -text
 configs/*.json -text
 setup/reproduction/legacy/*.py -text
 setup/reproduction/layout.sha256 text eol=lf
+setup/reproduction/kernel_paths.tsv text eol=lf
 # Retain the original CRLF line endings in this archived report.
 reports/navigation_w4a8_further_optimization_20261204.md whitespace=cr-at-eol

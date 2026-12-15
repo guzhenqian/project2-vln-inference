@@ -40,7 +40,9 @@ cd ../vln-replay
 python -B checks/check_navigation_repository.py
 ```
 
-[准备脚本](../scripts/prepare_replay.py)按[迁移清单](../setup/reproduction/layout.sha256)校验文件，在新目录中恢复原先的 `checks/` 和 `setup/` 路径。它只复制 Git 跟踪的实验材料，目标目录必须尚不存在。副本不含 Git 元数据、权重、场景、外部源码或私人日志。切换版本后请另建副本。
+[准备脚本](../scripts/prepare_replay.py)按[迁移清单](../setup/reproduction/layout.sha256)校验文件，在新目录中恢复原先的 `checks/` 和 `setup/` 路径。它也将 [demo/](../demo/) 中的服务还原到 `Qwen3VL-main/Qwen3VL-main/`，供下文的安装命令和历史脚本使用。它只复制 Git 跟踪的实验材料，目标目录必须尚不存在。副本不含 Git 元数据、权重、场景、外部源码或私人日志。切换版本后请另建副本。
+
+[内核路径对照表](../setup/reproduction/kernel_paths.tsv)的 `source_path` 是仓库内的位置，`replay_path` 是实验脚本使用的旧路径。例如 [W8A8 的 linear.py](../src/kernels/w8a8/linear.py) 在副本中恢复为 `checks/navigation_w8a8_kernels_20261207.py`。准备脚本同时恢复它导入的 DP4A 模块和其他内核的 CUDA、C++ 源文件。可以在仓库根目录运行 `python -B tests/test_replay_layout.py`，用临时副本检查路径、源码哈希和离线复算。
 
 **后续命令都在这个副本内执行**，包括在新终端启动服务时。文中可点击的源码链接指向 GitHub 上的新位置。若沿用已有资源，请在副本中配置对应路径。第七批 W8A8 的 [旧输入检查](../src/runtime/services/serve_navigation_precision_newsystem_20261201.py#L47-L52)还依赖历史日志中的 `input_701.json` 和 `input_2815.json`，单靠目录重建无法恢复这些私有记录。
 
